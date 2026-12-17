@@ -123,7 +123,7 @@ table{width:100%;border-collapse:collapse}
 #gearW{position:absolute;top:max(2px,env(safe-area-inset-top));right:max(2px,env(safe-area-inset-right));z-index:40}
 #gear{width:30px;height:30px;min-height:0;padding:0;display:grid;place-items:center;background:transparent;color:var(--mut);opacity:.7;border-radius:6px}
 #gear:hover,#gear[aria-expanded=true]{opacity:1;color:var(--ink);background:#3c3a37}
-#gearMenu{position:absolute;right:0;top:100%;margin-top:4px;background:#3c3a37;border-radius:8px;padding:4px 12px;box-shadow:0 8px 24px rgba(0,0,0,.4);min-width:170px;width:max-content;max-width:calc(100vw - 12px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
+#gearMenu{position:absolute;right:0;top:100%;margin-top:4px;background:#3c3a37;border-radius:8px;padding:4px 12px;box-shadow:0 8px 24px rgba(0,0,0,.4);width:min(236px,calc(100vw - 24px));box-sizing:border-box;max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
 #gearMenu label.chk{white-space:nowrap;display:flex;min-height:40px;color:var(--ink);font-size:14px;gap:10px}
 #gearMenu[hidden]{display:none}#gearMenu.noli .lio{display:none!important}
 #impBox{padding:4px 8px 10px;width:250px}#impBox[hidden]{display:none}#impTxt{width:100%;box-sizing:border-box;background:#2b2926;color:var(--ink);border:1px solid #55524e;border-radius:6px;font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:6px;resize:vertical}
@@ -495,6 +495,11 @@ button.pri:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px var(
 #trEmpty:not([hidden]){display:grid;place-items:center;flex:1;text-align:center;padding:24px;color:var(--secondary-text)}
 #treeOv.empty :is(#trView,.tfoot){display:none}
 #treeOv.full #trTitle{display:none}
+
+/* settings menu: compact */
+#gearMenu{padding:2px 10px}#gearMenu label.chk,#gearMenu .xtog{min-height:32px;font-size:13px;gap:8px}#gearMenu .chk input{width:16px;height:16px}
+#gearMenu [role=menuitem]{min-height:32px;font-size:13px;padding-top:0;padding-bottom:0}#gearMenu .thmRow{padding:3px 0;font-size:13px}#gearMenu .thmB{gap:8px}#gearMenu .thmB #thm{gap:4px}#gearMenu .thmB #thm button{min-width:20px;height:20px}
+#gearMenu .xsum{font-size:12px}#gearMenu #pcs{gap:4px}
 </style>
 </head>
 <body>

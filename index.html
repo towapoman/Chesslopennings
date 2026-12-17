@@ -6594,9 +6594,9 @@ function ovLay(ov){scrollTo(0,0);const land=LAND.matches,pc=!PORTRAIT.matches&&!
       <form id="onAdd"><input id="onAddU" placeholder="${L('Lichess username','Usuario de Lichess')}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="sm">${L('Add','Añadir')}</button></form></div><div id="onMsg">${esc(msgT)}</div>`;
     else side.innerHTML=tcBtn+(seekC?`<button id="onSeekX" class="onBig seeking">${L('Searching… Cancel','Buscando… Cancelar')}</button>`:`<button id="onSeek" class="onBig pri">${L('Start game','Empezar partida')}</button>`)+
       `<label class="chk"><input type="checkbox" id="onRated"${sc.rated?' checked':''}> ${L('Rated','Puntuada')}</label>`+chRows+
-      `<button id="onFrB" class="onList"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#6fb3e0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 5"/></svg><b>${L('Lichess friend','Amigo de Lichess')}</b>${friends.some(f=>f.on)?`<i class="onDot on"></i>`:''}</button>`+p2Btn+`<div id="onMsg">${esc(msgT)}</div>`;
+      p2Btn+`<div id="onMsg">${esc(msgT)}</div>`;
     if(side.querySelector('.onBkB'))side.querySelector('.onBkB').onclick=()=>{view='lobby';ui();};
-    $('#onTcB').onclick=()=>{sc.back=view==='direct'?'direct':'lobby';view='tc';ui();};if($('#onFrB'))$('#onFrB').onclick=()=>{view='friends';ui();};if($('#p2Me'))$('#p2Me').onclick=()=>$('#bProf').click();if($('#p2B'))$('#p2B').onclick=()=>{view='direct';ui();};
+    $('#onTcB').onclick=()=>{sc.back=view==='direct'?'direct':'lobby';view='tc';ui();};if($('#p2Me'))$('#p2Me').onclick=()=>$('#bProf').click();if($('#p2B'))$('#p2B').onclick=()=>{view='direct';ui();};
     side.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{sc.col=b.dataset.col;ls.set('ot.onCol',sc.col);side.querySelectorAll('[data-col]').forEach(x=>x.classList.toggle('on',x===b));});
     $('#onRated').onchange=e=>{sc.rated=e.target.checked;ls.set('ot.onRated',sc.rated?'1':'0');};
     const c=()=>ct.days?{days:ct.days,rated:sc.rated,col:sc.col}:{t:ct[0],inc:ct[1],rated:sc.rated,x:ct.x||null,col:sc.col};

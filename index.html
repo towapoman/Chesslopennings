@@ -5531,7 +5531,7 @@ $('#prX').onclick=pgBack;
         const live=boardEl.animate(motion,timing);
         grid.animate(motion,timing);
         grid.animate([{filter:'blur('+(parseFloat(blur.slice(5))/scale||0)+'px)'},{filter:'blur(0px)'}],timing);
-        const fade=menu.animate([{opacity:1},{opacity:0}],{delay:150,duration:150,easing:'ease-in-out',fill:'forwards'});
+        const fade=menu.animate([{opacity:1},{opacity:0}],{delay:120,duration:180,easing:'ease-in-out',fill:'forwards'});
         await Promise.all([live.finished,fade.finished]);
       }else{
         await menu.animate([{opacity:1},{opacity:0}],{duration,easing:'ease-in-out',fill:'forwards'}).finished;

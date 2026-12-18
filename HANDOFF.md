@@ -26,8 +26,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Language.** Reply in Spanish, very short, simple words. The owner mixes Spanish and English and can be blunt. Never invent numbers or claim untested results.
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v246` is live, so the next is `ot-v247`.
-  - Test app: `ot-t38` is live, so the next is `ot-t39`. The test app also has, not yet in the main app: openings shown in the tree by a faint tint on their boxes and their name in small text under them (grey lines, no bracket), picking openings in the trees menu to combine or delete, named merged openings with Unmerge (localStorage `ot.merges`, also in backups). The Tree tab always opens the trees menu (test commits 5378fdb, 7925958, 8f826cc, 497b554 and the tree look after t37).
+  - Main app: `ot-v247` is live, so the next is `ot-v248`.
+  - Test app: `ot-t38` is live, so the next is `ot-t39`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.
@@ -43,7 +43,7 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 Push pattern (main repo):
 ```sh
 git fetch -q; git log --oneline HEAD..origin/main   # must be empty, otherwise merge first
-sed -i "s/const C='ot-v246'/const C='ot-v247'/" sw.js
+sed -i "s/const C='ot-v247'/const C='ot-v248'/" sw.js
 git add -A && git commit -m "Short description"
 git push origin HEAD            # work branch
 git push origin HEAD:main       # live site

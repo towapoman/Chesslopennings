@@ -27,7 +27,7 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
   - Main app: `ot-v246` is live, so the next is `ot-v247`.
-  - Test app: `ot-t32` is live, so the next is `ot-t33`. The test app also has, not yet in the main app: boxes per opening in the tree, and picking openings in the trees menu to combine or delete (test commits 5378fdb, 7925958).
+  - Test app: `ot-t33` is live, so the next is `ot-t34`. The test app also has, not yet in the main app: boxes per opening in the tree, picking openings in the trees menu to combine or delete, and the Tree tab opening the tree of the board (test commits 5378fdb, 7925958 and the two after).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.

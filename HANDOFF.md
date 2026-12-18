@@ -27,7 +27,7 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
   - Main app: `ot-v244` is live, so the next is `ot-v245`.
-  - Test app: `ot-t19` is live, so the next is `ot-t20`.
+  - Test app: `ot-t28` is live, so the next is `ot-t29`.
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.

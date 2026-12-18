@@ -4752,8 +4752,8 @@ let trXfQ=0,trXfT=0;
    never shows blurry. The lines and boxes are on the canvas below (trCvDraw), redrawn in the same frame. */
 let trLastS=0;
 /* Lines, dots and the boxes' fill and outline are painted on a canvas under the svg's text, every frame, sharp at
-   any zoom. Their width follows the zoom smoothly like the rest of the tree, but stops thinning below 43% zoom
-   (about 1.3 px), so they never break up or vanish, and never jump. Colours come from the same CSS classes. */
+   any zoom. Their width follows the zoom smoothly like the rest of the tree, but below 43% zoom it thins more slowly
+   and stops at the width of 28% zoom, so they never break up or vanish, and never jump. Colours come from the same CSS classes. */
 const trCvs=document.createElement('canvas');trCvs.id='trCv';$('#trView').insertBefore(trCvs,$('#trSvg'));
 let trCvW=0,trCvH=0,trCvQ=0;const trSt=new Map();
 function trStyle(el,key,g){let S=trSt.get(key);if(!S){const c=getComputedStyle(el),d=c.strokeDasharray;
@@ -4763,7 +4763,8 @@ function trCvDraw(){trCvQ=0;const v=$('#trView');
   const x=trCvs.getContext('2d'),r=trCvs.width/(trCvW||1),s=TR.s;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,trCvs.width,trCvs.height);
   if(!TR.cv||!trCvW||$('#treeOv').hidden)return;
   x.setTransform(r*s,0,0,r*s,r*TR.x,r*TR.y);x.lineJoin='round';
-  const k=Math.max(s,.43)/s,A=(-20-TR.x)/s,B=(trCvW+20-TR.x)/s,C=(-20-TR.y)/s,D=(trCvH+20-TR.y)/s;
+  /* below 43% zoom the width keeps thinning, but more slowly, and stops at the width of 28% zoom (edges ~0.85 px) */
+  const k=(s>=.43?s:Math.max(.28,.43*Math.sqrt(s/.43)))/s,A=(-20-TR.x)/s,B=(trCvW+20-TR.x)/s,C=(-20-TR.y)/s,D=(trCvH+20-TR.y)/s;
   let cur=null;const set=S=>{if(S===cur)return;if(cur)x.stroke();cur=S;x.beginPath();x.globalAlpha=S.a;x.strokeStyle=S.st;x.lineWidth=S.w*k;x.setLineDash(S.d.length?S.d.map(q=>q*k):[]);};
   for(const e of TR.cv.E){const n=e.n,c=e.c,y1=n.y+n.h,y2=c.y;if(Math.max(n.x,c.x)<A||Math.min(n.x,c.x)>B||y2<C||y1>D)continue;
     set(trStyle(e.el,e.el.getAttribute('class')));const my=y2-28,dx=c.x-n.x,q=Math.min(10,Math.abs(dx)/2),sg=Math.sign(dx);

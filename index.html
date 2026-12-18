@@ -7074,6 +7074,18 @@ function ovLay(ov){scrollTo(0,0);const land=LAND.matches,pc=!PORTRAIT.matches&&!
 }
 /* the app is ready: take the start cover away (the menu, if shown, is already above it) */
 requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=document.getElementById('boot');if(!b)return;b.classList.add('go');setTimeout(()=>b.remove(),200);}));
+/* ?perf in the address: a small box with frames per second, the worst frame and how busy the app is over the last
+   2 s, and the graphics the browser uses (a software one, like SwiftShader or llvmpipe, means hardware acceleration
+   is off). Stays on for the tab (sessionStorage ot.perf); ?perf=0 turns it off. */
+{const q=new URLSearchParams(location.search).get('perf');try{if(q!==null)sessionStorage.setItem('ot.perf',q==='0'?'':'1');}catch(e){}
+ let on=false;try{on=!!sessionStorage.getItem('ot.perf');}catch(e){}
+ if(on){const box=document.createElement('div');box.style.cssText='position:fixed;right:6px;top:6px;z-index:2147483646;background:#000c;color:#9f9;font:11px/1.35 ui-monospace,monospace;padding:4px 7px;border-radius:6px;pointer-events:none;white-space:pre';document.body.appendChild(box);
+  let gpu='?';try{const g=document.createElement('canvas').getContext('webgl');const x=g&&g.getExtension('WEBGL_debug_renderer_info');gpu=x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):(g?'webgl':'no webgl');}catch(e){}
+  gpu=String(gpu).replace(/ANGLE \(|\)$/g,'').slice(0,60);
+  let F=[],busy=0,last=performance.now();
+  try{new PerformanceObserver(l=>{for(const e of l.getEntries())busy+=e.duration;}).observe({type:'longtask',buffered:false});}catch(e){}
+  const loop=t=>{F.push(t-last);last=t;requestAnimationFrame(loop);};requestAnimationFrame(loop);
+  setInterval(()=>{const n=F.length,w=n?Math.max(...F):0;box.textContent=`${(n/2).toFixed(0)} fps · worst ${w.toFixed(0)} ms · busy ${(busy/20).toFixed(0)}%\n${gpu}`;F=[];busy=0;},2000);}}
 </script>
 </body>
 </html>

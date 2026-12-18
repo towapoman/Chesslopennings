@@ -25,7 +25,7 @@ for(const [i,g] of want.entries()){const el=p.locator(`#tpOv .tpC[data-g="${g}"]
   await W(200);}
 console.log(vp,'selected',await p.evaluate(()=>[...document.querySelectorAll('#tpOv .tpC.on')].map(c=>c.dataset.g).join(' ; ')),'| bar',await p.evaluate(()=>document.querySelector('#tpBar').innerText.replace(/\n/g,' / ')),'| still menu',await p.evaluate(()=>!document.querySelector('#tpOv').hidden));
 await p.screenshot({path:__dirname+`/e220_${vp}_sel.png`});
-await p.click('#tpComb');await W(1000);await p.click('#trFit').catch(()=>{});await W(400);
+await p.click('#tpComb');await p.click('#tpView');await W(1000);await p.click('#trFit').catch(()=>{});await W(400);
 console.log(vp,'combined title',await p.evaluate(()=>document.querySelector('#trTitle').textContent),'| regions',await p.evaluate(()=>[...document.querySelectorAll('#trSvg .treg')].map(g=>(g.querySelector('text')||{}).textContent||'-').join(' | ')),'| nodes',await p.evaluate(()=>document.querySelectorAll('#trSvg .tn').length));
 await p.screenshot({path:__dirname+`/e220_${vp}_comb.png`});
 await p.click('#trClose');await W(800);

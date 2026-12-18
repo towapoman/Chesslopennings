@@ -221,14 +221,14 @@ button{-webkit-tap-highlight-color:transparent}button:focus:not(:focus-visible){
 @media (min-width:760px){#trBoard{width:240px}}
 #trG .tn.cur rect{stroke:#fff;stroke-width:3}
 #treeOv{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#trView{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}#trSvg{position:absolute;left:0;top:0;display:block;transform-origin:0 0;overflow:visible}
+#trView{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}#trCv{position:absolute;left:0;top:0;pointer-events:none}#trG .te,#trG .tdot{display:none}#trG .tn>rect{visibility:hidden;pointer-events:all}#trSvg{position:absolute;left:0;top:0;display:block;transform-origin:0 0;overflow:visible}
 #trView .tzoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}#trView .tzoom button{min-width:44px;min-height:40px;font-size:18px;font-weight:800;opacity:.92}#trView .tzoom #trFit{font-size:12px}
 #treeOv .tfoot{padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}#trTip{font-size:13px;color:var(--mut)}#treeOv .tfoot .row{display:flex;gap:8px}#trGo{flex:1;min-height:44px}#trGo:disabled{opacity:.45}#trClr,#trDel{min-height:44px}#trDel.sure{background:var(--bad);color:#fff}#trDel:disabled{opacity:.45}
 .treg{pointer-events:none}.treg text{fill:color-mix(in srgb,var(--fc) 45%,#a29e98);font-size:11px;font-weight:700;letter-spacing:.02em}
-.tn rect{fill:#3c3a37;stroke:#8f8b86;stroke-width:calc(2px*var(--k,1))}.tn text{fill:var(--ink);font:600 13px system-ui,sans-serif}.tn{cursor:pointer}
+.tn rect{fill:#3c3a37;stroke:#8f8b86;stroke-width:2}.tn text{fill:var(--ink);font:600 13px system-ui,sans-serif}.tn{cursor:pointer}
 .tn .fm{fill:#f2c94c;font-weight:800}.tn.on .fm{fill:#fff;text-decoration:underline}
 .tn.inc rect{fill:#34402a;stroke:var(--acc)}.tn.on rect{fill:var(--acc);stroke:var(--acc)}.tn.on text{fill:#fff}
-.te{fill:none;stroke:#8f8b86;stroke-width:calc(3px*var(--k,1));stroke-linejoin:round}.tdot{fill:#c9c6c1;stroke:#262421;stroke-width:calc(2px*var(--k,1))}.tdot.pth{fill:#f2c94c}.te.inc{stroke:var(--acc);stroke-width:calc(4px*var(--k,1))}.te.pth{stroke:#f2c94c;stroke-width:calc(4px*var(--k,1))}.tn.pth rect{stroke:#f2c94c;stroke-width:2.5}.te.gh{stroke-dasharray:6 5;opacity:.6}.tn.gh{opacity:.55}.tn.gh rect{stroke-dasharray:5 4;fill:#2f2d2a}.te.cut{stroke:var(--bad);stroke-width:calc(3px*var(--k,1))}.tn.cut rect{fill:#4a2622;stroke:var(--bad)}.tn .cx,.tn.cut text{fill:#ff6b5e;text-decoration:line-through}.tn .fm.cx{fill:#ff6b5e}
+.te{fill:none;stroke:#8f8b86;stroke-width:3;stroke-linejoin:round}.tdot{fill:#c9c6c1;stroke:#262421;stroke-width:2}.tdot.pth{fill:#f2c94c}.te.inc{stroke:var(--acc);stroke-width:4}.te.pth{stroke:#f2c94c;stroke-width:4}.tn.pth rect{stroke:#f2c94c;stroke-width:2.5}.te.gh{stroke-dasharray:6 5;opacity:.6}.tn.gh{opacity:.55}.tn.gh rect{stroke-dasharray:5 4;fill:#2f2d2a}.te.cut{stroke:var(--bad);stroke-width:3}.tn.cut rect{fill:#4a2622;stroke:var(--bad)}.tn .cx,.tn.cut text{fill:#ff6b5e;text-decoration:line-through}.tn .fm.cx{fill:#ff6b5e}
 #selRow[hidden]{display:none}#selRow{display:flex;justify-content:flex-end;margin:0 0 0 auto;flex:none}#linesSec:not(.open) #selRow{display:none}#selRow button{min-height:30px;font-size:13px;padding:0 10px;background:transparent;border:1px solid #4a4845;color:var(--mut)}
 #lines .ln{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .ck{flex:none;width:20px;height:20px;border-radius:5px;border:2px solid #6b6966;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;vertical-align:middle;box-sizing:border-box}
@@ -4712,15 +4712,19 @@ function trDraw0(){
   const E=[];
   for(const n of TR.all)for(const c of n.kids){const on=c.ids.some(i=>sel.has(i));const y1=n.y+n.h,y2=c.y,my=y2-28,dx=c.x-n.x,r=Math.min(10,Math.abs(dx)/2),sg=Math.sign(dx);
     /* elbow: down from the parent, across, down into the child (rounded corners) */
-    E.push({o:(pth.has(c.id)?2:on||under.has(c.id)?1:0),len:Math.abs(dx),h:`<path class="te${under.has(c.id)?' cut':on?' inc':''}${isGhost(c)?' gh':''}${pth.has(c.id)?' pth':''}" d="${r<1?`M${n.x} ${y1}V${my}H${c.x}V${y2}`:`M${n.x} ${y1}V${my-r}Q${n.x} ${my} ${n.x+sg*r} ${my}H${c.x-sg*r}Q${c.x} ${my} ${c.x} ${my+r}V${y2}`}"/>`});}
+    E.push({o:(pth.has(c.id)?2:on||under.has(c.id)?1:0),len:Math.abs(dx),h:`<path data-e="${c.id}" class="te${under.has(c.id)?' cut':on?' inc':''}${isGhost(c)?' gh':''}${pth.has(c.id)?' pth':''}" d="${r<1?`M${n.x} ${y1}V${my}H${c.x}V${y2}`:`M${n.x} ${y1}V${my-r}Q${n.x} ${my} ${n.x+sg*r} ${my}H${c.x-sg*r}Q${c.x} ${my} ${c.x} ${my+r}V${y2}`}"/>`});}
   E.sort((a,b)=>a.o-b.o||b.len-a.len);for(const e of E)h+=e.h;
   /* a dot where a line splits into branches */
-  for(const n of TR.all)if(n.kids.length>1){const my=n.kids[0].y-28;h+=`<circle class="tdot${n.kids.some(c=>pth.has(c.id))?' pth':''}" cx="${n.x}" cy="${my}" r="6"/>`;}
+  for(const n of TR.all)if(n.kids.length>1){const my=n.kids[0].y-28;h+=`<circle data-d="${n.id}" class="tdot${n.kids.some(c=>pth.has(c.id))?' pth':''}" cx="${n.x}" cy="${my}" r="6"/>`;}
   for(const n of TR.all){const cls=(under.has(n.id)?' cut':TR.on.has(n.id)?' on':n.ids.some(i=>sel.has(i))?' inc':'')+(isGhost(n)?' gh':'')+(pth.has(n.id)?' pth':'');let j=n.d;const fk=i=>!!FLAGS[flKey(TR.g[0],n.mv.slice(0,i+1))];let nf=false;for(let i=n.d;i<n.p;i++)if(fk(i))nf=true;const nk=i=>!!noteAtMv(n.mv.slice(0,i+1));let nn=false;for(let i=n.d;i<n.p;i++)if(nk(i))nn=true;if(!n.up&&noteAtMv([]))nn=true;
     const nfc=TR.fcol.get(n.id);h+=`<g class="tn${cls}${nf?' flg':''}${nfc?' fam':''}"${nfc?` style="--fc:${nfc}"`:''} data-n="${n.id}"><rect x="${n.x-n.w/2}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/>${n.rows.map((r,i)=>{
       const t=r.split(' ').map((w,wi)=>{const red=under.has(n.id)||(C&&C.n===n&&j>=C.k);const fm=r!=='Start'&&(TR.cur&&TR.cur.id===n.id&&TR.k!=null?j===TR.k-1:!i&&!wi&&n.up);j++;const c=[fm?'fm':'',red?'cx':'',r!=='Start'&&fk(j-1)?'fl':'',r!=='Start'&&nk(j-1)?'nt':''].filter(Boolean).join(' ');return c?`<tspan class="${c}">${esc(w)}</tspan>`:esc(w);}).join(' ');
       return `<text x="${n.x}" y="${n.y+20+i*17}" text-anchor="middle">${t}</text>`;}).join('')}${nn?`<g class="tnote" transform="translate(${n.x+n.w/2-7} ${n.y-7})"><rect width="15" height="15" rx="4"/><path d="M4 5h7M4 8h7M4 11h4"/></g>`:''}</g>`;}
   $('#trG').innerHTML=h;
+  {const by=new Map(TR.all.map(n=>[n.id,n])),up=new Map();for(const n of TR.all)for(const c of n.kids)up.set(c.id,n);
+    TR.cv={E:[...document.querySelectorAll('#trG .te')].map(el=>({el,n:up.get(+el.dataset.e),c:by.get(+el.dataset.e)})).filter(e=>e.n&&e.c),
+      D:[...document.querySelectorAll('#trG .tdot')].map(el=>({el,n:by.get(+el.dataset.d)})).filter(e=>e.n),
+      N:[...document.querySelectorAll('#trG .tn')].map(el=>({el,r:el.querySelector(':scope>rect'),n:by.get(+el.dataset.n)})).filter(e=>e.n&&e.r)};}
   /* the svg is drawn once at its own size; moving and zooming only transform it (no redraw, so big trees stay smooth) */
   if(TR.all.length){const R=TR.regs||[],x0=Math.min(...TR.all.map(n=>n.x-n.w/2),...R.map(r=>r.x0))-24,x1=Math.max(...TR.all.map(n=>n.x+n.w/2),...R.map(r=>r.x1))+24,y0=Math.min(...TR.all.map(n=>n.y))-24,y1=Math.max(...TR.all.map(n=>n.y+n.h),...R.map(r=>r.y1))+24,sv=$('#trSvg');
     TR.b={x0,y0};sv.setAttribute('width',x1-x0);sv.setAttribute('height',y1-y0);sv.setAttribute('viewBox',`${x0} ${y0} ${x1-x0} ${y1-y0}`);}
@@ -4740,19 +4744,42 @@ function trPrev(n,k){if(k==null)k=TR.cur===n&&TR.k!=null?TR.k:(n.up?n.d+1:n.p);i
     /* the same note mark as on the main board, in the corner */
     if(t)h+='<div class="trTag" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M5 3h10l4 4v14H5z" fill="#ffd54a" stroke="#7a5a00" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 10h8M8 13.5h8M8 17h5" stroke="#7a5a00" stroke-width="1.6" stroke-linecap="round"/></svg></div>';}
   $('#trBoard').innerHTML=h;trMk();$('#trSave').hidden=!TR.ghost||lines.some(l=>l.side===TR.g[0]&&l.moves.join(' ')===TR.ghost.join(' '));$('#trCut').hidden=!!TR.ghost;if(window.trKeep&&!$('#trPrev').hidden)trKeep();
-  document.querySelectorAll('#trG .tn').forEach(e=>e.classList.toggle('cur',+e.dataset.n===n.id));}
+  document.querySelectorAll('#trG .tn').forEach(e=>e.classList.toggle('cur',+e.dataset.n===n.id));trCvLater();}
 /* pan/zoom: a GPU transform, at most once per frame; while moving it stays a layer, then is redrawn sharp */
 let trXfQ=0,trXfT=0;
-/* Moving and zooming out only move/scale the drawn picture (fast; will-change keeps it from being redrawn every
-   frame), and once they stop the tree is drawn again sharp at that size. Zooming in draws it sharp at every step,
-   so big text never shows blurry. Lines get thicker in tree units when zoomed out (--k, in steps, set once the
-   zoom stops) so they keep about 1.3 px on screen and never fade or break up. */
-let trLastS=0,trK=1;
+/* The text moves/scales as one picture (fast; will-change keeps it from being redrawn every frame while moving or
+   zooming out), and once that stops it is drawn again sharp. Zooming in draws it sharp at every step, so big text
+   never shows blurry. The lines and boxes are on the canvas below (trCvDraw), redrawn in the same frame. */
+let trLastS=0;
+/* Lines, dots and the boxes' fill and outline are painted on a canvas under the svg's text, every frame, sharp at
+   any zoom. Their width follows the zoom smoothly like the rest of the tree, but stops thinning below 43% zoom
+   (about 1.3 px), so they never break up or vanish, and never jump. Colours come from the same CSS classes. */
+const trCvs=document.createElement('canvas');trCvs.id='trCv';$('#trView').insertBefore(trCvs,$('#trSvg'));
+let trCvW=0,trCvH=0,trCvQ=0;const trSt=new Map();
+function trStyle(el,key,g){let S=trSt.get(key);if(!S){const c=getComputedStyle(el),d=c.strokeDasharray;
+    S={f:c.fill==='none'?'':c.fill,st:c.stroke==='none'?'':c.stroke,w:parseFloat(c.strokeWidth)||0,d:!d||d==='none'?[]:d.split(/[ ,]+/).map(parseFloat).filter(v=>v>=0),a:+getComputedStyle(g||el).opacity};trSt.set(key,S);}return S;}
+function trCvDraw(){trCvQ=0;const v=$('#trView');
+  if(!trCvW){trCvW=v.clientWidth;trCvH=v.clientHeight;const r=devicePixelRatio||1;trCvs.width=Math.round(trCvW*r);trCvs.height=Math.round(trCvH*r);trCvs.style.width=trCvW+'px';trCvs.style.height=trCvH+'px';}
+  const x=trCvs.getContext('2d'),r=trCvs.width/(trCvW||1),s=TR.s;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,trCvs.width,trCvs.height);
+  if(!TR.cv||!trCvW||$('#treeOv').hidden)return;
+  x.setTransform(r*s,0,0,r*s,r*TR.x,r*TR.y);x.lineJoin='round';
+  const k=Math.max(s,.43)/s,A=(-20-TR.x)/s,B=(trCvW+20-TR.x)/s,C=(-20-TR.y)/s,D=(trCvH+20-TR.y)/s;
+  let cur=null;const set=S=>{if(S===cur)return;if(cur)x.stroke();cur=S;x.beginPath();x.globalAlpha=S.a;x.strokeStyle=S.st;x.lineWidth=S.w*k;x.setLineDash(S.d.length?S.d.map(q=>q*k):[]);};
+  for(const e of TR.cv.E){const n=e.n,c=e.c,y1=n.y+n.h,y2=c.y;if(Math.max(n.x,c.x)<A||Math.min(n.x,c.x)>B||y2<C||y1>D)continue;
+    set(trStyle(e.el,e.el.getAttribute('class')));const my=y2-28,dx=c.x-n.x,q=Math.min(10,Math.abs(dx)/2),sg=Math.sign(dx);
+    x.moveTo(n.x,y1);if(q<1){x.lineTo(n.x,my);x.lineTo(c.x,my);}else{x.lineTo(n.x,my-q);x.quadraticCurveTo(n.x,my,n.x+sg*q,my);x.lineTo(c.x-sg*q,my);x.quadraticCurveTo(c.x,my,c.x,my+q);}x.lineTo(c.x,y2);}
+  if(cur)x.stroke();cur=null;
+  const paint=(G)=>{for(const [S,L] of G){x.globalAlpha=S.a;x.setLineDash(S.d.length?S.d.map(q=>q*k):[]);x.beginPath();for(const f of L)f();if(S.f){x.fillStyle=S.f;x.fill();}if(S.st&&S.w){x.strokeStyle=S.st;x.lineWidth=S.w*k;x.stroke();}}};
+  const G1=new Map();for(const e of TR.cv.D){const n=e.n,y=n.kids[0].y-28;if(n.x+6<A||n.x-6>B||y+6<C||y-6>D)continue;const S=trStyle(e.el,e.el.getAttribute('class'));if(!G1.has(S))G1.set(S,[]);G1.get(S).push(()=>{x.moveTo(n.x+6,y);x.arc(n.x,y,6,0,7);});}
+  const G2=new Map();for(const e of TR.cv.N){const n=e.n,x0=n.x-n.w/2;if(x0+n.w<A||x0>B||n.y+n.h<C||n.y>D)continue;const g=e.el,S=trStyle(e.r,'n|'+g.getAttribute('class')+'|'+g.style.getPropertyValue('--fc'),g);if(!G2.has(S))G2.set(S,[]);G2.get(S).push(()=>{x.roundRect(x0,n.y,n.w,n.h,8);});}
+  paint(G2);paint(G1);x.globalAlpha=1;}
+const trCvLater=()=>{if(!trCvQ)trCvQ=requestAnimationFrame(trCvDraw);};
+new ResizeObserver(()=>{trCvW=0;trCvLater();}).observe($('#trView'));
 function trXf(){if(trXfQ)return;trXfQ=requestAnimationFrame(()=>{trXfQ=0;const sv=$('#trSvg'),b=TR.b||{x0:0,y0:0};
   const zin=TR.s>trLastS+1e-9;trLastS=TR.s;
   sv.style.willChange=zin?'':'transform';sv.style.transform=`translate(${TR.x+b.x0*TR.s}px,${TR.y+b.y0*TR.s}px) scale(${TR.s})`;
-  clearTimeout(trXfT);trXfT=setTimeout(()=>{sv.style.willChange='';
-    const k=TR.s>=.43?1:+Math.pow(2,Math.round(Math.log2(1.3/(3*TR.s))*3)/3).toFixed(2);if(k!==trK){trK=k;sv.style.setProperty('--k',Math.max(1,k));}},250);});}
+  if(trCvQ){cancelAnimationFrame(trCvQ);}trCvDraw();
+  clearTimeout(trXfT);trXfT=setTimeout(()=>{sv.style.willChange='';},250);});}
 function trFitIn(x0,y0,W,H,mid){const minx=Math.min(...TR.all.map(n=>n.x-n.w/2)),maxx=Math.max(...TR.all.map(n=>n.x+n.w/2)),w=maxx-minx,h=Math.max(...TR.all.map(n=>n.y+n.h));
   TR.s=Math.max(.05,Math.min(1.2,(W-24)/w,(H-28)/h));
   TR.x=x0+(W-(maxx+minx)*TR.s)/2;TR.y=y0+(mid?Math.max(14,(H-h*TR.s)/2):14);trXf();}

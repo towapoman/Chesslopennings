@@ -22,7 +22,7 @@ await p.click('#tpRen');await p.fill('#tpNm','Open games');await p.keyboard.pres
 await pick('Open games');await pick('Scotch');await p.click('#tpComb');await p.fill('#tpNm','Big');await p.click('#tpSave');await W(400);
 console.log(vp,'3 merged merge',await cards(),'| MG',await p.evaluate(()=>localStorage.getItem('ot.merges')));
 await p.reload();await W(1500);await p.evaluate(()=>window.tpOpen());await W(800);console.log(vp,'4 after reload',await cards());
-await pick('Big');await p.click('#tpDelS');await W(100);console.log(vp,'del text',await p.textContent('#tpDelS'));await p.click('#tpDelS');await W(400);
+await pick('Big');console.log(vp,'bar',await p.evaluate(()=>document.querySelector('#tpBar').innerText.replace(/\n/g,' / ')));await p.click('#tpUnm');await W(400);
 console.log(vp,'5 merge deleted',await cards(),'| lines',await p.evaluate(()=>JSON.parse(localStorage.getItem('ot.lines.v1')).length));
 await pick('Italian');await pick('Scotch');await p.click('#tpComb');await p.click('#tpView');await W(1000);
 console.log(vp,'6 just view title',await p.textContent('#trTitle'),'| MG',await p.evaluate(()=>localStorage.getItem('ot.merges')));

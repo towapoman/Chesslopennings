@@ -225,10 +225,10 @@ button{-webkit-tap-highlight-color:transparent}button:focus:not(:focus-visible){
 #trView .tzoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}#trView .tzoom button{min-width:44px;min-height:40px;font-size:18px;font-weight:800;opacity:.92}#trView .tzoom #trFit{font-size:12px}
 #treeOv .tfoot{padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}#trTip{font-size:13px;color:var(--mut)}#treeOv .tfoot .row{display:flex;gap:8px}#trGo{flex:1;min-height:44px}#trGo:disabled{opacity:.45}#trClr,#trDel{min-height:44px}#trDel.sure{background:var(--bad);color:#fff}#trDel:disabled{opacity:.45}
 .treg{pointer-events:none}.treg text{fill:color-mix(in srgb,var(--fc) 45%,#a29e98);font-size:11px;font-weight:700;letter-spacing:.02em}
-.tn rect{fill:#3c3a37;stroke:#8f8b86;stroke-width:2}.tn text{fill:var(--ink);font:600 13px system-ui,sans-serif}.tn{cursor:pointer}
+.tn rect{fill:#3c3a37;stroke:#8f8b86;stroke-width:calc(2px*var(--k,1))}.tn text{fill:var(--ink);font:600 13px system-ui,sans-serif}.tn{cursor:pointer}
 .tn .fm{fill:#f2c94c;font-weight:800}.tn.on .fm{fill:#fff;text-decoration:underline}
 .tn.inc rect{fill:#34402a;stroke:var(--acc)}.tn.on rect{fill:var(--acc);stroke:var(--acc)}.tn.on text{fill:#fff}
-.te{fill:none;stroke:#8f8b86;stroke-width:3;stroke-linejoin:round}.tdot{fill:#c9c6c1;stroke:#262421;stroke-width:2}.tdot.pth{fill:#f2c94c}.te.inc{stroke:var(--acc);stroke-width:4}.te.pth{stroke:#f2c94c;stroke-width:4}.tn.pth rect{stroke:#f2c94c;stroke-width:2.5}.te.gh{stroke-dasharray:6 5;opacity:.6}.tn.gh{opacity:.55}.tn.gh rect{stroke-dasharray:5 4;fill:#2f2d2a}.te.cut{stroke:var(--bad);stroke-width:3}.tn.cut rect{fill:#4a2622;stroke:var(--bad)}.tn .cx,.tn.cut text{fill:#ff6b5e;text-decoration:line-through}.tn .fm.cx{fill:#ff6b5e}
+.te{fill:none;stroke:#8f8b86;stroke-width:calc(3px*var(--k,1));stroke-linejoin:round}.tdot{fill:#c9c6c1;stroke:#262421;stroke-width:calc(2px*var(--k,1))}.tdot.pth{fill:#f2c94c}.te.inc{stroke:var(--acc);stroke-width:calc(4px*var(--k,1))}.te.pth{stroke:#f2c94c;stroke-width:calc(4px*var(--k,1))}.tn.pth rect{stroke:#f2c94c;stroke-width:2.5}.te.gh{stroke-dasharray:6 5;opacity:.6}.tn.gh{opacity:.55}.tn.gh rect{stroke-dasharray:5 4;fill:#2f2d2a}.te.cut{stroke:var(--bad);stroke-width:calc(3px*var(--k,1))}.tn.cut rect{fill:#4a2622;stroke:var(--bad)}.tn .cx,.tn.cut text{fill:#ff6b5e;text-decoration:line-through}.tn .fm.cx{fill:#ff6b5e}
 #selRow[hidden]{display:none}#selRow{display:flex;justify-content:flex-end;margin:0 0 0 auto;flex:none}#linesSec:not(.open) #selRow{display:none}#selRow button{min-height:30px;font-size:13px;padding:0 10px;background:transparent;border:1px solid #4a4845;color:var(--mut)}
 #lines .ln{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .ck{flex:none;width:20px;height:20px;border-radius:5px;border:2px solid #6b6966;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;vertical-align:middle;box-sizing:border-box}
@@ -4743,9 +4743,16 @@ function trPrev(n,k){if(k==null)k=TR.cur===n&&TR.k!=null?TR.k:(n.up?n.d+1:n.p);i
   document.querySelectorAll('#trG .tn').forEach(e=>e.classList.toggle('cur',+e.dataset.n===n.id));}
 /* pan/zoom: a GPU transform, at most once per frame; while moving it stays a layer, then is redrawn sharp */
 let trXfQ=0,trXfT=0;
+/* Moving and zooming out only move/scale the drawn picture (fast; will-change keeps it from being redrawn every
+   frame), and once they stop the tree is drawn again sharp at that size. Zooming in draws it sharp at every step,
+   so big text never shows blurry. Lines get thicker in tree units when zoomed out (--k, in steps, set once the
+   zoom stops) so they keep about 1.3 px on screen and never fade or break up. */
+let trLastS=0,trK=1;
 function trXf(){if(trXfQ)return;trXfQ=requestAnimationFrame(()=>{trXfQ=0;const sv=$('#trSvg'),b=TR.b||{x0:0,y0:0};
-  sv.style.willChange='transform';sv.style.transform=`translate(${TR.x+b.x0*TR.s}px,${TR.y+b.y0*TR.s}px) scale(${TR.s})`;
-  clearTimeout(trXfT);trXfT=setTimeout(()=>{sv.style.willChange='';},250);});}
+  const zin=TR.s>trLastS+1e-9;trLastS=TR.s;
+  sv.style.willChange=zin?'':'transform';sv.style.transform=`translate(${TR.x+b.x0*TR.s}px,${TR.y+b.y0*TR.s}px) scale(${TR.s})`;
+  clearTimeout(trXfT);trXfT=setTimeout(()=>{sv.style.willChange='';
+    const k=TR.s>=.43?1:+Math.pow(2,Math.round(Math.log2(1.3/(3*TR.s))*3)/3).toFixed(2);if(k!==trK){trK=k;sv.style.setProperty('--k',Math.max(1,k));}},250);});}
 function trFitIn(x0,y0,W,H,mid){const minx=Math.min(...TR.all.map(n=>n.x-n.w/2)),maxx=Math.max(...TR.all.map(n=>n.x+n.w/2)),w=maxx-minx,h=Math.max(...TR.all.map(n=>n.y+n.h));
   TR.s=Math.max(.05,Math.min(1.2,(W-24)/w,(H-28)/h));
   TR.x=x0+(W-(maxx+minx)*TR.s)/2;TR.y=y0+(mid?Math.max(14,(H-h*TR.s)/2):14);trXf();}

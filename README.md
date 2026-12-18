@@ -10,3 +10,5 @@ Rules by chess.js (BSD-2). Pieces: cburnett by Colin M.L. Burnett (GPLv2+). Open
 - Flash font: Bangers, SIL Open Font License 1.1.
 
 Full list with licenses: [CREDITS.md](CREDITS.md). License texts are in `LICENSES/`.
+
+Developer handoff (how the app is built, rules, tests): [HANDOFF.md](HANDOFF.md).

@@ -1,0 +1,11 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const vn=process.argv[2];
+const V={phoneV:devices['Pixel 5'],phoneH:devices['Pixel 5 landscape'],pcH:{viewport:{width:1366,height:768}},pcV:{viewport:{width:1080,height:1700}}};
+const c=await b.newContext(V[vn]);const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));
+const probe=()=>p.evaluate(()=>({open:document.querySelector('#landing').open,zoom:document.documentElement.classList.contains('zooming'),anims:document.getAnimations().filter(a=>a.playState==='running').length}));
+await p.goto('http://localhost:8767/?a=1');await p.waitForTimeout(60);const l1=await probe();
+await p.evaluate(()=>document.querySelector('#landLinks button').click());await p.waitForTimeout(1500);
+await p.goBack();await p.waitForTimeout(100);const b1=await probe();await p.waitForTimeout(1200);const b2=await probe();
+await p.reload();await p.waitForTimeout(800);await p.goBack();await p.waitForTimeout(800);
+await p.goto('http://localhost:8767/?a=2');await p.waitForTimeout(60);const l2=await probe();
+const ok=l1.open&&!l1.zoom&&l1.anims===0&&b1.open&&b1.zoom&&b2.open&&!b2.zoom&&l2.open&&!l2.zoom&&!er.length;
+console.log(vn,ok?'OK':'FAIL',JSON.stringify({l1,b1,b2,l2,er}));await b.close();})();

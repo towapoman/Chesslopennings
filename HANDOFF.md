@@ -1,0 +1,202 @@
+# Opening Trainer — developer handoff
+
+Everything needed to keep working on this app in a new chat. Read this before changing anything.
+
+## 1. Where things are
+
+| What | Where |
+|---|---|
+| Main app (the one the owner uses) | repo `towapoman/Chesslopennings`, live at https://towapoman.github.io/Chesslopennings/ |
+| Test app (copy for trying things) | repo `towapoman/Chesslopennings-test`, live at https://towapoman.github.io/Chesslopennings-test/ |
+| Friend's fork (read only, ideas come from it) | `Jaime-Fe-Ro/chesslopennings-test` (last commit reviewed: `82d42a6`) |
+| Hosting | GitHub Pages from the `main` branch of each repo. Pushing to `main` = live within about a minute. |
+| Work branch (main repo) | `claude/epic-dijkstra-igq46p`. It is pushed to `main` on every change. |
+
+**Every change goes into both apps** (main and test), unless the owner says otherwise. The two `index.html` files are
+almost the same. Known differences:
+- Main has a compact settings menu: the `/* settings menu: compact */` CSS and the `#gearMenu` width.
+- Main has a "photo always fills the frame" profile-photo crop `clamp()`; the test app has the older loose crop.
+- `sw.js` cache names differ.
+- The icons differ.
+
+Patch both with the same script (Python `str.replace` with an `assert s.count(old)==1`) so the edit lands identically.
+
+## 2. Owner's rules (important)
+
+- **Language.** Reply in Spanish, very short, simple words. The owner mixes Spanish and English and can be blunt. Never invent numbers or claim untested results.
+- **Autonomy.** Work on your own; don't ask questions you can answer yourself.
+- **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
+  - Main app: `ot-v234` is live, so the next is `ot-v235.
+  - Test app: `ot-t19` is live, so the next is `ot-t20`.
+- **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
+- **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
+- **Commits:** one commit per feature, easy to revert.
+- **"No leeches":** friend/direct games are P2P (PeerJS) or local only, never through Lichess. Lichess is optional (OAuth) and used only for its explorer and Lichess online play.
+- **Art:** don't recreate chess.com art or assets.
+- **Missing file:** `lines/scandinavian-icelandic.txt` is not in the repo. Don't ask about it.
+- **Testing:**
+  - Test with headless Playwright (Chromium) before pushing, phone and PC, and **run tests in parallel** (one node process per case).
+  - Look at screenshots and check the console for errors.
+  - `peerjs.com` connection errors in tests are expected (sandbox network); ignore them.
+- **Video:** the owner sends videos, but the assistant can't hear their audio. Ask them to describe the issue in text.
+
+Push pattern (main repo):
+```sh
+git fetch -q; git log --oneline HEAD..origin/main   # must be empty, otherwise merge first
+sed -i "s/const C='ot-v233'/const C='ot-v234'/" sw.js
+git add -A && git commit -m "Short description"
+git push origin HEAD            # work branch
+git push origin HEAD:main       # live site
+```
+Test repo: same, with `ot-tNN`, and push `HEAD:main`.
+
+Restore points (main repo): `ad985d5` = v223 (before the test-app changes were merged into main), `b5a0e0b` = v220.
+
+## 3. Files
+
+| File | What |
+|---|---|
+| `index.html` | **The whole app** (~6800 lines): CSS, HTML, one module script. chess.js 1.4.0 and the cburnett piece SVGs are inlined. |
+| `sw.js` | Service worker, network-first with `cache:'no-cache'`, cache used only offline. Bump `C` on every push. |
+| `manifest.webmanifest` | PWA manifest: `display: standalone` (not fullscreen: Android resized the window as the system bars toggled), `launch_handler: focus-existing`. `manifest-test.webmanifest` is the test app's variant. |
+| `book/000.json`–`127.json` | Built-in opening explorer (move counts, Lichess 2019 1600+ and masters), sharded; `loadShard(i)`. |
+| `puzzles/<rating>/<k>.gz` | Lichess puzzle DB (CC0), sharded by rating 1000–2900. |
+| `engine/` | Stockfish.js 19 lite single-threaded (wasm), runs in a Worker. |
+| `lib/peerjs.min.js` | PeerJS, loaded on demand for P2P/friends. |
+| `pieces/<set>/{w,b}{K,Q,R,B,N,P}.svg` | Extra piece sets. |
+| `pieces/gen-*.py` | Generators for the piece sets:<br>• `gen-sets.py`: bauhaus, deco, cathedral (folder `cathedral`, written by the stained-glass part), minimal, zombie, xmas, words, meat<br>• `gen-cubist.py`: cubist<br>• `gen-glass.py`: crystal |
+| `CREDITS.md`, `LICENSES/` | Third-party licenses. Keep them updated when adding anything. |
+| `dev/tests/` | Playwright test scripts (see section 7). |
+
+## 4. Code map (`index.html` script, approx. line numbers)
+
+| Line | Section |
+|---|---|
+| ~600–3990 | chess.js (inlined library) |
+| 3990 | position helpers, end-of-game rules |
+| 4009 | board rendering, input, pre-moves |
+| 4098 | drawings (right-click highlights/arrows, like chess.com) |
+| 4224 | moves list & navigation |
+| 4305 | explorer, language (EN/ES, `L('en','es')` / `L2`), arrows (engine / popular / mixed) |
+| 4463 | live Lichess explorer (only if Lichess connected, OAuth PKCE) |
+| 4516 | saved lines (repertoire) |
+| 4584 | tree diagram of an opening ("Every single move tree", tree preview board, Cut, Fit) |
+| 4964 | position notes, flags |
+| 5100 | drill (+ Analyse inside drill, drill-exit dialog `#dxOv`) |
+| 5239 | render |
+| 5255 | sound (synthesised, no files) |
+| 5321 | engine (Stockfish worker) |
+| 5438 | Games history + import (pasted moves or PGN; chess.com "Export PGN" works) |
+| 5465 | Profile (name, picture + crop, own Elo, games by speed) |
+| ~5530 | **start menu (`#landing` dialog), zoom/fade, history/Back model** (see section 6) |
+| 5720 | play the computer (Stockfish, 8 levels) |
+| 5750 | board themes, piece sets |
+| 5764 | main navigation (tab bar on portrait phones, rail elsewhere) |
+| 5833 | account sync (only inside Claude artifacts; no-op on GitHub Pages) |
+| 5881 | puzzles + Learn hub (trainings/"Progress" runs, free practice, mistake review, history) |
+| 6210 | vision training (coordinates / notation moves) |
+| 6268 | play online: Lichess (`NET` object), direct/friend P2P games (PeerJS, ids `chesslop-<code>`, `chesslop-u-<friendId>`) |
+
+## 5. localStorage keys (all prefixed `ot.`)
+
+Never wipe these. The main data:
+- `ot.lines.v1`: saved lines.
+- `ot.pos.v1`
+- `ot.notes`, `ot.flags`
+- `ot.miss`: drill mistakes.
+- `ot.games`
+- `ot.prof`: profile.
+- `ot.friends`, `ot.fid`
+- `ot.elo`, `ot.rating`
+- `ot.pz*`: puzzle rating, runs, history, seen.
+- `ot.vision`
+- Settings: `ot.theme`, `ot.pieces`, `ot.lang`, `ot.sound`, `ot.arrows`, …
+- `ot.bsnap`: board snapshot, used for the first frame.
+- `ot.li*`: Lichess token/PKCE.
+
+Full list:
+`anim arrMe arrSrc arrThem arrows botLv bsnap coords elo eloT exOpen fid flags frPend friends games groups iosHint lang legal liAfter liPkce liScope liTok lines.v1 linesOpen marks miss movesOne movesOpen notes onCol onLive onRated onTc2 onTcMore order.* p2g p2gid pieces pos.v1 prof pz pzHist pzN pzR pzRun pzRuns pzSeen ratedG rating sound spd theme trBoardW vision xg`
+
+sessionStorage: `ot.root`, a flag used when jumping to the first history entry (see section 6).
+
+## 6. Start menu, zoom, and phone Back (hard-won, read before touching)
+
+### Menu and zoom
+- **What the menu is.** A `<dialog id="landing">` with a blurred board grid (`#landBoard>span`) that copies the live board's pieces (`syncPieces`, 88% piece size, last-move highlight).
+- **Opening the app** shows the menu still, with no animation (`showMenu(1)`).
+- **Tapping Board**, or the menu's board picture, runs `enter(tab)`. The grid zooms into the live board and the menu fades (550 ms); other tabs just fade (300 ms).
+- **Back from the board** runs `showMenu()`, the reverse zoom. `fadeMenu()` is used for tabs that were opened from the menu.
+- **Back during the zoom** reverses the running animations (`run`, `undo`); tapping again goes forward.
+- Finished fill-forwards fades are cancelled, or they leave an invisible menu.
+- `history.scrollRestoration='manual'`, `scrollTo(0,0)` under the menu, and `overscroll-behavior-y:none` (no pull-to-refresh).
+
+### History model
+- The menu's entry has `state=null`. Entries above it are `{lb:1,n:k}`, where `k` is the number of entries above the menu's.
+- **Why entries are added on taps.** Chrome on Android skips, on Back, history entries that a page adds without a tap in between. An entry pushed while handling Back would make the next Back leave the app.
+- **How it works:**
+  - Every trusted click in the app (menu closed) pushes one more entry (`lbPush`), up to 20.
+  - Back just walks down those entries.
+  - When Back goes to the menu, `toMenuEntry()` runs `history.go(-curN)` to land on the `null` entry; that popstate is ignored via `skipPop`. Back from the menu then leaves the app.
+  - `stay()` only pushes if we are on the `null` entry (fallback).
+- **What one Back does.** The `popstate` handler does one action, in priority order:
+  1. Crop → Note → puzzle history → Games → Vision → Puzzle → drill-exit dialog.
+  2. Tree. If it was opened from the board's "On tree" (`window.treeFromBoard`), Back goes to the board.
+  3. A Learn sub-page goes up one level.
+  4. Page stack (`PG`) back.
+  5. A game in progress: stay.
+  6. Drilling on the board: ask "Exit drill mode?" (Yes saves the mistakes into `ot.miss`, then stops; No keeps drilling).
+  7. Another tab:
+     - opened from the menu (`window.navFrom==='menu'`) → fade back to the menu;
+     - opened from the board → go to the board.
+  8. Board → menu.
+- **Older copies of the installed app.** Android can stack an older copy of the installed app in the same window. Handled with the Navigation API:
+  - `APP` is the display-mode check.
+  - Old copies hide themselves and keep going back (`exitStart`/`exitStep`).
+  - A fresh launch moves to the first entry (`rootGo` / `rootArrive`, sessionStorage `ot.root`).
+  - If odd Back behaviour appears after an update, tell the owner to swipe the app away from Recents once.
+
+## 7. Testing (`dev/tests/`)
+
+How to run:
+- Serve the repo: `python3 -m http.server 8767` from the repo root. Most tests hard-code port 8767.
+- Run each test with `node <test>.js [...]`, using Playwright's Chromium.
+- Run them in parallel, one process each: several pages in one browser slow the animation clock and give false failures.
+
+| Script | Checks |
+|---|---|
+| `t197.js phone` / `t197.js pc` | Back matrix over all screens. Expect `FAILS 0`. |
+| `t180m.js` | 10 screens × 20 enter/back cases, phone/PC, portrait/landscape. Expect no `fail` lines. |
+| `t185b.js 8767` | 160 random tap/Back sequences. Timing-sensitive: a rare failure under heavy CPU load is a test artefact; re-run it alone. |
+| `t187.js` | Invisible-menu regression. |
+| `t201.js` | Old installed-app copies (injected standalone `matchMedia`). |
+| `t202.js` | "On tree" → Back → board; drill → Back → Yes/No dialog, mistakes saved. |
+| `t204.js phoneV\|phoneH\|pcH\|pcV` | Opening the app shows the menu without animation; Back from the board zooms. |
+| `t206.js <port> <scenario>` | Back that follows **Chrome's skip rule**. The normal Playwright `goBack` does not skip entries, so it can't show the real phone bug. Scenarios: `puzHist`, `puzTrain`, `board`, `boardLearn`, `tabsHop`, `vision`. Each must step back to `MENU` and only then `LEFT`. |
+| `prevL.js <set>` | Preview image of a piece set on brown squares. |
+| `nav.js`, `probe.js` | Helpers. |
+
+## 8. Features (what exists)
+
+- **Board.** Move list, engine eval, explorer arrows (engine, popular moves or mixed), Elo/mode filters, pre-moves, drawings, flip, fullscreen, notes and flags. Themes: green, brown, blue, gray, purple. 11 piece sets: Classic (cburnett), minimal, cubist, bauhaus, deco, cathedral (stained glass), **Glass (`crystal`, newest)**, zombie, xmas, meat, words.
+- **Saved lines.** Save, import/export text, Drill (this line / from here / all / missed), Analyse inside drills.
+- **Tree.** Per-opening tree diagram, "Every single move tree", preview board, Cut, Fit, notes and flags.
+- **Play:**
+  - against the computer (Stockfish, 8 levels, from any position);
+  - Lichess online (optional OAuth): seek, challenge, friends, clocks, draw/resign;
+  - Direct/friend P2P games: PeerJS, own Elo, rematch, end screen.
+- **Learn.**
+  - Puzzles: rating, "Progress" training runs (adaptive), free practice, mistake review, history, analysis.
+  - Vision training.
+- **Profile.** Name, photo with crop, own Elo, games (played and imported; import pasted PGN/moves, e.g. chess.com "Export PGN").
+- **Start menu.** Big Board button plus Tree / Play / Learn / Profile.
+- **Language.** EN/ES.
+- **PWA.** Installable, works offline after the first load.
+
+## 9. Last state (2026-12-18)
+
+All of the following are pushed and live in both apps:
+- Back fixes (sections 6 and 7).
+- Opening the app shows the menu still.
+- Glass piece set.
+
+Nothing is pending.

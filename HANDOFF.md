@@ -26,7 +26,7 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Language.** Reply in Spanish, very short, simple words. The owner mixes Spanish and English and can be blunt. Never invent numbers or claim untested results.
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v243` is live, so the next is `ot-v244`.
+  - Main app: `ot-v244` is live, so the next is `ot-v245`.
   - Test app: `ot-t19` is live, so the next is `ot-t20`.
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
@@ -43,7 +43,7 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 Push pattern (main repo):
 ```sh
 git fetch -q; git log --oneline HEAD..origin/main   # must be empty, otherwise merge first
-sed -i "s/const C='ot-v243'/const C='ot-v244'/" sw.js
+sed -i "s/const C='ot-v244'/const C='ot-v245'/" sw.js
 git add -A && git commit -m "Short description"
 git push origin HEAD            # work branch
 git push origin HEAD:main       # live site
@@ -61,7 +61,7 @@ Restore points (main repo): `ad985d5` = v223 (before the test-app changes were m
 | `manifest.webmanifest` | PWA manifest: `display: standalone` (not fullscreen: Android resized the window as the system bars toggled), `launch_handler: focus-existing`. `manifest-test.webmanifest` is the test app's variant. |
 | `book/000.json`–`127.json` | Built-in opening explorer (move counts, Lichess 2019 1600+ and masters), sharded; `loadShard(i)`. |
 | `puzzles/<rating>/<k>.gz` | Lichess puzzle DB (CC0), sharded by rating 1000–2900. |
-| `engine/` | Stockfish.js 19 lite single-threaded (wasm), runs in a Worker. |
+| `engine/` | Stockfish.js 19 lite single-threaded (wasm), runs in a Worker. The analysis starts 250 ms after a move (`engLater`), stops after 2.5 s, and waits while the menu is open or the app is hidden (`engQuiet`, `engStop`). |
 | `lib/peerjs.min.js` | PeerJS, loaded on demand for P2P/friends. |
 | `pieces/<set>/{w,b}{K,Q,R,B,N,P}.svg` | Extra piece sets. |
 | `pieces/gen-*.py` | Generators for the piece sets:<br>• `gen-sets.py`: bauhaus, deco, cathedral (folder `cathedral`, written by the stained-glass part), minimal, zombie, xmas, words, meat<br>• `gen-cubist.py`: cubist<br>• `gen-glass.py`: crystal |

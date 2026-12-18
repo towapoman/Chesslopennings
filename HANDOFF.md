@@ -26,7 +26,7 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Language.** Reply in Spanish, very short, simple words. The owner mixes Spanish and English and can be blunt. Never invent numbers or claim untested results.
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v239` is live, so the next is `ot-v240`.
+  - Main app: `ot-v240` is live, so the next is `ot-v241`.
   - Test app: `ot-t19` is live, so the next is `ot-t20`.
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
@@ -43,7 +43,7 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 Push pattern (main repo):
 ```sh
 git fetch -q; git log --oneline HEAD..origin/main   # must be empty, otherwise merge first
-sed -i "s/const C='ot-v239'/const C='ot-v240'/" sw.js
+sed -i "s/const C='ot-v240'/const C='ot-v241'/" sw.js
 git add -A && git commit -m "Short description"
 git push origin HEAD            # work branch
 git push origin HEAD:main       # live site

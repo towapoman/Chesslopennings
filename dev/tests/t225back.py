@@ -47,7 +47,7 @@ with sync_playwright() as p:
         page.evaluate("() => [...document.querySelectorAll('#landLinks button')].find(b => /jugar|play/i.test(b.textContent)).click()")
         page.wait_for_timeout(700)
         t = page.inner_text("#onSide")
-        exp(all(x in t for x in ["Jugar a través de Lichess","Jugar contra la computadora","Jugar con un amigo directo"]), name+" hub buttons visible")
+        exp(all(x in t for x in ["Jugar a través de Lichess","Jugar contra la computadora","Jugar con un amigo"]) and "Jugar con un amigo directo" not in t, name+" hub buttons visible")
         page.screenshot(path=f"dev/tests/t225-out/{name}-hub2.png")
         exp(not err, name+" console", str(err))
         c.close()

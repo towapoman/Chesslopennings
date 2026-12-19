@@ -56,7 +56,7 @@ with sync_playwright() as p:
         t = side_text(page)
         exp("Jugar a través de Lichess" in t, name + " hub Lichess")
         exp("Jugar contra la computadora" in t, name + " hub computer")
-        exp("Jugar con un amigo directo" in t, name + " hub friend")
+        exp("Jugar con un amigo" in t and "Jugar con un amigo directo" not in t, name + " hub friend")
         exp("Empezar partida" not in t, name + " hub has no start yet")
         page.screenshot(path=os.path.join(OUT, f"{name}-hub.png"))
         page.click("#liB")

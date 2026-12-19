@@ -14,10 +14,10 @@ const back=async()=>{if(!p.url().startsWith('http')){out.push('LEFT');return;}
 const tapT=async re=>{const h=await p.evaluateHandle(r=>[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&b.getBoundingClientRect().width).find(b=>new RegExp(r).test(b.textContent+' '+b.id+' '+(b.getAttribute('aria-label')||''))),re);
  const el=h.asElement();if(!el)throw 'no '+re;await el.click();await p.waitForTimeout(900);out.push('['+re+'] '+await V());};
 const S={
- puzHist:['#landLinks button >> text=Learn','Puzzles','History','B','B','B','B'],
- puzTrain:['#landLinks button >> text=Learn','Puzzles','New.training','Start.training','B','B','B','B','B'],
+ puzHist:['#landLinks button >> text=Learn','History','B','B','B'],
+ puzTrain:['#landLinks button >> text=Learn','New.training','Start.training','B','B','B'],
  board:['#landLinks button >> text=Board','B','B'],
- boardLearn:['#landLinks button >> text=Board','#appNav [data-tab=learn]','Puzzles','History','B','B','B','B','B','B'],
+ boardLearn:['#landLinks button >> text=Board','#appNav [data-tab=learn]','History','B','B','B','B'],
  tabsHop:['#landLinks button >> text=Learn','#appNav [data-tab=profile]','B','B'],
  vision:['#landLinks button >> text=Learn','Vision.training','B','B','B'],
 }[scen];

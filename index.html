@@ -5033,6 +5033,9 @@ $('#trPX').onclick=e=>{e.stopPropagation();if(pvArm!=='trPX')return;pvArm=null;$
   let pvTap=null;
   const dbl=e=>{if(e.type!=='pointerup'||!st||pz||Math.hypot(e.clientX-st.x,e.clientY-st.y)>=8)return false;const t=Date.now();
     if(pvTap&&t-pvTap.t<350&&Math.hypot(e.clientX-pvTap.x,e.clientY-pvTap.y)<14){pvTap=null;
+      /* the tree closes under the finger or mouse: a click that comes just after (a phone's tap, or a mouse's late
+         click) would land on what is now there, like the Play button in the side bar; drop clicks for half a second */
+      {const kill=ev=>{ev.stopPropagation();ev.preventDefault();};addEventListener('click',kill,true);setTimeout(()=>removeEventListener('click',kill,true),500);}
       setTimeout(()=>{TR.sel=null;pvArm='trOpen';$('#trOpen').onclick({stopPropagation(){}});},0);
       return true;}
     pvTap={t,x:e.clientX,y:e.clientY};return false;};

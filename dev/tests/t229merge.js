@@ -83,5 +83,11 @@ function friends() {
     && src.includes("keepLocalFriends&&(k==='ot.friends'||k==='ot.frPend'||k==='ot.fid')")
     && src.includes('linking=true');
   check(srcKeep, 'sign-in flags keep friends across reload');
+  const srcGuest = src.includes('signInAnonymously')
+    && src.includes('linkWithPopup')
+    && src.includes('retireGuest')
+    && src.includes('deleteUser')
+    && src.includes('googleOn');
+  check(srcGuest, 'guest accounts upgrade by linking or deleting the guest');
   process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

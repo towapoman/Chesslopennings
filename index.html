@@ -520,6 +520,11 @@ button.pri:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px var(
 #prModeStats{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px;margin-top:12px;font-size:13px}
 #prModeStats:empty{display:none}
 #prPuzzlePlay{margin-top:12px}
+#prModeSides{display:flex;gap:4px;margin:0 0 10px}
+#prModeSides[hidden]{display:none}
+#prModeSides button{flex:1;min-height:36px;padding:4px 8px;background:#2b2926;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#prModeSides button.on{background:#3c3a37;color:#fff}
+#prModeSides .side{margin:0}
 #pzHist{z-index:320}
 #tpFull{min-height:48px;flex:none;font-size:17px}
 #trSides:not([hidden]){display:flex;gap:4px;margin-left:auto}
@@ -624,7 +629,7 @@ button.pri:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px var(
   <div class="tbar"><button id="prModeBack" class="pzBack" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button><b id="prModeTitle"></b></div>
   <div class="prBody">
     <section class="prPanel"><div class="prModeRating"><h2 id="prModeElo"></h2><strong id="prModeValue"></strong><small id="prModeChange"></small></div><div id="prModeChart"></div><div id="prModeStats"></div></section>
-    <section class="prPanel"><h2 id="prModeHistory"></h2><div id="prModeRows" class="prRows"></div><button id="prPuzzlePlay" class="pri sm" hidden></button></section>
+    <section class="prPanel"><h2 id="prModeHistory"></h2><div id="prModeSides" hidden><button data-side="all"></button><button data-side="w"><i class="side w" aria-hidden="true"></i><span></span></button><button data-side="b"><i class="side b" aria-hidden="true"></i><span></span></button></div><div id="prModeRows" class="prRows"></div><button id="prPuzzlePlay" class="pri sm" hidden></button></section>
   </div>
 </div>
 <div id="onOv" hidden role="dialog" aria-modal="true"><div class="tbar"><button id="onClose" class="pzBack" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button><b>Play online</b><span id="onUser"></span></div><div class="pzb"><div class="pzbw"><div id="onBoard"></div></div><div class="pzside" id="onSide"></div></div></div>
@@ -5807,17 +5812,20 @@ function prRenderRows(list,rows,empty,onOpen){
   list.innerHTML=rows.length?rows.map(({result,title,meta},i)=>`<div class="gmR"><i class="gmW ${result==='skip'?'draw':result}" aria-hidden="true">${marks[result]}</i><button data-gi="${i}"><b>${esc(title)}</b><small>${meta.filter(Boolean).map(esc).join(' · ')}</small></button></div>`).join(''):`<p class="prEmpty">${empty}</p>`;
   list.querySelectorAll('[data-gi]').forEach((b,i)=>b.onclick=()=>onOpen(i));
 }
-function prGameRows(list,games){
+function prGameRows(list,games,empty){
   const rows=games.map(r=>({
     result:prGameResult(r),
     title:`${r.w||'?'} – ${r.b||'?'}${r.res&&r.res!=='*'?' · '+r.res:''}`,
     meta:[new Date(r.t).toLocaleDateString(),r.src==='lichess'?'Lichess':r.src==='bot'?prText('Computer','Computadora'):'',r.tc,r.why,r.rd]
   }));
-  prRenderRows(list,rows,prText('No games yet.','Aún no hay partidas.'),i=>gmOpen(games[i]));
+  prRenderRows(list,rows,empty||prText('No games yet.','Aún no hay partidas.'),i=>gmOpen(games[i]));
 }
-function prOpenMode(k){
-  const L=prText,puzzle=k==='puzzles',page=$('#prMode'),back=$('#prModeBack'),list=$('#prModeRows');
-  const entries=puzzle?prPuzzleHistory():gmAll().filter(r=>r.src!=='import'&&gmCat(r)===k);
+let prSide='all';
+function prOpenMode(k,keepSide){
+  const L=prText,puzzle=k==='puzzles',page=$('#prMode'),back=$('#prModeBack'),list=$('#prModeRows'),sides=$('#prModeSides');
+  if(!keepSide)prSide='all';
+  const all=puzzle?prPuzzleHistory():gmAll().filter(r=>r.src!=='import'&&gmCat(r)===k);
+  const entries=puzzle||prSide==='all'?all:all.filter(r=>r.col===prSide);
   const points=prPoints(k,entries),rating=prRating(k);
   const counts={win:0,draw:0,loss:0,skip:0,n:0};
   const puzzleResult={ok:'win',no:'loss',sk:'skip'};
@@ -5836,6 +5844,18 @@ function prOpenMode(k){
   $('#prModeChart').innerHTML=prChart(points);
   $('#prModeStats').innerHTML=entries.length?`<strong>${rate?rate+' '+(puzzle?L('solved','resueltos'):L('won','ganadas')):L('Rate unavailable','Porcentaje no disponible')}</strong><span>${summary}</span>`:'';
   $('#prModeHistory').textContent=puzzle?L('Puzzle history','Historial de puzles'):L('Game history','Historial de partidas');
+  sides.hidden=puzzle;
+  if(!puzzle){
+    const labels={all:L('All','Todas'),w:L('White','Blancas'),b:L('Black','Negras')};
+    sides.querySelector('[data-side=all]').textContent=labels.all;
+    sides.querySelector('[data-side=w] span').textContent=labels.w;
+    sides.querySelector('[data-side=b] span').textContent=labels.b;
+    sides.querySelectorAll('[data-side]').forEach(b=>{
+      const on=b.dataset.side===prSide;
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
+      b.onclick=()=>{prSide=b.dataset.side;prOpenMode(k,true);};
+    });
+  }
   $('#prPuzzlePlay').hidden=!puzzle;
   $('#prPuzzlePlay').textContent=L('Play puzzles','Jugar puzles');
   if(puzzle){
@@ -5845,9 +5865,9 @@ function prOpenMode(k){
       meta:[new Date(r.t).toLocaleDateString(),r.op,Number.isFinite(r.elo)?r.elo+' Elo':'']
     }));
     prRenderRows(list,rows,L('No puzzles yet.','Aún no hay puzles.'),i=>prReplayPuzzle(entries[i]));
-  }else prGameRows(list,entries);
+  }else prGameRows(list,entries,prSide==='w'?L('No games as White yet.','Aún no hay partidas con blancas.'):prSide==='b'?L('No games as Black yet.','Aún no hay partidas con negras.'):undefined);
   pgOpen('#prMode');
-  back.focus();
+  if(!keepSide)back.focus();
 }
 /* its own page: phone/browser Back closes it too, and you land on whatever screen you were on */
 /* full pages (Profile, Friends, a friend's profile) stack up; Back, the phone's back button or Esc closes the top one */

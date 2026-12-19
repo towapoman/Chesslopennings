@@ -27,8 +27,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v254` is live, so the next is `ot-v255`.
-  - Test app: `ot-t39` is live, so the next is `ot-t40`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v256` is live, so the next is `ot-v257`.
+  - Test app: `ot-t40` is live, so the next is `ot-t41`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.
@@ -58,6 +58,7 @@ Restore points (main repo): `ad985d5` = v223 (before the test-app changes were m
 | File | What |
 |---|---|
 | `index.html` | **The whole app** (~6800 lines): CSS, HTML, one module script. chess.js 1.4.0 and the cburnett piece SVGs are inlined. |
+| `account.js` | Google sign-in (Firebase) and cloud sync of `ot.*` data. Profile has Account; Settings has Create account. |
 | `sw.js` | Service worker, network-first with `cache:'no-cache'`, cache used only offline. Bump `C` on every push. |
 | `manifest.webmanifest` | PWA manifest: `display: standalone` (not fullscreen: Android resized the window as the system bars toggled), `launch_handler: focus-existing`. `manifest-test.webmanifest` is the test app's variant. |
 | `book/000.json`–`127.json` | Built-in opening explorer (move counts, Lichess 2019 1600+ and masters), sharded; `loadShard(i)`. |
@@ -93,7 +94,7 @@ Restore points (main repo): `ad985d5` = v223 (before the test-app changes were m
 | 5720 | play the computer (Stockfish, 8 levels) |
 | 5750 | board themes, piece sets |
 | 5764 | main navigation (tab bar on portrait phones, rail elsewhere) |
-| 5833 | account sync (only inside Claude artifacts; no-op on GitHub Pages) |
+| 5833 | old Claude-only line sync (no-op on GitHub Pages). Real Google account sync is `account.js`. |
 | 5881 | puzzles + Learn hub (trainings/"Progress" runs, free practice, mistake review, history) |
 | 6210 | vision training (coordinates / notation moves) |
 | 6268 | play online: Lichess (`NET` object), direct/friend P2P games (PeerJS, ids `chesslop-<code>`, `chesslop-u-<friendId>`) |
@@ -116,7 +117,7 @@ Never wipe these. The main data:
 - `ot.li*`: Lichess token/PKCE.
 
 Full list:
-`anim arrMe arrSrc arrThem arrows botLv bsnap coords elo eloT exOpen fid flags frPend friends games groups iosHint lang legal liAfter liPkce liScope liTok lines.v1 linesOpen marks miss movesOne movesOpen notes onCol onLive onRated onTc2 onTcMore order.* p2g p2gid pieces pos.v1 prof pz pzHist pzN pzR pzRun pzRuns pzSeen ratedG rating sound spd theme trBoardW vision xg`
+`accT accUid anim arrMe arrSrc arrThem arrows botLv bsnap coords elo eloT exOpen fid flags frPend friends games groups iosHint lang legal liAfter liPkce liScope liTok lines.v1 linesOpen marks miss movesOne movesOpen notes onCol onLive onRated onTc2 onTcMore order.* p2g p2gid pieces pos.v1 prof pz pzHist pzN pzR pzRun pzRuns pzSeen ratedG rating sound spd theme trBoardW vision xg`
 
 sessionStorage: `ot.root`, a flag used when jumping to the first history entry (see section 6).
 

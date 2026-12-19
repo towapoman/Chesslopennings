@@ -199,3 +199,4 @@ Live on both apps:
 - Profile rating cards open Bullet, Blitz, Rapid, and Puzzles history, with Elo charts and win/success rate.
 - One Game history list under the rating cards.
 - Mode history can be filtered by White, Black, or All.
+- Play hub: Play through Lichess, then pick Rapid / Classical / Correspondence times that Lichess Board API allows.

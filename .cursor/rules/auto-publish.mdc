@@ -1,0 +1,21 @@
+---
+description: After every finished app change, bump cache, commit, and push both live apps without being asked.
+alwaysApply: true
+---
+
+# Auto-publish
+
+The owner wants every finished change live. Do this in every chat, including a new T3 chat. Do not wait to be asked to commit or push.
+
+Read `HANDOFF.md` before changing the app.
+
+When a change is done and tested:
+
+1. Fetch `origin/main`. If it moved, merge first.
+2. Bump `const C=` in `sw.js` (`ot-vNN` on the main app).
+3. Commit the feature and the cache bump together.
+4. Push to `origin/main` so GitHub Pages updates.
+5. Put the same app change on the test app (`towapoman/Chesslopennings-test`), bump its `ot-tNN` cache, and push that `main` too.
+6. Tell the owner the live URLs.
+
+Skip the push only if tests failed, the owner said not to publish, or the change is unfinished. Never force-push. Never commit secrets.

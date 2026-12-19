@@ -25,8 +25,9 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 
 - **Language.** Reply in Spanish, very short, simple words. The owner mixes Spanish and English and can be blunt. Never invent numbers or claim untested results.
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
+- **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v251` is live, so the next is `ot-v252`.
+  - Main app: `ot-v253` is live, so the next is `ot-v254`.
   - Test app: `ot-t38` is live, so the next is `ot-t39`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
@@ -192,11 +193,10 @@ How to run:
 - **Language.** EN/ES.
 - **PWA.** Installable, works offline after the first load.
 
-## 9. Last state (2026-12-18)
+## 9. Last state (2026-12-19)
 
-All of the following are pushed and live in both apps:
-- Back fixes (sections 6 and 7).
-- Opening the app shows the menu still.
-- Glass piece set.
+Live on the main app (`ot-v252`):
+- Profile rating cards open Bullet, Blitz, Rapid, and Puzzles history, with Elo charts and win/success rate.
+- One Game history list under the rating cards.
 
-Nothing is pending.
+The test app is still on `ot-t38` and does not have that profile change yet.

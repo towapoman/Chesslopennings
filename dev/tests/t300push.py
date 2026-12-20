@@ -51,6 +51,18 @@ with sync_playwright() as p:
     A.wait_for_timeout(6000);print('     sender:',A.evaluate("[...document.querySelectorAll('*')].filter(e=>!e.children.length&&/friend|Notification/i.test(e.textContent)&&e.offsetParent).map(e=>e.textContent.slice(0,80)).slice(-3)"))
     A.screenshot(path=out+'/sender.png')
     code=n[0]['d']['code'] if n else 'XXXXXX'
+    # the Accept button: a made-up click cannot open windows, so only look at what would be opened; then the Spanish texts
+    SW=b.service_workers[0]
+    r=SW.evaluate('''async()=>{let url='';const o=self.clients.openWindow,m=self.clients.matchAll;self.clients.openWindow=async u=>{url=u;};self.clients.matchAll=async()=>[];
+      const n=(await self.registration.getNotifications())[0],a=n.actions.map(x=>x.action+':'+x.title).join();
+      self.dispatchEvent(new NotificationEvent('notificationclick',{notification:n,action:'join'}));await new Promise(r=>setTimeout(r,500));
+      self.clients.openWindow=o;self.clients.matchAll=m;return [a,url];}''')
+    ck('Accept button opens the game',r[0]=='join:Accept' and r[1].endswith('?p='+code),r)
+    r=SW.evaluate('''async()=>{const c=await caches.open('ot-push'),k='./__push',was=await (await c.match(k)).text(),out=[];await c.put(k,new Response('{"es":true}'));
+      for(const v of [{id:'AAAAA2',name:'Ana',code:'ABCDEF',tc:'10+5'},{t:'fr',id:'DDDDD2',name:'Dora'}]){self.dispatchEvent(new PushEvent('push',{data:JSON.stringify(v)}));await new Promise(r=>setTimeout(r,700));
+        for(const n of await self.registration.getNotifications()){out.push([n.title,n.body,...n.actions.map(a=>a.title)].join(' | '));n.close();}}
+      await c.put(k,new Response(was));return out;}''')
+    ck('texts in Spanish',r==['Ana te invita a jugar | 10+5 · Toca para entrar | Aceptar','Dora quiere ser tu amigo | Toca para responder'],r)
     B=b.new_page();B.on('pageerror',lambda e:errs.append(str(e)));B.goto(U+'?p='+code)
     for i in range(20):
         B.wait_for_timeout(1000)

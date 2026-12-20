@@ -1,12 +1,12 @@
-"""Game-invite notifications, end to end with a real push service (Edge) and a local relay on 8932.
+"""Game-invite and friend-request notifications, end to end with a real push service (Edge) and a local relay on 8932.
    usage: t300push.py <repo root> <out dir>. Accounts are faked; everything else is the real app."""
 import sys,tempfile,threading,http.server,functools,json
 from playwright.sync_api import sync_playwright
 root,out=sys.argv[1:3];DEV={}
 ACC="""const q=(m,b)=>fetch('/__dev',{method:m,body:b&&JSON.stringify(b)});
-window.ACC={signedIn:()=>true,uid:()=>'u'+localStorage.getItem('ot.fid'),handle:()=>localStorage.getItem('ot.handle'),validName:()=>true,lookup:async()=>null,lookupCode:async()=>null,
+window.ACC={signedIn:()=>true,uid:()=>'u'+localStorage.getItem('ot.fid'),handle:()=>localStorage.getItem('ot.handle'),validName:()=>true,lookup:async n=>n==='Bea'?{uid:'uBBBBB2',fid:'BBBBB2',user:'Bea'}:null,sendReq:async()=>{const isNew=!window.__sent;window.__sent=1;return {ok:true,status:'pending',isNew}},lookupCode:async()=>null,
 codeUid:async f=>'u'+f,friendAccountReady:async()=>{},google:()=>true,profile:async()=>null,listInbox:async()=>[],listOutbox:async()=>[],watchInbox:()=>{},linked:async()=>true,
-pushSave:async(id,s)=>{await q('POST',s);return true},pushDrop:async()=>{await q('DELETE')},pushDevices:async u=>u==='uBBBBB2'?(await fetch('/__dev')).json():[]};
+pushSave:async(id,s)=>{await q('POST',s);return true},pushDrop:async()=>{await q('DELETE')},pushDevices:async(u,k)=>u==='uBBBBB2'?(await (await fetch('/__dev')).json()).filter(d=>k==='fr'?d.f===true:d.g!==false):[]};
 setTimeout(()=>dispatchEvent(new Event('ot-acc')),300);"""
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
@@ -31,7 +31,7 @@ with sync_playwright() as p:
     B=b.pages[0];errs=[];B.on('pageerror',lambda e:errs.append(str(e)));B.goto(U);B.wait_for_timeout(6500)
     ck('offer is shown',B.locator('#frToast').is_visible(),B.locator('#frToast').inner_text().replace('\n',' | '));B.screenshot(path=out+'/offer-pc.png')
     B.click('#frTy');B.wait_for_timeout(4000)
-    ck('turned on and device saved',B.evaluate('PUSH.on()') and bool(DEV),str(DEV)[:90]);ck('settings box is ticked',B.locator('#ntfOn').is_checked())
+    ck('turned on and device saved',B.evaluate('PUSH.on()') and bool(DEV),str(DEV)[:90]);ck('both settings boxes are ticked',B.locator('#ntfOn').is_checked() and B.locator('#ntfFr').is_checked())
     ck('not offered again',B.evaluate("localStorage.getItem('ot.pushAsk')")=='1')
     cb=p.chromium.launch();a=cb.new_context(viewport={'width':1280,'height':800});a.add_init_script(seed('AAAAA2','Ana','BBBBB2','Bea')+"localStorage.setItem('ot.pushAsk','1');")
     A=a.new_page();A.on('pageerror',lambda e:errs.append('A '+str(e)));A.goto(U);A.wait_for_timeout(2500)
@@ -67,11 +67,28 @@ with sync_playwright() as p:
         if A.evaluate("!!localStorage.getItem('ot.p2g')") and B.evaluate("!!localStorage.getItem('ot.p2g')"):break
     ck('tap with the app open: both in the game',A.evaluate("!!localStorage.getItem('ot.p2g')") and B.evaluate("!!localStorage.getItem('ot.p2g')"),f'{i+1}s')
     B.evaluate("localStorage.removeItem('ot.p2g')");B.reload();B.wait_for_timeout(2000)
+    # friend request from someone who is not a friend
+    K.evaluate('navigator.serviceWorker.ready.then(r=>r.getNotifications()).then(a=>a.forEach(n=>n.close()))')
+    d=cb.new_context(viewport={'width':1280,'height':800});d.add_init_script(seed('DDDDD2','Dora','ZZZZZ2','Zed')+"localStorage.setItem('ot.pushAsk','1');localStorage.setItem('ot.friends','[]');")
+    D=d.new_page();D.on('pageerror',lambda e:errs.append('D '+str(e)));D.goto(U);D.wait_for_timeout(2500)
+    add="window.frOpen();document.querySelector('#frIn').value='Bea';document.querySelector('#frF').requestSubmit()"
+    Z.bring_to_front();D.evaluate(add);n=wait();ck('friend request notification',len(n)==1 and n[0]['t'].startswith('Dora ') and 'friend' in n[0]['t'],n)
+    ck('sender sees it was sent','sent' in D.locator('#frMsg').inner_text().lower(),D.locator('#frMsg').inner_text())
+    B.evaluate("navigator.serviceWorker.dispatchEvent(new MessageEvent('message',{data:{t:'ot-fr'}}))");B.wait_for_timeout(800)
+    ck('tap with the app open: Friends page',B.locator('#frOv').is_visible());ck('and the notification is closed',not K.evaluate(NOTES))
+    D.evaluate(add);D.wait_for_timeout(5000);ck('asking again does not notify again',not K.evaluate(NOTES))
+    B.goto(U+'?fr=1');B.wait_for_timeout(2500);ck('tap from closed: Friends page',B.locator('#frOv').is_visible() and 'fr=' not in B.url);B.screenshot(path=out+'/friends.png')
+    B.goto(U);B.wait_for_timeout(2500)
     # settings
     if B.locator('#landing').evaluate('e=>e.open'):B.evaluate("document.querySelector('#landing').close()")
     B.evaluate("document.querySelector('#gear').click()");B.wait_for_timeout(300);B.screenshot(path=out+'/settings-pc.png')
-    B.evaluate("document.querySelector('#ntfOn').click()");B.wait_for_timeout(2500)
-    ck('turned off: device removed, no subscription',not DEV and not B.evaluate("PUSH.on()") and B.evaluate("navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription())") is None)
+    B.evaluate("document.querySelector('#ntfFr').click()");B.wait_for_timeout(2500)
+    ck('requests off, invites still on',DEV.get('x',{}).get('f') is False and DEV['x']['g'] is True and B.locator('#ntfOn').is_checked() and not B.locator('#ntfFr').is_checked())
+    Z.bring_to_front();D.evaluate('window.__sent=0');D.evaluate(add);D.wait_for_timeout(5000);ck('requests off: no notification',not K.evaluate(NOTES))
+    B.evaluate("document.querySelector('#ntfFr').click()");B.wait_for_timeout(2500);B.evaluate("document.querySelector('#ntfOn').click()");B.wait_for_timeout(2500)
+    ck('invites off, requests on',DEV.get('x',{}).get('f') is True and DEV['x']['g'] is False)
+    B.evaluate("document.querySelector('#ntfFr').click()");B.wait_for_timeout(2500)
+    ck('both turned off: device removed, no subscription',not DEV and not B.evaluate("PUSH.on()") and B.evaluate("navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription())") is None)
     B.evaluate("document.querySelector('#ntfOn').click()");B.wait_for_timeout(4000);ck('turned on again',bool(DEV) and B.locator('#ntfOn').is_checked())
     # phone, blocked permission, Spanish
     c=cb.new_context(**{**p.devices['Pixel 7'],'locale':'es-ES'});c.add_init_script(seed('CCCCC2','Cid','AAAAA2','Ana')+"localStorage.setItem('ot.lang','es');")

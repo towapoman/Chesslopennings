@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 root,out=sys.argv[1:3];DEV={}
 ACC="""const q=(m,b)=>fetch('/__dev',{method:m,body:b&&JSON.stringify(b)});
 window.ACC={signedIn:()=>true,uid:()=>'u'+localStorage.getItem('ot.fid'),handle:()=>localStorage.getItem('ot.handle'),validName:()=>true,lookup:async n=>n==='Bea'?{uid:'uBBBBB2',fid:'BBBBB2',user:'Bea'}:null,sendReq:async()=>{const isNew=!window.__sent;window.__sent=1;return {ok:true,status:'pending',isNew}},lookupCode:async()=>null,
-codeUid:async f=>'u'+f,friendAccountReady:async()=>{},google:()=>true,profile:async()=>null,listInbox:async()=>[],listOutbox:async()=>[],watchInbox:()=>{},linked:async()=>true,
+codeUid:async f=>'u'+f,friendAccountReady:async()=>{},google:()=>true,profile:async()=>null,listInbox:async()=>window.__rows||[],declineReq:async()=>{window.__dec=1;return true},listOutbox:async()=>[],watchInbox:f=>{window.__inbox=f},linked:async()=>true,
 pushSave:async(id,s)=>{await q('POST',s);return true},pushDrop:async()=>{await q('DELETE')},pushDevices:async(u,k)=>u==='uBBBBB2'?(await (await fetch('/__dev')).json()).filter(d=>k==='fr'?d.f===true:d.g!==false):[]};
 setTimeout(()=>dispatchEvent(new Event('ot-acc')),300);"""
 class H(http.server.SimpleHTTPRequestHandler):
@@ -24,12 +24,18 @@ def ck(n,v,x=''):
     global fails
     fails+=not v;print('ok  ' if v else 'FAIL',n,x)
 def seed(fid,h,f,fn):return f"if(!localStorage.getItem('ot.fid')){{localStorage.setItem('ot.fid','{fid}');localStorage.setItem('ot.handle','{h}');localStorage.setItem('ot.friends',JSON.stringify([{{id:'{f}',name:'{fn}',uid:'u{f}',t:1}}]));}}window.__PUSH_RELAY='http://127.0.0.1:8932/';"
+def sub(g):
+    # the push service can take a while to answer
+    for i in range(40):
+        g.wait_for_timeout(500)
+        if DEV:break
+    g.wait_for_timeout(800)
 NOTES="navigator.serviceWorker.ready.then(r=>r.getNotifications()).then(a=>a.map(n=>({t:n.title,b:n.body,d:n.data})))"
 with sync_playwright() as p:
     b=p.chromium.launch_persistent_context(tempfile.mkdtemp(),channel='msedge',headless=False,args=['--window-position=-2400,-2400'],viewport={'width':1280,'height':800},permissions=['notifications'])
     b.add_init_script(seed('BBBBB2','Bea','AAAAA2','Ana'))
     B=b.pages[0];errs=[];B.on('pageerror',lambda e:errs.append(str(e)));B.goto(U);B.wait_for_timeout(6500)
-    B.wait_for_timeout(4000);B.screenshot(path=out+'/start-pc.png')
+    sub(B);B.screenshot(path=out+'/start-pc.png')
     ck('already allowed: on by itself, device saved',B.evaluate('PUSH.on()') and bool(DEV),str(DEV)[:90]);ck('both settings boxes are ticked',B.locator('#ntfOn').is_checked() and B.locator('#ntfFr').is_checked())
     cb=p.chromium.launch();a=cb.new_context(viewport={'width':1280,'height':800});a.add_init_script(seed('AAAAA2','Ana','BBBBB2','Bea')+"localStorage.setItem('ot.pushAsk','1');")
     A=a.new_page();A.on('pageerror',lambda e:errs.append('A '+str(e)));A.goto(U);A.wait_for_timeout(2500)
@@ -89,6 +95,12 @@ with sync_playwright() as p:
     D.evaluate(add);D.wait_for_timeout(5000);ck('asking again does not notify again',not K.evaluate(NOTES))
     B.goto(U+'?fr=1');B.wait_for_timeout(2500);ck('tap from closed: Friends page',B.locator('#frOv').is_visible() and 'fr=' not in B.url);B.screenshot(path=out+'/friends.png')
     B.goto(U);B.wait_for_timeout(2500)
+    # a request nobody answers is not declined
+    R="{fromUid:'uEEEEE2',fromFid:'EEEEE2',fromUser:'Eli',toUid:'uBBBBB2',toFid:'BBBBB2',toUser:'Bea',status:'pending',t:1}"
+    B.evaluate("window.__rows=[%s];__inbox(__rows)"%R);B.wait_for_timeout(1000);seen=B.locator('#frToast').is_visible();B.wait_for_timeout(22000)
+    ck('unanswered request stays in the list',seen and not B.locator('#frToast').is_visible() and not B.evaluate('window.__dec') and B.evaluate("JSON.parse(localStorage.getItem('ot.frIn')).length")==1 and not B.evaluate("JSON.parse(localStorage.getItem('ot.frIgnored')||'[]').length"))
+    B.evaluate("localStorage.removeItem('ot.frIn');__inbox(__rows)");B.wait_for_timeout(500);B.click('#frTn');B.wait_for_timeout(500);ck('the button does decline',B.evaluate('window.__dec')==1)
+    B.evaluate("window.__rows=[];localStorage.removeItem('ot.frIgnored')");B.goto(U);B.wait_for_timeout(2500)
     # settings
     if B.locator('#landing').evaluate('e=>e.open'):B.evaluate("document.querySelector('#landing').close()")
     B.evaluate("document.querySelector('#gear').click()");B.wait_for_timeout(300);B.screenshot(path=out+'/settings-pc.png')
@@ -99,7 +111,7 @@ with sync_playwright() as p:
     ck('invites off, requests on',DEV.get('x',{}).get('f') is True and DEV['x']['g'] is False)
     B.evaluate("document.querySelector('#ntfFr').click()");B.wait_for_timeout(2500)
     ck('both turned off: device removed, no subscription',not DEV and not B.evaluate("PUSH.on()") and B.evaluate("navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription())") is None)
-    B.evaluate("document.querySelector('#ntfOn').click()");B.wait_for_timeout(4000);ck('turned on again',bool(DEV) and B.locator('#ntfOn').is_checked())
+    B.evaluate("document.querySelector('#ntfOn').click()");sub(B);ck('turned on again',bool(DEV) and B.locator('#ntfOn').is_checked())
     # both off stays off after opening again
     B.evaluate("document.querySelector('#ntfOn').click()");B.wait_for_timeout(2000)
     if B.locator('#ntfFr').is_checked():B.evaluate("document.querySelector('#ntfFr').click()");B.wait_for_timeout(2000)

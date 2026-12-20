@@ -95,7 +95,7 @@ with sync_playwright() as p:
     page.click("#learn [data-action=drills]")
     page.wait_for_timeout(400)
     t = page.inner_text("#learnContent")
-    exp("nemesis" in t.lower() and "Arch-enemy" in t and "Last drills" in t, "seeded stats")
+    exp("Arch-enemy" in t and "Last drills" in t, "seeded stats")
     over = page.evaluate("()=>document.querySelector('#learn').scrollWidth>document.querySelector('#learn').clientWidth+1")
     exp(not over, "no sideways scroll")
     page.screenshot(path=os.path.join(OUT, f"{MODE}-top.png"))

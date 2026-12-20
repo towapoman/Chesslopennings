@@ -80,8 +80,11 @@ with sync_playwright() as p:
     pg.click("#learn .dsRow")
     pg.wait_for_timeout(300)
     t = pg.inner_text("#learnContent")
-    exp("Drill again" in t and "Show on tree" in t and "Ruy Lopez: Main" in t, "set page", t[:120].replace("\n", " "))
-    exp(pg.locator("#learnContent .dhR em.h").count() == n, "results per line (hint)", str(pg.locator("#learnContent .dhR em.h").count()))
+    exp("Drill again" in t and "Show on tree" in t and "Ruy Lopez" in t, "set page", t[:120].replace("\n", " "))
+    exp(pg.locator("#learnContent .dhR").count() == 0 and pg.locator("#learnContent .dsHead .dsAct button").count() == 2, "no line list, buttons in the top box")
+    if MODE == "pc":
+        bx = pg.evaluate("()=>{const h=document.querySelector('.dsHead').getBoundingClientRect(),a=document.querySelector('.dsHead .dsAct').getBoundingClientRect(),t=document.querySelector('.dsHead b').getBoundingClientRect();return {right:a.left>t.right,h:document.querySelector('.dsAct button').offsetHeight}}")
+        exp(bx["right"] and bx["h"] <= 40, "buttons on the right, small", str(bx))
     pg.evaluate("()=>document.querySelector('#learn').scrollTo(0,0)")
     pg.screenshot(path=os.path.join(OUT, f"{MODE}-set.png"))
 

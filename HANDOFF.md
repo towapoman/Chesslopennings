@@ -27,8 +27,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v296` is live, so the next is `ot-v297`.
-  - Test app: `ot-t80` is live, so the next is `ot-t81`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v297` is live, so the next is `ot-v298`.
+  - Test app: `ot-t81` is live, so the next is `ot-t82`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.
@@ -123,6 +123,10 @@ sessionStorage: `ot.root`, a flag used when jumping to the first history entry (
 
 ## 6. Start menu, zoom, and phone Back (hard-won, read before touching)
 
+### Start cover
+- `#boot` covers the page until the script's last lines set `window.APP_OK`. If the script breaks or the page comes in half, it reloads once, then shows a Reload button. Never remove the cover on a timer or on an error: that shows the half-built page (menu squashed in the corner, nothing works).
+- The first `render()` runs in the middle of the script. Anything it uses must be a `function` or be declared above it; a `const` further down breaks the whole start.
+
 ### Menu and zoom
 - **What the menu is.** A `<dialog id="landing">` with a blurred board grid (`#landBoard>span`) that copies the live board's pieces (`syncPieces`, 88% piece size, last-move highlight).
 - **Opening the app** shows the menu still, with no animation (`showMenu(1)`).
@@ -173,6 +177,7 @@ How to run:
 | `t201.js` | Old installed-app copies (injected standalone `matchMedia`). |
 | `t202.js` | "On tree" → Back → board; drill → Back → Yes/No dialog, mistakes saved. |
 | `t204.js phoneV\|phoneH\|pcH\|pcV` | Opening the app shows the menu without animation; Back from the board zooms. |
+| `t240boot.py <port> pc\|phone\|land` | The app always opens with a working menu (Python, all cases). Expect `FAILS 0`. |
 | `t206.js <port> <scenario>` | Back that follows **Chrome's skip rule**. The normal Playwright `goBack` does not skip entries, so it can't show the real phone bug. Scenarios: `puzHist`, `puzTrain`, `board`, `boardLearn`, `tabsHop`, `vision`. Each must step back to `MENU` and only then `LEFT`. |
 | `prevL.js <set>` | Preview image of a piece set on brown squares. |
 | `nav.js`, `probe.js` | Helpers. |

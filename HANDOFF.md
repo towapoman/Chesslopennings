@@ -27,8 +27,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v304` is live, so the next is `ot-v305`.
-  - Test app: `ot-t88` is live, so the next is `ot-t89`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v306` is live, so the next is `ot-v307`.
+  - Test app: `ot-t89` is live, so the next is `ot-t90`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.
@@ -109,6 +109,7 @@ Never wipe these. The main data:
 - `ot.pos.v1`
 - `ot.notes`, `ot.flags`
 - `ot.miss`: drill mistakes.
+- `ot.drills`: drill history, one entry per line finished/skipped/quit (max 600), shown in Learn > Drill history.
 - `ot.games`
 - `ot.prof`: profile.
 - `ot.friends`, `ot.fid`
@@ -120,7 +121,7 @@ Never wipe these. The main data:
 - `ot.li*`: Lichess token/PKCE.
 
 Full list:
-`accT accUid anim arrMe arrSrc arrThem arrows botLv bsnap coords elo eloT exOpen fid flags frPend friends games groups iosHint lang legal liAfter liPkce liScope liTok lines.v1 linesOpen marks miss movesOne movesOpen notes onCol onLive onRated onTc2 onTcMore order.* p2g p2gid pieces pos.v1 prof pz pzHist pzN pzR pzRun pzRuns pzSeen ratedG rating sound spd theme trBoardW vision xg`
+`accT accUid anim drills arrMe arrSrc arrThem arrows botLv bsnap coords elo eloT exOpen fid flags frPend friends games groups iosHint lang legal liAfter liPkce liScope liTok lines.v1 linesOpen marks miss movesOne movesOpen notes onCol onLive onRated onTc2 onTcMore order.* p2g p2gid pieces pos.v1 prof pz pzHist pzN pzR pzRun pzRuns pzSeen ratedG rating sound spd theme trBoardW vision xg`
 
 sessionStorage: `ot.root`, a flag used when jumping to the first history entry (see section 6).
 
@@ -196,6 +197,7 @@ How to run:
   - Lichess online (optional OAuth): seek, challenge, friends, clocks, draw/resign;
   - Direct/friend P2P games: PeerJS, own Elo, rematch, end screen.
 - **Learn.**
+  - Drill history: stats and a cheeky verdict on your drills (`drillHist()`, test `t305drillhist.py <port> phone|pc|land`).
   - Puzzles: rating, "Progress" training runs (adaptive), free practice, mistake review, history, analysis.
   - Vision training.
 - **Profile.** Name, photo with crop, own Elo, games (played and imported; import pasted PGN/moves, e.g. chess.com "Export PGN").

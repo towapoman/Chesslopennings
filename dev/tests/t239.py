@@ -42,6 +42,11 @@ with sync_playwright() as p:
         for k in range(6):pg.evaluate("()=>document.querySelector('#bFwd').click()");pg.wait_for_timeout(120);seen.append(t())
     print(seen);exp(len({tuple(x[1:4]) for x in seen})==1 and len({x[0] for x in seen})>2,'time box stays put, only number changes')
     exp(all(x[4] for x in seen),'time box on screen');shot('review')
+    ck=pg.evaluate("()=>{const B=document.querySelector('#board').getBoundingClientRect();return ['#capT','#capB'].map(q=>{const e=document.querySelector(q+' .gmCk'),r=e.getBoundingClientRect();return {t:e.textContent,side:e.dataset.side,on:e.classList.contains('on'),vis:r.height>0&&r.bottom<=innerHeight,above:r.bottom<=B.top+1,below:r.top>=B.bottom-1,right:Math.abs(r.right-B.right)<3}})}")
+    if MODE!='land':exp(ck[0]['vis'] and ck[1]['vis'] and ck[0]['above'] and ck[1]['below'] and ck[0]['right'] and ck[0]['side']=='b' and ck[1]['side']=='w','clock boxes above and below the board',ck)
+    if MODE!='land':
+        pg.evaluate("()=>document.querySelector('#bFlip').click()");exp(pg.evaluate("()=>document.querySelector('#capT .gmCk').dataset.side")=='w','clocks flip with the board');pg.evaluate("()=>document.querySelector('#bFlip').click()")
+    exp(pg.evaluate("()=>document.querySelector('#gmClk .u b').offsetHeight")<=24,'small move-time box')
     if MODE=='phone':exp(pg.evaluate("()=>document.documentElement.scrollWidth<=innerWidth"),'no sideways scroll')
     pg.evaluate("()=>localStorage.removeItem('ot.gmRev')");home();pg.evaluate("()=>localStorage.setItem('ot.pos.v1',JSON.stringify({line:[],ply:0,orient:'w'}))");home();pg.locator('#landLinks button').first.click();pg.wait_for_timeout(1000)
     pg.evaluate("()=>document.querySelector('#bDrill').click()");pg.wait_for_timeout(300)
@@ -52,5 +57,5 @@ with sync_playwright() as p:
     r=pg.evaluate("()=>{const n=document.querySelector('#dNote'),s=document.querySelector('.side-col'),d=document.documentElement;return {h:n.offsetHeight,full:n.scrollHeight,side:s.scrollHeight-s.clientHeight,page:d.scrollHeight-innerHeight,stop:Math.round(document.querySelector('#dStop').getBoundingClientRect().bottom),vh:innerHeight}}")
     exp(r['h']>98 or MODE=='small','note is bigger',r);shot('note')
     pg.evaluate("()=>noteOv.hidden=false");shot('edit')
-    exp(not er,'no errors',er[:3]);b.close()
+    exp(not pg.locator('.gmCk').count(),'no clocks outside a review');exp(not er,'no errors',er[:3]);b.close()
 print('FAILS',fails)

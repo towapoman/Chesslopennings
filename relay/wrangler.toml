@@ -1,0 +1,5 @@
+name = "openings-push"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+# secret VAPID_JWK (private key, never in the repo): wrangler secret put VAPID_JWK

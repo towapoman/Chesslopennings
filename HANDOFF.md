@@ -27,8 +27,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v307` is live, so the next is `ot-v308`.
-  - Test app: `ot-t90` is live, so the next is `ot-t91`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v308` is live, so the next is `ot-v309`.
+  - Test app: `ot-t91` is live, so the next is `ot-t92`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.
@@ -109,7 +109,8 @@ Never wipe these. The main data:
 - `ot.pos.v1`
 - `ot.notes`, `ot.flags`
 - `ot.miss`: drill mistakes.
-- `ot.drills`: drill history, one entry per line finished/skipped/quit (max 600), shown in Learn > Drill history.
+- `ot.drills`: drill history, one entry per line finished/skipped/quit (max 600), shown in Learn > Drill history (`r` = its drill set, `lid` = line id).
+- `ot.drillSets`: the sets of lines of the last 30 drills (Learn > Drill history > Last drills: Drill again, Show on tree via `window.treeForLines`, tree opens above Learn with class `overLearn`). Test `t307lastdrills.py <port> phone|pc`.
 - `ot.games`
 - `ot.prof`: profile.
 - `ot.friends`, `ot.fid`

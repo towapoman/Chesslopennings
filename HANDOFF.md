@@ -27,8 +27,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v306` is live, so the next is `ot-v307`.
-  - Test app: `ot-t89` is live, so the next is `ot-t90`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v307` is live, so the next is `ot-v308`.
+  - Test app: `ot-t90` is live, so the next is `ot-t91`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.
@@ -191,6 +191,7 @@ How to run:
 
 - **Board.** Move list, engine eval, explorer arrows (engine, popular moves or mixed), Elo/mode filters, pre-moves, drawings, flip, fullscreen, notes and flags. Themes: green, brown, blue, gray, purple. 11 piece sets: Classic (cburnett), minimal, cubist, bauhaus, deco, cathedral (stained glass), **Glass (`crystal`, newest)**, zombie, xmas, meat, words.
 - **Saved lines.** Save, import/export text, Drill (this line / from here / all / missed), Analyse inside drills.
+- **Backup file** (Settings > Backup / Restore): lines, notes, flags, marks, misses, merges, plus (v2, field `ls`) every other `ot.*` key: puzzle rating, trainings, puzzle history, games, drill history, ratings, profile, vision, settings. Device-only keys (tokens, snapshots, live games) are left out (`BK_SKIP`). Restore only adds (`bkMerge`: lists are joined, this device's values win, puzzle rating from the side with more puzzles), then reloads. New `ot.*` keys are included automatically. Test: `t306backup.py <port> Chesslopennings|Chesslopennings-test` (serve the parent folder).
 - **Tree.** Per-opening tree diagram, "Every single move tree", preview board, Cut, Fit, notes and flags.
 - **Play:**
   - against the computer (Stockfish, 8 levels, from any position);

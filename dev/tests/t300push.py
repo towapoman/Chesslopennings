@@ -29,10 +29,8 @@ with sync_playwright() as p:
     b=p.chromium.launch_persistent_context(tempfile.mkdtemp(),channel='msedge',headless=False,args=['--window-position=-2400,-2400'],viewport={'width':1280,'height':800},permissions=['notifications'])
     b.add_init_script(seed('BBBBB2','Bea','AAAAA2','Ana'))
     B=b.pages[0];errs=[];B.on('pageerror',lambda e:errs.append(str(e)));B.goto(U);B.wait_for_timeout(6500)
-    ck('offer is shown',B.locator('#frToast').is_visible(),B.locator('#frToast').inner_text().replace('\n',' | '));B.screenshot(path=out+'/offer-pc.png')
-    B.click('#frTy');B.wait_for_timeout(4000)
-    ck('turned on and device saved',B.evaluate('PUSH.on()') and bool(DEV),str(DEV)[:90]);ck('both settings boxes are ticked',B.locator('#ntfOn').is_checked() and B.locator('#ntfFr').is_checked())
-    ck('not offered again',B.evaluate("localStorage.getItem('ot.pushAsk')")=='1')
+    B.wait_for_timeout(4000);B.screenshot(path=out+'/start-pc.png')
+    ck('already allowed: on by itself, device saved',B.evaluate('PUSH.on()') and bool(DEV),str(DEV)[:90]);ck('both settings boxes are ticked',B.locator('#ntfOn').is_checked() and B.locator('#ntfFr').is_checked())
     cb=p.chromium.launch();a=cb.new_context(viewport={'width':1280,'height':800});a.add_init_script(seed('AAAAA2','Ana','BBBBB2','Bea')+"localStorage.setItem('ot.pushAsk','1');")
     A=a.new_page();A.on('pageerror',lambda e:errs.append('A '+str(e)));A.goto(U);A.wait_for_timeout(2500)
     def invite():
@@ -102,6 +100,16 @@ with sync_playwright() as p:
     B.evaluate("document.querySelector('#ntfFr').click()");B.wait_for_timeout(2500)
     ck('both turned off: device removed, no subscription',not DEV and not B.evaluate("PUSH.on()") and B.evaluate("navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription())") is None)
     B.evaluate("document.querySelector('#ntfOn').click()");B.wait_for_timeout(4000);ck('turned on again',bool(DEV) and B.locator('#ntfOn').is_checked())
+    # both off stays off after opening again
+    B.evaluate("document.querySelector('#ntfOn').click()");B.wait_for_timeout(2000)
+    if B.locator('#ntfFr').is_checked():B.evaluate("document.querySelector('#ntfFr').click()");B.wait_for_timeout(2000)
+    B.reload();B.wait_for_timeout(6500);ck('turned off stays off after opening again',not DEV and not B.evaluate('PUSH.on()'))
+    # not asked yet: the first real tap asks, once; the answer is made up because the browser's own question cannot be tapped from here
+    for ans in ('default','denied'):
+        f=cb.new_context(viewport={'width':1280,'height':800});f.add_init_script("window.__perm=sessionStorage.perm||'default';window.__n=0;Object.defineProperty(Notification,'permission',{get:()=>__perm});Notification.requestPermission=async()=>{__n++;window.__act=navigator.userActivation.isActive;__perm=sessionStorage.perm='%s';return __perm};"%ans)
+        F=f.new_page();F.on('pageerror',lambda e:errs.append('F '+str(e)));F.goto(U);F.wait_for_timeout(6500);before=F.evaluate('__n')
+        F.mouse.click(640,400);F.wait_for_timeout(600);F.mouse.click(640,420);F.wait_for_timeout(600);one=F.evaluate('[__n,__act]')
+        F.reload();F.wait_for_timeout(5500);F.mouse.click(640,400);F.wait_for_timeout(600);ck('asked on the first tap, only once ('+ans+')',before==0 and one==[1,True] and F.evaluate('__n')==0,[before,one]);f.close()
     # phone, blocked permission, Spanish
     c=cb.new_context(**{**p.devices['Pixel 7'],'locale':'es-ES'});c.add_init_script(seed('CCCCC2','Cid','AAAAA2','Ana')+"localStorage.setItem('ot.lang','es');")
     C=c.new_page();C.on('pageerror',lambda e:errs.append('C '+str(e)));C.goto(U);C.wait_for_timeout(2000)

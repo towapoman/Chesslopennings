@@ -27,8 +27,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v300` is live, so the next is `ot-v301`.
-  - Test app: `ot-t84` is live, so the next is `ot-t85`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v301` is live, so the next is `ot-v302`.
+  - Test app: `ot-t85` is live, so the next is `ot-t86`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.
@@ -59,7 +59,7 @@ Restore points (main repo): `ad985d5` = v223 (before the test-app changes were m
 |---|---|
 | `index.html` | **The whole app** (~6800 lines): CSS, HTML, one module script. chess.js 1.4.0 and the cburnett piece SVGs are inlined. |
 | `account.js` | Google sign-in (Firebase) and cloud sync of `ot.*` data. Profile has Account; Settings has Create account. |
-| `push.js` | Game-invite and friend-request notifications with the app closed (Web Push). Encrypts the message for each of the other person's devices. Subscriptions live in Firestore `push/{app}/u/{uid}/d/{device}`, readable by accepted friends, and by someone with a friend request waiting for an answer if the device wants those (`f`; `g` = wants invites). Settings: one box for each kind. `ot.push`, `ot.pushFr`, `ot.pushAsk`, `ot.pushId` are per device and not synced. |
+| `push.js` | Game-invite and friend-request notifications with the app closed (Web Push). Encrypts the message for each of the other person's devices. Subscriptions live in Firestore `push/{app}/u/{uid}/d/{device}`, readable by accepted friends, and by someone with a friend request waiting for an answer if the device wants those (`f`; `g` = wants invites). On by default: the browser's permission question comes on the first tap, once (`ntfAuto` in index.html). Settings: one box for each kind. `ot.push`, `ot.pushFr`, `ot.pushAsk`, `ot.pushId` are per device and not synced. |
 | `relay/` | The Cloudflare Worker (free plan) that signs the push and passes it on. Deploy: `wrangler deploy` in that folder. Its secret `VAPID_JWK` is not in the repo (the owner's PC has a copy in `~/.chesslopennings/vapid.json`); changing it means changing `VAPID` in `push.js`. |
 | `sw.js` | Service worker, network-first with `cache:'no-cache'`, cache used only offline. Bump `C` on every push. |
 | `manifest.webmanifest` | PWA manifest: `display: standalone` (not fullscreen: Android resized the window as the system bars toggled), `launch_handler: focus-existing`. `manifest-test.webmanifest` is the test app's variant. |

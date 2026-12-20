@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' version '9.5.3' }
+
+// Signing key: ~/.chesslopennings on the owner's PC, never in the repo. Updates must be signed with the same key.
+def keys = new File(System.getProperty('user.home'), '.chesslopennings')
+def pass = new Properties()
+new File(keys, 'keystore.properties').withInputStream { pass.load(it) }
+
+android {
+    namespace 'io.github.towapoman.openings'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.towapoman.openings'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        owner {
+            storeFile new File(keys, 'openings.keystore')
+            storePassword pass.storePassword
+            keyAlias 'openings'
+            keyPassword pass.storePassword
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.owner
+            minifyEnabled false
+        }
+    }
+}
+
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0' }

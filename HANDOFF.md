@@ -27,8 +27,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v329` is live, so the next is `ot-v330`.
-  - Test app: `ot-t111` is live, so the next is `ot-t112`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v330` is live, so the next is `ot-v331`.
+  - Test app: `ot-t112` is live, so the next is `ot-t113`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.
@@ -219,3 +219,4 @@ Live on both apps:
 - Mode history can be filtered by White, Black, or All.
 - Play hub: Play through Lichess, then pick Rapid / Classical / Correspondence times that Lichess Board API allows.
 - Settings: **Back up everything** and **Restore backup** have small icons, and Back up has an (i) that opens a one-line explanation (`#bBkI`, `#bBkInfo`; styled under `#moreMenu` because `#moreMenu button` would win). Test: `dev/tests/t237bk.js` (server on port 8811).
+- Import lines takes plain moves, PGN, or a **Lichess study link** (`lichess.org/study/ID` or `/study/ID/CHAPTER`, anywhere in the text): it is fetched from `https://lichess.org/api/study/…pgn` (public and unlisted studies; `studyExpand`, `importText`), every chapter with its side lines, side from `[Orientation]`, chapters from a set-up position skipped. PGN comments become notes by position and `[%cal]`/`[%csl]` become board marks by moves (`pgnExtras`; nothing already there is replaced: notes are added below, arrows join). The manifest has a `share_target` (`./?imp=1&text=…&url=…`), so sharing a link to the installed app imports it at once (the Android TWA would need its own share intent). Test: `dev/tests/t238study.js <port> pc|phone`.

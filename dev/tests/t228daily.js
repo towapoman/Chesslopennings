@@ -43,12 +43,12 @@ await p.goBack();await p.waitForTimeout(500);a=await p.evaluate(()=>({an:!!docum
 ok(!a.an&&a.inG&&!a.f3&&a.e4,'Back leaves the analysis, the game is as it was '+JSON.stringify(a));
 // a daily move waits for Confirm
 await sq('g1');await sq('f3');await p.waitForTimeout(400);
-a=await p.evaluate(()=>({f3:!!document.querySelector('#onBoard [data-s="f3"] .wN'),y:!!document.querySelector('#onCfY'),n:!!document.querySelector('#onCfN')}));
-ok(a.f3&&a.y&&a.n&&!posts.some(u=>/move/.test(u)),'a daily move waits on the board with Confirm / Cancel, nothing sent '+JSON.stringify(a)+JSON.stringify(posts));
+a=await p.evaluate(()=>({f3:!!document.querySelector('#onBoard [data-s="f3"] .wN'),y:!!document.querySelector('#onCf #onCfY'),n:!!document.querySelector('#onCf #onCfN'),mid:(()=>{const c=document.querySelector('#onCf'),b=document.querySelector('#onBoard');if(!c)return false;const r=c.getBoundingClientRect(),q=b.getBoundingClientRect();return Math.abs((r.left+r.right)/2-(q.left+q.right)/2)<4&&Math.abs((r.top+r.bottom)/2-(q.top+q.bottom)/2)<4;})()}));
+ok(a.f3&&a.y&&a.n&&a.mid&&!posts.some(u=>/move/.test(u)),'a daily move waits on the board with Confirm / Cancel, nothing sent '+JSON.stringify(a)+JSON.stringify(posts));
 await p.screenshot({path:__dirname+'/ev/dly_cf_'+vp+'.png'});
 await p.waitForTimeout(2000);a=await p.evaluate(()=>!!document.querySelector('#onCfY')&&!!document.querySelector('#onBoard [data-s="f3"] .wN'));ok(a,'the waiting move survives the game stream reconnecting');
-await p.click('#onCfN');await p.waitForTimeout(400);a=await p.evaluate(()=>({g1:!!document.querySelector('#onBoard [data-s="g1"] .wN'),y:!!document.querySelector('#onCfY')}));ok(a.g1&&!a.y,'Cancel takes the move back '+JSON.stringify(a));
-await sq('g1');await sq('f3');await p.waitForTimeout(300);await p.click('#onCfY');await p.waitForTimeout(600);
+await p.click('#onCf #onCfN');await p.waitForTimeout(400);a=await p.evaluate(()=>({g1:!!document.querySelector('#onBoard [data-s="g1"] .wN'),y:!!document.querySelector('#onCfY')}));ok(a.g1&&!a.y,'Cancel takes the move back '+JSON.stringify(a));
+await sq('g1');await sq('f3');await p.waitForTimeout(300);await p.click('#onCf #onCfY');await p.waitForTimeout(600);
 ok(posts.some(u=>/move\/g1f3/.test(u)),'Confirm sends the move '+JSON.stringify(posts));
 await p.goBack();await p.waitForTimeout(500);s=await st();ok(s.open&&!s.inGame&&s.dly===1,'Back leaves the game (no Lobby button) '+JSON.stringify(s));
 await p.click('#onSide [data-dly]');await p.waitForTimeout(800);await p.goBack();await p.waitForTimeout(800);s=await st();ok(s.open&&!s.inGame,'phone Back leaves the game '+JSON.stringify(s)+' url '+p.url());

@@ -23,8 +23,9 @@ if(cs==='sweep'){await p.waitForTimeout(6000);ok(posts.some(u=>/dly1\/move\/g1f3
 await p.waitForTimeout(1500);await p.evaluate(()=>document.querySelector('#bOnline').click());await p.waitForSelector('#onSide [data-dly]');await p.click('#onSide [data-dly]');await p.waitForTimeout(800);
 const sq=async q=>{await p.click(`#onBoard [data-s="${q}"]`);await p.waitForTimeout(120);};
 ok(!(await p.$('#onCdS')),'no premove button outside the analysis');
-await p.click('#onAnS');await p.waitForTimeout(200);let b0=await p.evaluate(()=>({list:!!document.querySelector('#onAnL'),box:document.querySelector('#onAnB').innerText.trim(),off:document.querySelector('#onCdS')&&document.querySelector('#onCdS').classList.contains('off')}));
-ok(!b0.list&&b0.box==='Analysis'&&b0.off,'analysis box is just its title until a move; Save premove shows, dimmed '+JSON.stringify(b0));
+ok(!!(await p.$('#onAnS'))&&!!(await p.$('#onCdP')),'their turn: Analyse and Premoves buttons');await p.click('#onAnS');await p.waitForTimeout(200);ok(!(await p.$('#onCdS')),'plain analysis has no Save premove');await p.click('#onAnX');await p.waitForTimeout(200);
+await p.click('#onCdP');await p.waitForTimeout(200);let b0=await p.evaluate(()=>({list:!!document.querySelector('#onAnL'),box:document.querySelector('#onAnB').innerText.trim(),off:document.querySelector('#onCdS')&&document.querySelector('#onCdS').classList.contains('off')}));
+ok(!b0.list&&b0.box==='Premoves'&&b0.off,'analysis box is just its title until a move; Save premove shows, dimmed '+JSON.stringify(b0));
 await p.click('#onCdS');await p.waitForTimeout(200);ok(/their move/.test(await p.evaluate(()=>document.querySelector('#onMsg').textContent)),'a tap too early says what to do');for(const q of ['e7','e5','g1','f3','b8','c6','f1','b5'])await sq(q);await p.waitForTimeout(300);
 ok(!!(await p.$('#onCdS:not(.off)')),'after their move and yours, Save premove is ready');
 await p.screenshot({path:__dirname+'/ev/cond_an_'+vp+'.png'});

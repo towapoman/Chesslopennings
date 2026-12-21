@@ -84,7 +84,7 @@ with sync_playwright() as p:
     if CASE.startswith("ui"):
         page.click("#gear")
         page.wait_for_timeout(250)
-        for s in ["#sndOn", "#legalOn", "#coordOn", "#animOn", "#thm", "#pcsTog", "#gmFlip", "#gmAutoQ", "#gmZen", "#gmZenI"]:
+        for s in ["#sndOn", "#legalOn", "#coordOn", "#animOn", "#thm", "#pcsTog", "#gmAutoQ", "#gmZen", "#gmZenI"]:
             exp(vis(page, s) or vis(page, f"label:has({s})"), "shows " + s)
         for s in ["#ntfOn", "#arrTog", "#eloTog", "#spdTog", "#langTog", "#moreMenu", "#bExport"]:
             exp(not (vis(page, s) or vis(page, f"label:has({s})")), "hides " + s)
@@ -98,13 +98,15 @@ with sync_playwright() as p:
         first = lambda: page.evaluate("()=>document.querySelector('#onBoard .sq').dataset.s")
         order = lambda: page.evaluate("()=>{const a=document.querySelector('#onTop'),b=document.querySelector('#onBot');return !!(a.compareDocumentPosition(b)&4)}")
         exp(first() == "a8" and order(), "normal orientation", first())
-        page.click("#gmFlip")
+        page.click("#gear")
+        bx = page.evaluate("()=>[...document.querySelectorAll('#onNav button')].map(b=>{const r=b.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)]})")
+        exp(len(bx) == 5 and len({(x[1], x[3]) for x in bx}) == 1 and min(x[2] for x in bx) >= 44 and min(x[3] for x in bx) >= 36 and bx[-1][0] + bx[-1][2] <= vw, "flip is in the arrows row, all easy to tap", str(bx))
+        page.click("#onFlip")
         page.wait_for_timeout(400)
         exp(first() == "h1", "flipped board", first())
         exp(not order(), "bars swapped")
-        exp(page.locator("#gearMenu").is_hidden(), "menu closes after flip")
         page.screenshot(path=os.path.join(OUT, CASE + "-flip.png"))
-        page.click("#gear"); page.click("#gmFlip"); page.wait_for_timeout(300)
+        page.click("#onFlip"); page.wait_for_timeout(300)
         exp(first() == "a8" and order(), "flip back")
         # zen
         exp(vis(page, "#onBot .onCap"), "captured row visible before zen")
@@ -155,7 +157,7 @@ with sync_playwright() as p:
             page.evaluate("()=>{document.querySelector('#onOv').hidden=true}"); page.wait_for_timeout(200)
         exp(page.evaluate("!document.querySelector('#onOv #gearW') && !!document.querySelector('#gearW') && !document.querySelector('#gearW').classList.contains('inGm')"), "gear back on main page")
         page.evaluate("()=>{const l=document.querySelector('#landing');if(l&&l.open)l.close();document.querySelector('#gear').click()}"); page.wait_for_timeout(200)
-        exp(not vis(page, "#gmFlip") and not vis(page, "#gmAutoQ"), "main menu hides game items")
+        exp(not vis(page, "#gmAutoQ"), "main menu hides game items")
         exp(vis(page, "#arrTog") and vis(page, "#langTog") and vis(page, "#bExport"), "main menu keeps its items")
 
     exp(not err, "no console errors", str(err[:3]))

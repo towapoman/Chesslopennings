@@ -32,10 +32,24 @@ await sq('g1');await sq('f3');await p.waitForTimeout(250);await sq('b8');await s
 let a=await p.evaluate(()=>({line:(document.querySelector('#onAnL')||{}).textContent,f3:!!document.querySelector('#onBoard [data-s="f3"] .wN'),eng:!!document.querySelector('#onOv #eng,#onOv .elines'),draw:!!document.querySelector('#onDraw')}));
 ok(/Nf3/.test(a.line)&&/Nc6/.test(a.line)&&/Bb5/.test(a.line)&&a.f3&&!a.draw,'analysis plays both sides '+JSON.stringify(a));
 await p.screenshot({path:__dirname+'/ev/dly_an_'+vp+'.png'});
-await p.click('#onNav [data-nv="-1"]');await p.waitForTimeout(250);a=await p.evaluate(()=>document.querySelector('#onAnL .anM.on').textContent);ok(/Nc6/.test(a),'arrows step through the analysis '+a);
+await p.click('#onNav [data-nv="-1"]');await p.waitForTimeout(250);a=await p.evaluate(()=>document.querySelector('#onAnL button.on').textContent);ok(/Nc6/.test(a),'arrows step through the analysis '+a);
+await sq('f1');await sq('c4');await p.waitForTimeout(300);
+a=await p.evaluate(()=>({rows:document.querySelectorAll('#onAnL .moveTurn').length,side:(document.querySelector('#onAnL .variation')||{}).textContent||'',main:[...document.querySelectorAll('#onAnL .moveTurn')].map(e=>e.textContent).join('|'),on:document.querySelector('#onAnL button.on').textContent}));
+ok(/Bb5/.test(a.main)&&/Bc4/.test(a.side)&&a.on==='Bc4','a new move makes a side line under the main line '+JSON.stringify(a));
+await p.screenshot({path:__dirname+'/ev/dly_var_'+vp+'.png'});
+await p.click('#onAnL button:text-is("Bb5")');await p.waitForTimeout(300);a=await p.evaluate(()=>({on:document.querySelector('#onAnL button.on').textContent,b5:!!document.querySelector('#onBoard [data-s="b5"] .wB')}));ok(a.on==='Bb5'&&a.b5,'tapping a move shows it '+JSON.stringify(a));
 ok(!posts.some(u=>/move|draw|resign|abort/.test(u))&&!expl.length,'nothing sent, no explorer '+JSON.stringify(posts)+expl.length);
 await p.goBack();await p.waitForTimeout(500);a=await p.evaluate(()=>({an:!!document.querySelector('#onAnB'),inG:document.querySelector('#onOv').classList.contains('inGame'),f3:!!document.querySelector('#onBoard [data-s="f3"] .wN'),e4:!!document.querySelector('#onBoard [data-s="e4"] .wP')}));
 ok(!a.an&&a.inG&&!a.f3&&a.e4,'Back leaves the analysis, the game is as it was '+JSON.stringify(a));
+// a daily move waits for Confirm
+await sq('g1');await sq('f3');await p.waitForTimeout(400);
+a=await p.evaluate(()=>({f3:!!document.querySelector('#onBoard [data-s="f3"] .wN'),y:!!document.querySelector('#onCfY'),n:!!document.querySelector('#onCfN')}));
+ok(a.f3&&a.y&&a.n&&!posts.some(u=>/move/.test(u)),'a daily move waits on the board with Confirm / Cancel, nothing sent '+JSON.stringify(a)+JSON.stringify(posts));
+await p.screenshot({path:__dirname+'/ev/dly_cf_'+vp+'.png'});
+await p.waitForTimeout(2000);a=await p.evaluate(()=>!!document.querySelector('#onCfY')&&!!document.querySelector('#onBoard [data-s="f3"] .wN'));ok(a,'the waiting move survives the game stream reconnecting');
+await p.click('#onCfN');await p.waitForTimeout(400);a=await p.evaluate(()=>({g1:!!document.querySelector('#onBoard [data-s="g1"] .wN'),y:!!document.querySelector('#onCfY')}));ok(a.g1&&!a.y,'Cancel takes the move back '+JSON.stringify(a));
+await sq('g1');await sq('f3');await p.waitForTimeout(300);await p.click('#onCfY');await p.waitForTimeout(600);
+ok(posts.some(u=>/move\/g1f3/.test(u)),'Confirm sends the move '+JSON.stringify(posts));
 await p.click('#onLobby');await p.waitForTimeout(500);s=await st();ok(s.open&&!s.inGame&&s.dly===1,'Back to lobby leaves the game '+JSON.stringify(s));
 await p.click('#onSide [data-dly]');await p.waitForTimeout(800);await p.goBack();await p.waitForTimeout(800);s=await st();ok(s.open&&!s.inGame,'phone Back leaves the game '+JSON.stringify(s)+' url '+p.url());
 await p.click('#onSide [data-dly]');await p.waitForTimeout(800);await p.click('#onClose');await p.waitForTimeout(500);s=await st();ok(!s.open,'X closes Play during a daily game '+JSON.stringify(s));

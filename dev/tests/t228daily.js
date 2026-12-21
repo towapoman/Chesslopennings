@@ -16,14 +16,14 @@ await c.route('https://lichess.org/**',r=>{const u=r.request().url();
 await c.route('https://explorer.lichess.ovh/**',r=>r.fulfill({json:{moves:[],white:0,black:0,draws:0}}));
 await c.addInitScript(([g])=>{if(!sessionStorage.getItem('seed')){sessionStorage.setItem('seed',1);localStorage.setItem('ot.liTok','test-token');localStorage.setItem('ot.liScope','play');localStorage.setItem('ot.onLive',g);}},[gid]);
 const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));let F=0;const ok=(v,m)=>{console.log((v?'ok   ':'FAIL ')+m);if(!v)F++;};
-const st=()=>p.evaluate(()=>{const o=document.querySelector('#onOv');return {open:!o.hidden,inGame:o.classList.contains('inGame'),live:localStorage.getItem('ot.onLive'),dly:document.querySelectorAll('#onSide [data-dly]').length,lobbyBtn:!!document.querySelector('#onLobby')};});
+const st=()=>p.evaluate(()=>{const o=document.querySelector('#onOv');return {open:!o.hidden,inGame:o.classList.contains('inGame'),live:localStorage.getItem('ot.onLive'),dly:document.querySelectorAll('#onSide [data-dly]').length,lobbyBtn:!!document.querySelector('#onAnS')&&!document.querySelector('#onLobby')};});
 await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(2500);let s=await st();
 if(rapid){ok(s.open&&s.inGame,'rapid game left running reopens at start '+JSON.stringify(s));console.log(vp,cs,'FAILS',F,'errors',er);await b.close();return;}
 ok(!s.open,'daily game does not open at start '+JSON.stringify(s));ok(s.live===null,'ot.onLive cleared for a daily game');
 await p.evaluate(()=>document.querySelector('#bOnline').click());await p.waitForTimeout(1500);s=await st();
 ok(s.open&&!s.inGame&&s.dly===1,'Play lobby lists the daily game, does not jump into it '+JSON.stringify(s));
 await p.screenshot({path:__dirname+'/ev/dly_lobby_'+vp+'.png'});
-await p.click('#onSide [data-dly]');await p.waitForTimeout(800);s=await st();ok(s.inGame&&s.lobbyBtn,'Open shows the game with Back to lobby '+JSON.stringify(s));
+await p.click('#onSide [data-dly]');await p.waitForTimeout(800);s=await st();ok(s.inGame&&s.lobbyBtn,'Open shows the game, Analyse, no Lobby button '+JSON.stringify(s));
 await p.screenshot({path:__dirname+'/ev/dly_game_'+vp+'.png'});
 // analysis: any piece of either side, nothing sent, no engine, no explorer
 const posts=[],expl=[];p.on('request',r=>{if(r.method()==='POST'&&r.url().includes('lichess.org'))posts.push(r.url());if(r.url().includes('explorer'))expl.push(r.url());});
@@ -50,7 +50,7 @@ await p.waitForTimeout(2000);a=await p.evaluate(()=>!!document.querySelector('#o
 await p.click('#onCfN');await p.waitForTimeout(400);a=await p.evaluate(()=>({g1:!!document.querySelector('#onBoard [data-s="g1"] .wN'),y:!!document.querySelector('#onCfY')}));ok(a.g1&&!a.y,'Cancel takes the move back '+JSON.stringify(a));
 await sq('g1');await sq('f3');await p.waitForTimeout(300);await p.click('#onCfY');await p.waitForTimeout(600);
 ok(posts.some(u=>/move\/g1f3/.test(u)),'Confirm sends the move '+JSON.stringify(posts));
-await p.click('#onLobby');await p.waitForTimeout(500);s=await st();ok(s.open&&!s.inGame&&s.dly===1,'Back to lobby leaves the game '+JSON.stringify(s));
+await p.goBack();await p.waitForTimeout(500);s=await st();ok(s.open&&!s.inGame&&s.dly===1,'Back leaves the game (no Lobby button) '+JSON.stringify(s));
 await p.click('#onSide [data-dly]');await p.waitForTimeout(800);await p.goBack();await p.waitForTimeout(800);s=await st();ok(s.open&&!s.inGame,'phone Back leaves the game '+JSON.stringify(s)+' url '+p.url());
 await p.click('#onSide [data-dly]');await p.waitForTimeout(800);await p.click('#onClose');await p.waitForTimeout(500);s=await st();ok(!s.open,'X closes Play during a daily game '+JSON.stringify(s));
 await p.evaluate(()=>document.querySelector('#bOnline').click());await p.waitForTimeout(1200);s=await st();ok(s.open&&!s.inGame,'reopening Play shows the lobby, not the game '+JSON.stringify(s));

@@ -55,7 +55,8 @@ ok(ex.n['rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -']==='Mejor por t
 ok(JSON.stringify(ex.m['e4'])==='{"a":[["e2","e4","g"]],"s":[]}'&&JSON.stringify(ex.m['d4 Nf6 c4 e6'])==='{"a":[["f8","b4","g"],["d8","h4","r"]],"s":[["e6","y"]]}'&&JSON.stringify(ex.m['d4 Nf6 Nf3 d5'])==='{"a":[["c1","f4","b"]],"s":[]}'&&JSON.stringify(ex.m['e4 e5 Nf3 Nc6 Bc4'])==='{"a":[],"s":[["c4","g"]]}','arrows and squares go on their positions, side lines too '+JSON.stringify(ex.m));
 await imp('1. e4 c5 2. Nf3 d6 3. d4');L=await lines();ok(L.length===6&&L.some(x=>/e4 c5 Nf3 d6 d4$/.test(x)),'plain moves still import');
 await imp('https://lichess.org/study/privat01/abcdefgh');ok(hits.some(u=>/api\/study\/privat01\/abcdefgh\.pgn/.test(u))&&/This study is private/.test(await p.evaluate(()=>document.body.innerText)),'a private study says why');
-await p.waitForTimeout(6000);ok(await p.evaluate(()=>{const n=document.querySelector('#bnote');return n.classList.contains('on')&&+getComputedStyle(n).opacity>.9;}),'the reason is still readable after 6 s');
+await p.waitForTimeout(1000);ok(await p.evaluate(()=>{const n=document.querySelector('#bnote');return n.classList.contains('on')&&+getComputedStyle(n).opacity>.9;}),'the reason is still readable after 2 s');
+await p.waitForTimeout(1800);ok(!(await p.evaluate(()=>document.querySelector('#bnote').classList.contains('on'))),'and gone after 3 s');
 await p.screenshot({path:'/tmp/claude-0/s/326799281535/scratchpad/st_'+vp+'.png'});
 await p.evaluate(()=>localStorage.removeItem('ot.lines.v1'));
 await p.goto(`http://localhost:${port}/?imp=1&text=`+encodeURIComponent('Mira este estudio https://lichess.org/study/kRSCIY7c'));await p.waitForTimeout(2000);L=await lines();

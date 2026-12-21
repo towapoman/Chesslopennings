@@ -1,0 +1,13 @@
+name = "openings-premove"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+# every minute: look at the daily games and play saved premoves
+[triggers]
+crons = ["* * * * *"]
+
+# where the saved lines live (one key). With no id, `wrangler deploy` creates it the first time.
+# If your wrangler is too old for that: npx wrangler kv namespace create PM, and add the id it prints as  id = "..."
+[[kv_namespaces]]
+binding = "PM"

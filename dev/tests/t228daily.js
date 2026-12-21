@@ -25,6 +25,17 @@ ok(s.open&&!s.inGame&&s.dly===1,'Play lobby lists the daily game, does not jump 
 await p.screenshot({path:__dirname+'/ev/dly_lobby_'+vp+'.png'});
 await p.click('#onSide [data-dly]');await p.waitForTimeout(800);s=await st();ok(s.inGame&&s.lobbyBtn,'Open shows the game with Back to lobby '+JSON.stringify(s));
 await p.screenshot({path:__dirname+'/ev/dly_game_'+vp+'.png'});
+// analysis: any piece of either side, nothing sent, no engine, no explorer
+const posts=[],expl=[];p.on('request',r=>{if(r.method()==='POST'&&r.url().includes('lichess.org'))posts.push(r.url());if(r.url().includes('explorer'))expl.push(r.url());});
+await p.click('#onAnS');await p.waitForTimeout(300);const sq=q=>p.click(`#onBoard [data-s="${q}"]`);
+await sq('g1');await sq('f3');await p.waitForTimeout(250);await sq('b8');await sq('c6');await p.waitForTimeout(250);await sq('f1');await sq('b5');await p.waitForTimeout(300);
+let a=await p.evaluate(()=>({line:(document.querySelector('#onAnL')||{}).textContent,f3:!!document.querySelector('#onBoard [data-s="f3"] .wN'),eng:!!document.querySelector('#onOv #eng,#onOv .elines'),draw:!!document.querySelector('#onDraw')}));
+ok(/Nf3/.test(a.line)&&/Nc6/.test(a.line)&&/Bb5/.test(a.line)&&a.f3&&!a.draw,'analysis plays both sides '+JSON.stringify(a));
+await p.screenshot({path:__dirname+'/ev/dly_an_'+vp+'.png'});
+await p.click('#onNav [data-nv="-1"]');await p.waitForTimeout(250);a=await p.evaluate(()=>document.querySelector('#onAnL .anM.on').textContent);ok(/Nc6/.test(a),'arrows step through the analysis '+a);
+ok(!posts.some(u=>/move|draw|resign|abort/.test(u))&&!expl.length,'nothing sent, no explorer '+JSON.stringify(posts)+expl.length);
+await p.goBack();await p.waitForTimeout(500);a=await p.evaluate(()=>({an:!!document.querySelector('#onAnB'),inG:document.querySelector('#onOv').classList.contains('inGame'),f3:!!document.querySelector('#onBoard [data-s="f3"] .wN'),e4:!!document.querySelector('#onBoard [data-s="e4"] .wP')}));
+ok(!a.an&&a.inG&&!a.f3&&a.e4,'Back leaves the analysis, the game is as it was '+JSON.stringify(a));
 await p.click('#onLobby');await p.waitForTimeout(500);s=await st();ok(s.open&&!s.inGame&&s.dly===1,'Back to lobby leaves the game '+JSON.stringify(s));
 await p.click('#onSide [data-dly]');await p.waitForTimeout(800);await p.goBack();await p.waitForTimeout(800);s=await st();ok(s.open&&!s.inGame,'phone Back leaves the game '+JSON.stringify(s)+' url '+p.url());
 await p.click('#onSide [data-dly]');await p.waitForTimeout(800);await p.click('#onClose');await p.waitForTimeout(500);s=await st();ok(!s.open,'X closes Play during a daily game '+JSON.stringify(s));

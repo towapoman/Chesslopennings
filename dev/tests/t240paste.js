@@ -9,6 +9,8 @@ const A='e4 e5 Nf3 Nc6 Bc4 Bc5 O-O',C={
  'title, side line and wrapped comment':['Lesson 1: the Italian\n1. e4 e5\n2. Nf3 Nc6\n(2... d6 3. d4)\n3. Bc4 {a good\nsquare} Bc5\n4. O-O *',[A,'e4 e5 Nf3 d6 d4']],
  'two games':['1. e4 e5\n2. Nf3\n\n1. d4 d5\n2. c4',['e4 e5 Nf3','d4 d5 c4']],
  'one line each, side and name':['W: 1.e4 c5 2.Nf3 | Mine\nB: d4 Nf6 c4\ne4 c6',['e4 c5 Nf3','d4 Nf6 c4','e4 c6']],
+ 'rows cut anywhere':['The PGN file:\n1. e4 e5 2. Nf3\nNc6 3.\nBc4 Bc5 4.\nO-O',[A]],
+ 'tags and moves all on one row, curly quotes':['Here is the PGN: [Event “a”] [Orientation “white”] 1. e4 e5 2. Nf3 (2. f4 exf4) 2... Nc6 * [Event “b”] [Orientation “black”] 1. d4 Nf6 *',['e4 e5 Nf3 Nc6','e4 e5 f4 exf4','d4 Nf6']],
  'PGN with tags':['[Event "x"]\n[Orientation "black"]\n\n1. d4 Nf6\n2. c4 e6 *\n\n[Event "y"]\n\n1. e4 c5 *',['d4 Nf6 c4 e6','e4 c5']]};
 await Promise.all(Object.entries(C).map(async([n,[t,w]])=>{const c=await b.newContext({...devices['Pixel 5']});await c.route(/lichess/,r=>r.fulfill({json:{}}));const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));
  await p.goto(`http://localhost:${port}/?imp=1&text=`+encodeURIComponent(t));await p.waitForTimeout(3500);

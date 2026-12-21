@@ -52,6 +52,9 @@ await sq('g1');await sq('f3');await p.waitForTimeout(300);await p.click('#onCfY'
 ok(posts.some(u=>/move\/g1f3/.test(u)),'Confirm sends the move '+JSON.stringify(posts));
 await p.goBack();await p.waitForTimeout(500);s=await st();ok(s.open&&!s.inGame&&s.dly===1,'Back leaves the game (no Lobby button) '+JSON.stringify(s));
 await p.click('#onSide [data-dly]');await p.waitForTimeout(800);await p.goBack();await p.waitForTimeout(800);s=await st();ok(s.open&&!s.inGame,'phone Back leaves the game '+JSON.stringify(s)+' url '+p.url());
-await p.click('#onSide [data-dly]');await p.waitForTimeout(800);await p.click('#onClose');await p.waitForTimeout(500);s=await st();ok(!s.open,'X closes Play during a daily game '+JSON.stringify(s));
+await p.click('#onSide [data-dly]');await p.waitForTimeout(800);await p.click('#onAnS');await p.waitForTimeout(300);await p.click('#onClose');await p.waitForTimeout(400);
+s=await st();ok(s.open&&s.inGame&&!(await p.$('#onAnB')),'top Back in the analysis goes back to the game '+JSON.stringify(s));
+await p.click('#onClose');await p.waitForTimeout(500);s=await st();ok(s.open&&!s.inGame&&s.dly===1,'top Back in the game leaves the game '+JSON.stringify(s));
+await p.click('#onClose');await p.waitForTimeout(500);s=await st();ok(!s.open,'top Back on the Play screen closes it '+JSON.stringify(s));
 await p.evaluate(()=>document.querySelector('#bOnline').click());await p.waitForTimeout(1200);s=await st();ok(s.open&&!s.inGame,'reopening Play shows the lobby, not the game '+JSON.stringify(s));
 console.log(vp,cs,'FAILS',F,'errors',er);await b.close();})();

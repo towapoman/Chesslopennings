@@ -1,8 +1,10 @@
 # Pendiente
 
-## Activar las premoves con la app cerrada (una vez, en tu PC)
+## Premoves fuera de la app: que se jueguen solas aunque no estés en la app (una vez, en tu PC)
 
-Sin esto, las premoves de las partidas diarias solo se juegan con la app abierta.
+Objetivo: guardas premoves en una partida diaria, cierras la app, y cuando el rival juega la jugada esperada, tu respuesta se juega sola en Lichess.
+
+El código ya está hecho (`premove/`). Falta solo subir el servidor. Sin esto, las premoves solo se juegan con la app abierta.
 
 1. Abre una terminal en la carpeta `premove` del proyecto.
 2. Escribe: `npx wrangler deploy`
@@ -11,6 +13,8 @@ Sin esto, las premoves de las partidas diarias solo se juegan con la app abierta
    - copia el `id` que te da en `premove/wrangler.toml`, debajo de `binding = "PM"`, así: `id = "..."`
    - vuelve al paso 2.
 
-Cuando funcione, al guardar una premove la app dice "1 premove guardada · también con la app cerrada".
+Cuando funcione, en Premoves, arriba de la lista, sale "también con la app cerrada".
+
+Para probarlo: guarda una premove, cierra la app, juega la jugada del rival desde Lichess con otra cuenta y espera 1 o 2 minutos.
 
 Ojo: el servidor guarda el token de Lichess de quien guarde premoves (el tuyo y el de cualquiera que use tu app), en tu Cloudflare.

@@ -1,0 +1,32 @@
+// Lichess daily (correspondence) games never lock the app: no auto-open at start, listed on Play, leave with Back / X / Back to lobby
+const {chromium,devices}=require('playwright');(async()=>{const [port,vp,cs]=[process.argv[2],process.argv[3]||'pc',process.argv[4]||'daily'];
+const b=await chromium.launch();const c=await b.newContext(vp==='pc'?{viewport:{width:1366,height:768}}:{...devices['Pixel 5']});
+const rapid=cs==='rapid',gid=rapid?'rap1':'dly1',speed=rapid?'rapid':'correspondence';
+const full={type:'gameFull',id:gid,rated:false,variant:{key:'standard'},speed,clock:rapid?{initial:600000,increment:0}:null,daysPerTurn:rapid?undefined:3,
+ white:{id:'tester',name:'tester',rating:1500},black:{id:'bob',name:'Bob',rating:1480},state:{type:'gameState',moves:'e2e4 e7e5',wtime:rapid?600000:259200000,btime:259200000,winc:0,binc:0,status:'started'}};
+const playing=[{gameId:gid,fullId:gid+'xxxx',color:'white',speed,isMyTurn:true,opponent:{id:'bob',username:'Bob',rating:1480}}];
+await c.route('https://lichess.org/**',r=>{const u=r.request().url();
+ if(u.includes('/api/account/playing'))return r.fulfill({json:{nowPlaying:playing}});
+ if(u.includes('/api/account'))return r.fulfill({json:{id:'tester',username:'tester'}});
+ if(u.includes('/api/stream/event'))return r.fulfill({contentType:'application/x-ndjson',body:JSON.stringify({type:'gameStart',game:{gameId:gid,id:gid,color:'white',speed}})+'\n'});
+ if(u.includes('/api/board/game/stream/'))return r.fulfill({contentType:'application/x-ndjson',body:JSON.stringify(full)+'\n'});
+ if(u.includes('/api/users/status')||u.endsWith('/chat'))return r.fulfill({json:[]});
+ if(u.includes('/api/rel/following'))return r.fulfill({contentType:'application/x-ndjson',body:''});
+ return r.fulfill({json:{ok:true}});});
+await c.route('https://explorer.lichess.ovh/**',r=>r.fulfill({json:{moves:[],white:0,black:0,draws:0}}));
+await c.addInitScript(([g])=>{if(!sessionStorage.getItem('seed')){sessionStorage.setItem('seed',1);localStorage.setItem('ot.liTok','test-token');localStorage.setItem('ot.liScope','play');localStorage.setItem('ot.onLive',g);}},[gid]);
+const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));let F=0;const ok=(v,m)=>{console.log((v?'ok   ':'FAIL ')+m);if(!v)F++;};
+const st=()=>p.evaluate(()=>{const o=document.querySelector('#onOv');return {open:!o.hidden,inGame:o.classList.contains('inGame'),live:localStorage.getItem('ot.onLive'),dly:document.querySelectorAll('#onSide [data-dly]').length,lobbyBtn:!!document.querySelector('#onLobby')};});
+await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(2500);let s=await st();
+if(rapid){ok(s.open&&s.inGame,'rapid game left running reopens at start '+JSON.stringify(s));console.log(vp,cs,'FAILS',F,'errors',er);await b.close();return;}
+ok(!s.open,'daily game does not open at start '+JSON.stringify(s));ok(s.live===null,'ot.onLive cleared for a daily game');
+await p.evaluate(()=>document.querySelector('#bOnline').click());await p.waitForTimeout(1500);s=await st();
+ok(s.open&&!s.inGame&&s.dly===1,'Play lobby lists the daily game, does not jump into it '+JSON.stringify(s));
+await p.screenshot({path:__dirname+'/ev/dly_lobby_'+vp+'.png'});
+await p.click('#onSide [data-dly]');await p.waitForTimeout(800);s=await st();ok(s.inGame&&s.lobbyBtn,'Open shows the game with Back to lobby '+JSON.stringify(s));
+await p.screenshot({path:__dirname+'/ev/dly_game_'+vp+'.png'});
+await p.click('#onLobby');await p.waitForTimeout(500);s=await st();ok(s.open&&!s.inGame&&s.dly===1,'Back to lobby leaves the game '+JSON.stringify(s));
+await p.click('#onSide [data-dly]');await p.waitForTimeout(800);await p.goBack();await p.waitForTimeout(800);s=await st();ok(s.open&&!s.inGame,'phone Back leaves the game '+JSON.stringify(s)+' url '+p.url());
+await p.click('#onSide [data-dly]');await p.waitForTimeout(800);await p.click('#onClose');await p.waitForTimeout(500);s=await st();ok(!s.open,'X closes Play during a daily game '+JSON.stringify(s));
+await p.evaluate(()=>document.querySelector('#bOnline').click());await p.waitForTimeout(1200);s=await st();ok(s.open&&!s.inGame,'reopening Play shows the lobby, not the game '+JSON.stringify(s));
+console.log(vp,cs,'FAILS',F,'errors',er);await b.close();})();

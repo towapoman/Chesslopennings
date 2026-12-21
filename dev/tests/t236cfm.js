@@ -30,4 +30,5 @@ if(cs==='rapid'||cs==='daily-off')ok(!wait&&sent,cs+': the move goes at once '+J
 else{ok(wait&&!sent,cs+': the move waits with No / Yes on the board '+JSON.stringify({wait,sent}));await p.screenshot({path:__dirname+'/ev/cfm_'+cs+'_'+vp+'.png'});
   await p.click('#onCf #onCfY');await p.waitForTimeout(500);ok(posts.some(u=>/move\/g1f3/.test(u))&&!(await p.$('#onCf')),'Yes sends it');}
 const saved=await p.evaluate(()=>[localStorage.getItem('ot.cfmL'),localStorage.getItem('ot.cfmD')]);if(cs==='rapid-on'||cs==='daily-off')ok(saved[cs==='rapid-on'?0:1]===(cs==='rapid-on'?'1':'0'),'setting kept '+saved);
+if(await p.$('#onDraw')){let d=[];for(let i=0;i<4&&!/Sure|Seguro/.test(d[0]);i++)d=await p.evaluate(()=>{/* in one go: the mocked stream redraws the panel */const e=document.querySelector('#onDraw');e.style.transition='none';e.click();const r=[e.textContent,getComputedStyle(e).backgroundColor];return r;});ok(/Sure|Seguro/.test(d[0])&&d[1]==='rgb(255, 213, 74)','offer draw: Sure? is yellow '+d);if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/draw_'+vp+'.png'});}
 console.log(vp,cs,'FAILS',F,'errors',er);await b.close();})();

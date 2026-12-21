@@ -68,7 +68,7 @@ with sync_playwright() as p:
     err = []
     page.on("pageerror", lambda e: err.append(e.message))
     page.on("console", lambda m: m.type == "error" and "peerjs" not in m.text.lower() and err.append(m.text))
-    page.add_init_script(FAKE_AUDIO + "localStorage.setItem('ot.liTok','test-token');localStorage.setItem('ot.liScope','play');"
+    page.add_init_script(FAKE_AUDIO + "localStorage.setItem('ot.gmConf','0');localStorage.setItem('ot.lowT','0');localStorage.setItem('ot.liTok','test-token');localStorage.setItem('ot.liScope','play');"
                          + ("localStorage.setItem('ot.autoQ','1');" if CASE == "promo" else ""))
     page.route("https://lichess.org/**", handle)
     page.route("https://explorer.lichess.ovh/**", handle)
@@ -84,7 +84,7 @@ with sync_playwright() as p:
     if CASE.startswith("ui"):
         page.click("#gear")
         page.wait_for_timeout(250)
-        for s in ["#sndOn", "#legalOn", "#coordOn", "#animOn", "#thm", "#pcsTog", "#gmFlip", "#gmAutoQ", "#gmConf", "#gmLowT", "#gmZen", "#gmZenI"]:
+        for s in ["#sndOn", "#legalOn", "#coordOn", "#animOn", "#thm", "#pcsTog", "#gmFlip", "#gmAutoQ", "#gmZen", "#gmZenI"]:
             exp(vis(page, s) or vis(page, f"label:has({s})"), "shows " + s)
         for s in ["#ntfOn", "#arrTog", "#eloTog", "#spdTog", "#langTog", "#moreMenu", "#bExport"]:
             exp(not (vis(page, s) or vis(page, f"label:has({s})")), "hides " + s)
@@ -121,11 +121,10 @@ with sync_playwright() as p:
         page.click("#onRes2"); page.wait_for_timeout(400)
         exp(any("/resign" in u for u in posted), "second tap resigns")
         posted.clear()
-        # confirm off: one tap
-        page.click("#gear"); page.click("#gmConf"); page.click("#gear"); page.wait_for_timeout(3200)
-        page.click("#onDraw"); page.wait_for_timeout(400)
-        exp(any("/draw/" in u for u in posted), "draw with one tap when confirm off", str(posted))
-        exp(page.evaluate("localStorage.getItem('ot.gmConf')") == "0", "confirm setting saved")
+        exp(page.locator("#gmConf, #gmLowT").count() == 0, "confirm and beeps are not settings")
+        page.wait_for_timeout(3200)
+        page.click("#onDraw"); page.click("#onDraw"); page.wait_for_timeout(400)
+        exp(any("/draw/" in u for u in posted), "second tap offers draw")
         # legal moves off: no dots
         page.click("#gear"); page.click("#legalOn"); page.click("#gear")
         page.click('#onBoard [data-s="g1"]'); page.wait_for_timeout(200)

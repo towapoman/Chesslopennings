@@ -11,6 +11,7 @@ const A='e4 e5 Nf3 Nc6 Bc4 Bc5 O-O',C={
  'one line each, side and name':['W: 1.e4 c5 2.Nf3 | Mine\nB: d4 Nf6 c4\ne4 c6',['e4 c5 Nf3','d4 Nf6 c4','e4 c6']],
  'rows cut anywhere':['The PGN file:\n1. e4 e5 2. Nf3\nNc6 3.\nBc4 Bc5 4.\nO-O',[A]],
  'tags and moves all on one row, curly quotes':['Here is the PGN: [Event “a”] [Orientation “white”] 1. e4 e5 2. Nf3 (2. f4 exf4) 2... Nc6 * [Event “b”] [Orientation “black”] 1. d4 Nf6 *',['e4 e5 Nf3 Nc6','e4 e5 f4 exf4','d4 Nf6']],
+ 'the moves are inside the comment of an empty chapter':['[Event "a"]\n[Orientation "white"]\n[Opening "?"]\n\n{ Copy the PGN, here it is:\n\n1. e4 e5 (1... c5 2. Nf3) 2. Nf3 Nc6\n\nIt is a nice one! } *\n\n\n[Event "b"]\n[Orientation "black"]\n\n1. d4 {See 1. c4 too.\n\nMore} 1... Nf6 *',['e4 c5 Nf3','e4 e5 Nf3 Nc6','d4 Nf6']],
  'PGN with tags':['[Event "x"]\n[Orientation "black"]\n\n1. d4 Nf6\n2. c4 e6 *\n\n[Event "y"]\n\n1. e4 c5 *',['d4 Nf6 c4 e6','e4 c5']]};
 await Promise.all(Object.entries(C).map(async([n,[t,w]])=>{const c=await b.newContext({...devices['Pixel 5']});await c.route(/lichess/,r=>r.fulfill({json:{}}));const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));
  await p.goto(`http://localhost:${port}/?imp=1&text=`+encodeURIComponent(t));await p.waitForTimeout(3500);

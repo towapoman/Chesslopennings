@@ -1,0 +1,14 @@
+// the note of a position shows as text on the board screen (also when opened from the tree); tree button: "Tree" at the start, "On tree" after a move
+const {chromium,devices}=require('playwright');const D=process.env.SHOTS;(async()=>{const port=process.argv[2]||8811;const b=await chromium.launch();let F=0;
+await Promise.all([['ph',{...devices['Pixel 5']}],['land',{...devices['Pixel 5 landscape']}],['pc',{viewport:{width:1366,height:768}}]].map(async([n,o])=>{const c=await b.newContext(o);await c.addInitScript(()=>localStorage.setItem('ot.lang','es'));const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));
+const ok=(v,m)=>{console.log((v?'ok   ':'FAIL ')+n+' '+m);if(!v)F++;};
+const st=()=>p.evaluate(()=>{const e=document.querySelector('#posNote'),r=e.getBoundingClientRect();return {t:e.hidden?'':e.textContent,vis:!e.hidden&&r.height>10&&r.top>=0&&r.top<innerHeight-70,btn:document.querySelector('#bFind span').textContent};});
+await p.goto(`http://localhost:${port}/?imp=1&text=`+encodeURIComponent('1. e4 {Primera nota} e5 2. Nf3 {Nota del caballo. '+'Texto largo del estudio. '.repeat(30)+'} Nc6 *'));await p.waitForTimeout(3300);
+let s=await st();ok(s.t===''&&s.btn==='Árbol','start: no note, button Árbol '+JSON.stringify(s));
+if(n==='land')await p.click('#bFind');else{await p.click('[data-tab="tree"]');await p.waitForTimeout(500);await p.click('text=Árbol de todas las jugadas');}await p.waitForTimeout(1200);
+const bx=await p.$$eval('#trG .tn',a=>a.map(e=>{const r=e.getBoundingClientRect();return [e.textContent,r.x+r.width/2,r.y+r.height/2];}));const t=bx.find(x=>/Nf3/.test(x[0]));
+ok(!!t,'the move is on the tree');if(t){await p.mouse.click(t[1],t[2]);await p.waitForTimeout(600);ok(await p.evaluate(()=>document.querySelector('#trNote').textContent)==='Primera nota','a tap on a box with the note mark opens the move that has it');if(D)await p.screenshot({path:D+'/note_tree_'+n+'.png'});for(const x of [1,2])await p.click('#trNxt');await p.waitForTimeout(200);await p.click('#trOpen');await p.waitForTimeout(900);
+s=await st();ok(/^Nota del caballo/.test(s.t)&&s.vis&&s.btn==='Ver en rama','opened from the tree: the note is on the screen, button Ver en rama '+JSON.stringify(s).slice(0,120));if(D)await p.screenshot({path:D+'/note_'+n+'.png'});
+ok(await p.$$eval('#moves button.nt',a=>a.map(e=>e.textContent).join())==='e4,Nf3','moves with a note have a dot');await p.click('#bBack');await p.waitForTimeout(300);s=await st();ok(s.t==='','no note on a position without one');await p.click('#bBack');await p.waitForTimeout(300);s=await st();ok(s.t==='Primera nota','back at e4: its note');
+await p.click('#posNote');await p.waitForTimeout(200);ok(await p.evaluate(()=>!document.querySelector('#noteOv').hidden&&document.querySelector('#noteTx').value==='Primera nota'),'a tap edits it');}
+ok(!er.length,'no errors '+er);await c.close();}));console.log('FAILS',F);await b.close();})();

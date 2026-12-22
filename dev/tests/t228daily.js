@@ -28,6 +28,9 @@ await p.screenshot({path:__dirname+'/ev/dly_game_'+vp+'.png'});
 // analysis: any piece of either side, nothing sent, no engine, no explorer
 const posts=[],expl=[];p.on('request',r=>{if(r.method()==='POST'&&r.url().includes('lichess.org'))posts.push(r.url());if(r.url().includes('explorer'))expl.push(r.url());});
 await p.click('#onAnS');await p.waitForTimeout(300);const sq=q=>p.click(`#onBoard [data-s="${q}"]`);
+/* taken pieces follow the analysis and go back to the game's when leaving it */
+{const cap=()=>p.evaluate(()=>['#onTop','#onBot'].map(q=>[...document.querySelectorAll(q+' .onCap i')].map(e=>e.className).join()).join('|')),k0=await cap();for(const [f,t] of [['d2','d4'],['e5','d4'],['d1','d4']]){await sq(f);await sq(t);await p.waitForTimeout(250);}const k1=await cap();ok(k0==='|'&&k1==='wP|bP','taken pieces in the analysis '+k1);
+await p.click('#onNav [data-nv="-1"]');await p.waitForTimeout(250);const k2=await cap();ok(k2==='wP|','one step back '+k2);await p.click('#onAnX');await p.waitForTimeout(300);ok(await cap()===k0,'back to the game: its own');await p.click('#onAnS');await p.waitForTimeout(300);}
 await sq('g1');await sq('f3');await p.waitForTimeout(250);await sq('b8');await sq('c6');await p.waitForTimeout(250);await sq('f1');await sq('b5');await p.waitForTimeout(300);
 let a=await p.evaluate(()=>({line:(document.querySelector('#onAnL')||{}).textContent,f3:!!document.querySelector('#onBoard [data-s="f3"] .wN'),eng:!!document.querySelector('#onOv #eng,#onOv .elines'),draw:!!document.querySelector('#onDraw')}));
 ok(/Nf3/.test(a.line)&&/Nc6/.test(a.line)&&/Bb5/.test(a.line)&&a.f3&&!a.draw,'analysis plays both sides '+JSON.stringify(a));

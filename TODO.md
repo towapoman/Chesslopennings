@@ -34,6 +34,20 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 - Encontrar una manera de repasar todas las palabras de la aplicación (los menús y el juego en sí) en los dos idiomas.
 - Que sean cortas, concisas y tengan sentido: nada de frases raras que no se entienden.
 
+## Repasar errores: ver en el tablero la jugada que hiciste mal
+
+Solo apuntado: no hacerlo hasta que el dueño lo pida.
+
+- Ahora, al repasar errores, enseña el error antes y después de la jugada, y queda raro.
+- Probablemente: enseñar en el tablero la jugada mala que hiciste, con una flecha desde donde venía la pieza.
+- Un botón "Reintentar" que quita esa jugada y te deja probar otra vez.
+
+## Por decidir: repasar errores sin decirte qué jugada hiciste
+
+El dueño todavía tiene que pensar si merece la pena. No hacerlo sin preguntar.
+
+Idea: te dice que en esa posición hiciste una jugada mala, sin decirte cuál, y tienes que encontrar una buena.
+
 ## Por decidir: puzles con tus errores
 
 El dueño todavía tiene que pensar si lo quiere. No hacerlo sin preguntar.

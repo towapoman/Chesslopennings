@@ -40,7 +40,7 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
   - Test with headless Playwright (Chromium) before pushing, phone and PC, and **run tests in parallel** (one node process per case).
   - Look at screenshots and check the console for errors.
   - `peerjs.com` connection errors in tests are expected (sandbox network); ignore them.
-- **To-do list** (`TODO.md`): when the owner asks what is in it, list their own items first and the section "Clanker Ideas" apart, under that name: those are the AI's ideas, not the owner's. Never do one unasked.
+- **To-do list** (`TODO.md`): when the owner asks what is in it, list their own items first and the section "Clanker Ideas" apart, under that name: those are the AI's ideas, not the owner's. Never do one unasked. Delete every item as soon as it is done, and check the list against reality before reading it out (rules in `AGENTS.md`).
 - **Video:** the owner sends videos, but the assistant can't hear their audio. Ask them to describe the issue in text.
 
 Push pattern (main repo):

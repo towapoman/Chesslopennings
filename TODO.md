@@ -1,24 +1,5 @@
 # Pendiente
 
-## Premoves fuera de la app: que se jueguen solas aunque no estés en la app (una vez, en tu PC)
-
-Objetivo: guardas premoves en una partida diaria, cierras la app, y cuando el rival juega la jugada esperada, tu respuesta se juega sola en Lichess.
-
-El código ya está hecho (`premove/`). Falta solo subir el servidor. Sin esto, las premoves solo se juegan con la app abierta.
-
-1. Abre una terminal en la carpeta `premove` del proyecto.
-2. Escribe: `npx wrangler deploy`
-3. Si sale un error sobre "KV":
-   - escribe `npx wrangler kv namespace create PM`
-   - copia el `id` que te da en `premove/wrangler.toml`, debajo de `binding = "PM"`, así: `id = "..."`
-   - vuelve al paso 2.
-
-Cuando funcione, en Premoves, arriba de la lista, sale "también con la app cerrada".
-
-Para probarlo: guarda una premove, cierra la app, juega la jugada del rival desde Lichess con otra cuenta y espera 1 o 2 minutos.
-
-Ojo: el servidor guarda el token de Lichess de quien guarde premoves (el tuyo y el de cualquiera que use tu app), en tu Cloudflare.
-
 ## Arreglar los PGN de Lichess
 
 Que los estudios y archivos PGN de Lichess se importen bien.
@@ -37,14 +18,6 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 
 - En la revisión de una partida (y al acabarla), ver dónde fallaste en la apertura.
 - Un botón para practicarla: el rival te hace las mismas jugadas que en esa partida y tú tienes que responder bien esta vez.
-
-## Pantalla aparte para la revisión de partida
-
-Solo apuntado: no hacerlo hasta que el dueño lo pida.
-
-- Hoy la revisión vive en el tablero normal, mezclada con todo lo demás, y queda un lío.
-- Pensar en una pantalla propia para revisar una partida, con sus botones y su información, distinta de la del tablero.
-- Desde ahí, un botón para abrir la partida en el tablero normal y verla en él.
 
 ## Por decidir: puzles con tus errores
 

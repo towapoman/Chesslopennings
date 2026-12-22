@@ -1,0 +1,27 @@
+// the Google session survives reloads, two copies, a full localStorage. Real Firebase auth library (npm pack firebase@13.5.1, unpacked: FBD=<dir>/package/), fake user and server. node t263session.js <port> plain|full|quick|two|slow
+const {chromium,devices}=require('playwright'),fs=require('fs');const FBD=process.env.FBD;const [,,port='8811',cs='plain',path='']=process.argv;
+const b64=o=>Buffer.from(JSON.stringify(o)).toString('base64url'),now=()=>Math.floor(Date.now()/1000),jwt=(uid)=>b64({alg:'none'})+'.'+b64({sub:uid,user_id:uid,exp:now()+3600,iat:now()})+'.x';
+const KEY='firebase:authUser:'+/apiKey:'([^']+)'/.exec(fs.readFileSync(__dirname+'/../../account.js','utf8'))[1]+':[DEFAULT]';
+const U={uid:'u1',email:'x@example.com',emailVerified:true,displayName:'Test',isAnonymous:false,providerData:[{providerId:'google.com',uid:'1',displayName:'Test',email:'x@example.com',phoneNumber:null,photoURL:null}],stsTokenManager:{refreshToken:'r',accessToken:jwt('u1'),expirationTime:Date.now()+36e5},createdAt:'1',lastLoginAt:'1',apiKey:KEY.split(':')[2],appName:'[DEFAULT]'};
+(async()=>{const b=await chromium.launch(),c=await b.newContext({...devices['Pixel 5'],serviceWorkers:'block'});let anon=0,delay=cs==='slow'?9000:150;const w=t=>new Promise(r=>setTimeout(r,t));
+await c.route(/^https?:\/\/(?!localhost)/,async r=>{const u=r.request().url(),h={'access-control-allow-origin':'*','access-control-allow-headers':'*'};
+ if(r.request().method()==='OPTIONS')return r.fulfill({status:200,headers:h});
+ if(u.includes('/firebasejs/'))return r.fulfill({status:200,headers:h,contentType:'text/javascript',body:fs.readFileSync(FBD+u.split('/').pop())});
+ if(u.includes('accounts:lookup')){await w(delay);let uid='u1';try{uid=JSON.parse(Buffer.from(JSON.parse(r.request().postData()).idToken.split('.')[1],'base64url')).sub;}catch(e){}return r.fulfill({status:200,headers:h,json:{users:[uid==='u1'?{localId:'u1',email:'x@example.com',emailVerified:true,displayName:'Test',providerUserInfo:[{providerId:'google.com',rawId:'1',federatedId:'1',email:'x@example.com',displayName:'Test'}],createdAt:'1',lastLoginAt:'1'}:{localId:uid,createdAt:'1',lastLoginAt:'1'}]}}).catch(()=>{});}
+ if(u.includes('accounts:signUp')){anon++;return r.fulfill({status:200,headers:h,json:{localId:'anon'+anon,idToken:jwt('anon'+anon),refreshToken:'r',expiresIn:'3600'}}).catch(()=>{});}
+ return r.abort();});
+const seed=await c.newPage();await seed.route('**/__seed',r=>r.fulfill({contentType:'text/html',body:'x'}));await seed.goto(`http://localhost:${port}/__seed`);await seed.evaluate(([k,u])=>{localStorage.setItem(k,JSON.stringify(u));localStorage.setItem('ot.lang','es');},[KEY,U]);
+const idb=p=>p.evaluate(()=>new Promise(r=>{const q=indexedDB.open('firebaseLocalStorageDb');q.onerror=()=>r('');q.onsuccess=()=>{const d=q.result;if(!d.objectStoreNames.contains('firebaseLocalStorage')){d.close();return r('');}const g=d.transaction('firebaseLocalStorage').objectStore('firebaseLocalStorage').getAll();g.onsuccess=()=>{d.close();r(g.result.map(x=>x.value?.uid).join());};};}));
+const where=p=>p.evaluate(k=>{try{return JSON.parse(localStorage.getItem(k))?.uid||'';}catch(e){return '';}},KEY);
+const shown=p=>p.evaluate(()=>{const o=document.querySelector('#prAccOut'),i=document.querySelector('#prAccB');return !o.hidden?'IN':!i.hidden?'OUT':'checking';});
+const open=async(pg,q='')=>{const p=pg||await c.newPage();await p.goto(`http://localhost:${port}/${path}${q}`);return p;};
+const settle=async p=>{for(let i=0;i<60&&await shown(p)==='checking';i++)await w(250);await w(600);return shown(p);};
+let F=0;const rep=async(t,p)=>{const s=await shown(p);if(s==='OUT'||(s==='IN'&&anon))F++;console.log(cs,'|',t,'|',s,'| localStorage:',await where(p)||'-','| indexedDB:',await idb(p)||'-','| guests made:',anon);};
+if(cs==='plain'){const p=await open();for(let i=1;i<=3;i++){await settle(p);await rep('start '+i,p);await p.reload();}}
+if(cs==='full'){/* storage full: another key of the app grows into the room left while the session is moving */
+ const p=await open();await settle(p);await rep('start 1',p);await c.addInitScript(()=>{const f=()=>{for(let n=1<<20;n>=1;n>>=1)for(;;){try{localStorage.setItem('ot.fill',(localStorage.getItem('ot.fill')||'')+'x'.repeat(n));}catch(e){break;}}};f();setInterval(f,5);});for(let i=2;i<=4;i++){await p.reload();await settle(p);await rep('full, start '+i,p);}}
+if(cs==='quick'){const p=await open();await settle(p);let n=0;for(;n<60;n++){await p.reload({waitUntil:'commit'});await w(60+(n*37)%900);}await p.reload();await settle(p);await rep('after '+n+' quick reloads',p);}
+if(cs==='two'){const p=await open(),q=await open();await settle(p);await settle(q);await rep('A',p);await rep('B',q);for(let i=0;i<8;i++){await q.reload();await settle(q);await w(900);const a=await shown(p),z=await shown(q);if(a!=='IN'||z!=='IN'||i===7){await rep('B reopened '+(i+1)+' times: A',p);await rep('   B',q);break;}}}
+if(cs==='slow'){/* the session check is slow and the app wants an account for the friends page */
+ const p=await open();await w(1500);await rep('starting',p);console.log(await p.evaluate(()=>Promise.race([window.ACC.friendAccountReady().then(x=>'ready '+window.ACC.uid?.()+' '+window.ACC.signedIn?.(),e=>'err '+e.message),new Promise(r=>setTimeout(()=>r('…'),16000))])));await settle(p);await rep('later',p);}
+console.log(cs,'FAILS',F);await b.close();})().catch(e=>{console.log(cs,'CRASH',e.message.slice(0,300));process.exit(1);});

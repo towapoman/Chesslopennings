@@ -30,3 +30,13 @@ Que los estudios y archivos PGN de Lichess se importen bien.
 ## Aperturas ya hechas
 
 Mirar cómo añadir a la aplicación aperturas ya hechas.
+
+## Repetir la apertura donde fallaste, al acabar una partida
+
+Al terminar una partida, un botón para volver a la posición donde fallaste en la apertura y jugarla otra vez.
+
+## Por decidir: puzles con tus errores
+
+El dueño todavía tiene que pensar si lo quiere. No hacerlo sin preguntar.
+
+Idea: las jugadas malas de tus partidas se convierten en puzles.

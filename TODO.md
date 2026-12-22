@@ -38,8 +38,27 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 - En la revisión de una partida (y al acabarla), ver dónde fallaste en la apertura.
 - Un botón para practicarla: el rival te hace las mismas jugadas que en esa partida y tú tienes que responder bien esta vez.
 
+## Pantalla aparte para la revisión de partida
+
+Solo apuntado: no hacerlo hasta que el dueño lo pida.
+
+- Hoy la revisión vive en el tablero normal, mezclada con todo lo demás, y queda un lío.
+- Pensar en una pantalla propia para revisar una partida, con sus botones y su información, distinta de la del tablero.
+- Desde ahí, un botón para abrir la partida en el tablero normal y verla en él.
+
 ## Por decidir: puzles con tus errores
 
 El dueño todavía tiene que pensar si lo quiere. No hacerlo sin preguntar.
 
 Idea: las jugadas malas de tus partidas se convierten en puzles.
+
+## Clanker Ideas
+
+Ideas de la IA, **no del dueño**. Si el dueño pregunta qué hay en el to-do, se dicen aparte y con este nombre, "Clanker Ideas", nunca como cosas que añadió él. No hacer ninguna sin que la pida. Si pide una, se quita de aquí.
+
+- **Repasar hoy**: un botón que elige las líneas que toca repasar (las falladas vuelven pronto, las dominadas cada vez menos).
+- **Huecos en tu árbol**: marcar la respuesta más popular del rival para la que aún no tienes línea.
+- **Entrenar aperturas desde Aprender**: hoy ahí casi todo son puzles.
+- **Menos filas en Aprender**: juntar "Historial" e "Historial de entrenos", y esconder "Repasar errores" cuando hay 0.
+- **La pista del Árbol** ("Toca… Mantén…") desaparece después de usarla un par de veces.
+- **Aviso de memoria llena**: el navegador da poco espacio a la app; si se llena, las partidas y análisis nuevos dejan de guardarse sin avisar. (Explicada al dueño; falta que diga si la quiere.)

@@ -27,8 +27,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v368` is live, so the next is `ot-v369`.
-  - Test app: `ot-t149` is live, so the next is `ot-t150`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v369` is live, so the next is `ot-v370`.
+  - Test app: `ot-t150` is live, so the next is `ot-t151`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.
@@ -39,6 +39,7 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
   - Test with headless Playwright (Chromium) before pushing, phone and PC, and **run tests in parallel** (one node process per case).
   - Look at screenshots and check the console for errors.
   - `peerjs.com` connection errors in tests are expected (sandbox network); ignore them.
+- **To-do list** (`TODO.md`): when the owner asks what is in it, list their own items first and the section "Clanker Ideas" apart, under that name: those are the AI's ideas, not the owner's. Never do one unasked.
 - **Video:** the owner sends videos, but the assistant can't hear their audio. Ask them to describe the issue in text.
 
 Push pattern (main repo):
@@ -219,6 +220,9 @@ How to run:
 - **Profile.** Name, photo with crop, own Elo, games (played and imported; import pasted PGN/moves, e.g. chess.com "Export PGN").
 - **Start menu.** Big Board button plus Tree / Play / Learn / Profile.
 - **Language.** EN/ES.
+  - **Opening names in Spanish** (`OP(name)`, `opInit`): only on screen. Saved lines, groups, merges, exports and every comparison use the English name, so never store or compare what `OP` returns. Names are put together by rules (whole parts, kind of opening, words); the on-screen translator (`tr`) calls it for texts that are exactly a known name, also joined by ` + ` or ` · `; inside a longer text call `OP` yourself. Lists sorted by name sort by the Spanish one. Test: `t265names.js <port> es|en phone|pc|land`.
+  - **Dates** are always day/month/year, in English too (owner's choice): `dayTx(t)`. No `toLocaleDateString()` without a locale.
+- **Damaged data never stops the app**: `loadCache` mends a line without a name or an id of its own; lists read from storage drop entries that are not objects. Test: `t264broken.js <port> [key|all] [part/parts]` puts broken values in every `ot.*` key (all = 6 parts of about 20 s).
 - **PWA.** Installable, works offline after the first load.
 
 ## 9. Last state (2026-12-19)

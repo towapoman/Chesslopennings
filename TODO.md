@@ -19,6 +19,12 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 - En la revisión de una partida (y al acabarla), ver dónde fallaste en la apertura.
 - Un botón para practicarla: el rival te hace las mismas jugadas que en esa partida y tú tienes que responder bien esta vez.
 
+## Informe de la partida al acabar
+
+- Comprobar que, al acabar una partida, el informe de la partida aparece en algún lugar de la pantalla. Si no aparece, ponerlo.
+- Debajo del informe, un botón "Analizar" que lleve a la pantalla de analizar.
+- Cambiar el nombre del botón "Precisión": no se entiende. Mejor "Informe de la partida" o algo así de claro.
+
 ## Por decidir: puzles con tus errores
 
 El dueño todavía tiene que pensar si lo quiere. No hacerlo sin preguntar.

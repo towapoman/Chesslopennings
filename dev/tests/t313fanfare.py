@@ -1,5 +1,5 @@
-# End-of-game sound (Lichess game mocked). Usage: python t313fanfare.py <port> win|loss|draw|off|wav [app path]
-# win/loss/draw: that ending makes its own sound; off: silent with Sound off; wav: renders the fanfare to t313-out/win.wav
+# End-of-game sound (Lichess game mocked). Usage: python t313fanfare.py <port> win|loss|draw|off|bot|wav [app path]
+# bot: mate against the computer; win/loss/draw: that ending makes its own sound; off: silent with Sound off; wav: renders the fanfare to t313-out/win.wav
 from playwright.sync_api import sync_playwright
 import json, os, sys, base64
 PORT, CASE = sys.argv[1], sys.argv[2]
@@ -55,14 +55,18 @@ with sync_playwright() as p:
         exp(.3 < r["pk"] < 1, "loud enough, no clipping"); exp(r["rms"][-1] < .01, "fades to silence")
     else:
         pg.add_init_script(FAKE + "localStorage.setItem('ot.liTok','test-token');localStorage.setItem('ot.liScope','play');" + ("localStorage.setItem('ot.sound','0');" if CASE == "off" else ""))
-        pg.goto(f"http://localhost:{PORT}{APP}"); pg.wait_for_selector("#landLinks button"); pg.wait_for_timeout(800)
-        pg.evaluate("() => [...document.querySelectorAll('#landLinks button')].find(b => /play|jugar/i.test(b.textContent)).click()")
+        if CASE == "bot":
+            pg.add_init_script("localStorage.removeItem('ot.liTok');localStorage.setItem('ot.botG',JSON.stringify({k:'bot',id:'b1',lv:2,side:'w',san:['e4','e5','Bc4','Nc6','Qh5','Nf6'],t:Date.now()}));")
+        pg.goto(f"http://localhost:{PORT}{APP}"); pg.wait_for_selector("#onOv.inGame" if CASE == "bot" else "#landLinks button"); pg.wait_for_timeout(800)
+        if CASE == "bot":
+            for q in ("h5", "f7"): pg.locator(f'#onBoard [data-s="{q}"]').click(force=True); pg.wait_for_timeout(200)
+        else: pg.evaluate("() => [...document.querySelectorAll('#landLinks button')].find(b => /play|jugar/i.test(b.textContent)).click()")
         pg.wait_for_selector(".epic", timeout=10000); pg.wait_for_timeout(300)
         f = pg.evaluate("window.__osc.map(x=>x[1])")
-        exp(pg.locator(".epic." + ("win" if CASE == "off" else CASE)).count() == 1, "end screen")
-        if CASE == "win": exp(f.count(784) == 2 and 2637 in f, "victory fanfare", len(f))
-        if CASE == "loss": exp(370 in f and 2637 not in f, "defeat sound", f)
-        if CASE == "draw": exp(f.count(523) == 2 and 2637 not in f, "draw sound", f)
+        exp(pg.locator(".epic." + ("win" if CASE in ("off", "bot") else CASE)).count() == 1, "end screen")
+        if CASE in ("win", "bot"): exp(f.count(784) == 2 and f.count(98) == 2, "victory fanfare", len(f))
+        if CASE == "loss": exp(131 in f and 784 not in f, "defeat sound", f)
+        if CASE == "draw": exp(f.count(523) == 2 and 784 not in f, "draw sound", f)
         if CASE == "off": exp(not f, "silent", f)
     exp(not err, "no errors", err)
     b.close()

@@ -27,8 +27,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v386` is live, so the next is `ot-v387`.
-  - Test app: `ot-t167` is live, so the next is `ot-t168`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v387` is live, so the next is `ot-v388`.
+  - Test app: `ot-t169` is live, so the next is `ot-t170`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **Design philosophy (applies to everything on screen):** zero redundancy, intuitive, simple, easy to navigate. One fact, one place: if a colour, icon or position already says it, do not write it too. Example: a row of the game history has the green/red/grey badge and the opponent's name, no "me – them" and no 0-1.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
@@ -199,7 +199,7 @@ How to run:
 ## 8. Features (what exists)
 
 - **Board.** Move list, engine eval, explorer arrows (engine, popular moves or mixed), Elo/mode filters, pre-moves, drawings, flip, fullscreen, notes and flags. Themes: green, brown, blue, gray, purple. 11 piece sets: Classic (cburnett), minimal, cubist, bauhaus, deco, cathedral (stained glass), **Glass (`crystal`, newest)**, zombie, xmas, meat, words.
-- **Saved lines.** Save, import/export text, Drill (this line / from here / all / missed), Analyse inside drills.
+- **Saved lines.** Save, import/export text, Drill (this line / from here / all / missed), Analyse inside drills. Leaving a drill *from here* puts back the position where it was pressed (`round.home`). Test: `t317drillhome.js <port> pc|phone`.
 - **Backup file** (Settings > Backup / Restore): lines, notes, flags, marks, misses, merges, plus (v2, field `ls`) every other `ot.*` key: puzzle rating, trainings, puzzle history, games, drill history, ratings, profile, vision, settings. Device-only keys (tokens, snapshots, live games) are left out (`BK_SKIP`). Restore only adds (`bkMerge`: lists are joined, this device's values win, puzzle rating from the side with more puzzles), then reloads. New `ot.*` keys are included automatically. Test: `t306backup.py <port> Chesslopennings|Chesslopennings-test` (serve the parent folder).
 - **Tree.** Per-opening tree diagram, "Every single move tree", preview board, Cut, Fit, notes and flags.
 - **Play:**

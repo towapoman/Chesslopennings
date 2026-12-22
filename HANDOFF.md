@@ -27,8 +27,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v354` is live, so the next is `ot-v355`.
-  - Test app: `ot-t135` is live, so the next is `ot-t136`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v355` is live, so the next is `ot-v356`.
+  - Test app: `ot-t136` is live, so the next is `ot-t137`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.
@@ -141,6 +141,8 @@ sessionStorage: `ot.root`, a flag used when jumping to the first history entry (
 - **Back during the zoom** reverses the running animations (`run`, `undo`); tapping again goes forward.
 - Finished fill-forwards fades are cancelled, or they leave an invisible menu.
 - `history.scrollRestoration='manual'`, `scrollTo(0,0)` under the menu, and `overscroll-behavior-y:none` (no pull-to-refresh).
+
+- **The menu is a modal `<dialog>` and must keep `closedby="none"`.** On Android, Back first sends a close request to an open modal dialog and only goes back in history if nothing takes it. Without `closedby="none"`, Back on the menu closed it and showed the board, and only the next Back left the app. Playwright's `goBack` skips that step; `dev/tests/t253back.js` reproduces it (Esc sends the same close request). The same applies to any new `showModal()`.
 
 ### History model
 - The menu's entry has `state=null`. Entries above it are `{lb:1,n:k}`, where `k` is the number of entries above the menu's.

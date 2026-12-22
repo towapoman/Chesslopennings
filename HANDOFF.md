@@ -27,8 +27,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v371` is live, so the next is `ot-v372`.
-  - Test app: `ot-t152` is live, so the next is `ot-t153`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v372` is live, so the next is `ot-v373`.
+  - Test app: `ot-t153` is live, so the next is `ot-t154`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.
@@ -189,6 +189,7 @@ How to run:
 | `t240boot.py <port> pc\|phone\|land` | The app always opens with a working menu (Python, all cases). Expect `FAILS 0`. |
 | `t206.js <port> <scenario>` | Back that follows **Chrome's skip rule**. The normal Playwright `goBack` does not skip entries, so it can't show the real phone bug. Scenarios: `puzHist`, `puzTrain`, `board`, `boardLearn`, `tabsHop`, `vision`. Each must step back to `MENU` and only then `LEFT`. |
 | `t300push.py <repo> <out dir>` | Invite and friend-request notifications end to end: real pushes to Edge, local relay on port 8932. Expect `FAILS 0`. |
+| `t313fanfare.py <port> win\|loss\|draw\|off\|wav` | End-of-game sounds (`endSound(k)`, `winFanfare`, called by `epic`); `wav` renders the fanfare to a file to listen to. In the play-online block `SND` is a different thing (move counts), so never use it there for sound: call `sfx` or `endSound` |
 | `t311gameset.py <port> ui-phone\|ui-pc\|ui-phoneH\|promo\|low\|back` | In-game settings (Lichess game mocked): items shown/hidden, flip, zen, confirm resign/draw, legal dots, auto-queen, 2 beeps under 10 s / 3 under 5 s (fake AudioContext), gear goes back after the game. Expect `FAILS 0`. |
 | `prevL.js <set>` | Preview image of a piece set on brown squares. |
 | `nav.js`, `probe.js` | Helpers. |

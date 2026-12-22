@@ -27,6 +27,6 @@ Que los estudios y archivos PGN de Lichess se importen bien.
 - Probar con estudios reales, también con posiciones hechas a mano.
 - Probar que un PGN exportado desde la app se abre bien en Lichess.
 
-## Añadir aperturas fácilmente
+## Aperturas ya hechas
 
-Mirar cómo hacer que la app te dé aperturas ya hechas, o que añadirlas sea muy fácil (por ejemplo, elegir una de una lista y que se guarden sus líneas).
+Mirar cómo añadir a la aplicación aperturas ya hechas.

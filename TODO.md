@@ -31,9 +31,12 @@ Que los estudios y archivos PGN de Lichess se importen bien.
 
 Mirar cómo añadir a la aplicación aperturas ya hechas.
 
-## Repetir la apertura donde fallaste, al acabar una partida
+## Practicar la apertura donde fallaste, desde la revisión de la partida
 
-Al terminar una partida, un botón para volver a la posición donde fallaste en la apertura y jugarla otra vez.
+Solo apuntado: no hacerlo hasta que el dueño lo pida.
+
+- En la revisión de una partida (y al acabarla), ver dónde fallaste en la apertura.
+- Un botón para practicarla: el rival te hace las mismas jugadas que en esa partida y tú tienes que responder bien esta vez.
 
 ## Por decidir: puzles con tus errores
 

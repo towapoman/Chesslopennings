@@ -1,11 +1,11 @@
-# End-of-game sound (Lichess game mocked). Usage: python t313fanfare.py <port> win|loss|draw|off|bot|wav [app path]
+# End-of-game sound (Lichess game mocked). Usage: python t313fanfare.py <port> win|loss|draw|off|bot|wav|wavloss [app path]
 # bot: mate against the computer; win/loss/draw: that ending makes its own sound; off: silent with Sound off; wav: renders the fanfare to t313-out/win.wav
 from playwright.sync_api import sync_playwright
 import json, os, sys, base64
 PORT, CASE = sys.argv[1], sys.argv[2]
 APP = "/" + sys.argv[3] + "/" if len(sys.argv) > 3 else "/"
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "t311gameset.py"), encoding="utf-8").read()
-FAKE = src.split('FAKE_AUDIO = """')[1].split('"""')[0].replace("f={};", "f={setValueAtTime(){},exponentialRampToValueAtTime(){}};")
+FAKE = src.split('FAKE_AUDIO = """')[1].split('"""')[0].replace("f={};", "f={setValueAtTime(){},exponentialRampToValueAtTime(){},linearRampToValueAtTime(){}};")
 fails = 0
 def exp(ok, label, extra=""):
     global fails
@@ -39,10 +39,10 @@ with sync_playwright() as p:
     err = []
     pg.on("pageerror", lambda e: err.append(e.message))
     pg.route("https://lichess.org/**", handle); pg.route("https://explorer.lichess.ovh/**", handle)
-    if CASE == "wav":
+    if CASE.startswith("wav"):
         import re
         html = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../index.html"), encoding="utf-8").read()
-        fn = html[html.index("function winFanfare("):html.index("function endSound(")]
+        fn = html[html.index("function winFanfare("):html.index("/* losing:")] if CASE == "wav" else html[html.index("function lossWomp("):html.index("function endSound(")]
         r = pg.evaluate("""async src=>{const f=(0,eval)('('+src+')'),c=new OfflineAudioContext(2,44100*4,44100),n=c.createBuffer(1,22050,44100),d=n.getChannelData(0);
           for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;f(c,.02,n);const b=await c.startRendering(),L=b.getChannelData(0),R=b.getChannelData(1),o=new Int16Array(L.length*2);let pk=0;
           for(let i=0;i<L.length;i++){pk=Math.max(pk,Math.abs(L[i]),Math.abs(R[i]));o[2*i]=Math.max(-1,Math.min(1,L[i]))*32767;o[2*i+1]=Math.max(-1,Math.min(1,R[i]))*32767;}
@@ -50,7 +50,7 @@ with sync_playwright() as p:
           const u=new Uint8Array(o.buffer);let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode(...u.subarray(i,i+8192));return {pk,rms,w:btoa(t)};}""", fn)
         out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "t313-out"); os.makedirs(out, exist_ok=True)
         import wave
-        with wave.open(os.path.join(out, "win.wav"), "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(44100); w.writeframes(base64.b64decode(r["w"]))
+        with wave.open(os.path.join(out, "win.wav" if CASE == "wav" else "loss.wav"), "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(44100); w.writeframes(base64.b64decode(r["w"]))
         print("peak", round(r["pk"], 3), "loudness per 0.2 s", r["rms"])
         exp(.3 < r["pk"] < 1, "loud enough, no clipping"); exp(r["rms"][-1] < .01, "fades to silence")
     else:
@@ -64,8 +64,8 @@ with sync_playwright() as p:
         pg.wait_for_selector(".epic", timeout=10000); pg.wait_for_timeout(300)
         f = pg.evaluate("window.__osc.map(x=>x[1])")
         exp(pg.locator(".epic." + ("win" if CASE in ("off", "bot") else CASE)).count() == 1, "end screen")
-        if CASE in ("win", "bot"): exp(f.count(784) == 2 and f.count(98) == 2, "victory fanfare", len(f))
-        if CASE == "loss": exp(131 in f and 784 not in f, "defeat sound", f)
+        if CASE in ("win", "bot"): exp(f.count(1047) == 3 and len(f) > 40, "victory fanfare", len(f))
+        if CASE == "loss": exp(175 in f and 156 in f and 784 not in f, "defeat sound", f)
         if CASE == "draw": exp(f.count(523) == 2 and 784 not in f, "draw sound", f)
         if CASE == "off": exp(not f, "silent", f)
     exp(not err, "no errors", err)

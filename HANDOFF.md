@@ -27,8 +27,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v348` is live, so the next is `ot-v349`.
-  - Test app: `ot-t129` is live, so the next is `ot-t130`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v349` is live, so the next is `ot-v350`.
+  - Test app: `ot-t130` is live, so the next is `ot-t131`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
 - **Commits:** one commit per feature, easy to revert.
@@ -228,3 +228,7 @@ Live on both apps:
 - A long note has a handle (`#posGrip`): drag = any size, tap = whole / closed; kept in `ot.noteH` (this device only). Test: `dev/tests/t244grip.js <port>`.
 - Lines can begin at a set-up position (`[FEN]` chapters): `moves[0]` is `'@'` + the FEN with `_` for spaces, and `Chess.move` loads it. `base0(moves)` is 1 for them (ply 1 is their beginning), `mvN(moves,i)` gives the real move number and colour: never use `i%2` on saved lines. They are grouped and named by chapter. Test: `dev/tests/t243pos.js <port> pc|phone`.
 - Import leaves out only chapters with an impossible board, and says so; a chapter with only text keeps its text as the note of its position. A whole study whose author turned export off cannot be read, nor its list of chapters: the notice suggests pasting chapter links (several at once work).
+
+## Notes' translator (`tr/`)
+
+With the app in Spanish, English notes are shown in Spanish by a translator that runs on the device (engine and model of Firefox). About 28 MB, downloaded once and kept in the cache `ot-tr1` (see `sw.js`); if a file in `tr/` changes, change that cache name. The test app has no copy: it reads `/Chesslopennings/tr/`. Chess words: `TRN_IN` and `TRN_OUT` in `index.html`.

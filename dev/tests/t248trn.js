@@ -1,0 +1,18 @@
+// notes in English shown in Spanish by the browser's translator (a fake one here). node t248trn.js <port>
+const {chromium,devices}=require('playwright');(async()=>{const port=process.argv[2]||8811,b=await chromium.launch();let F=0;const ok=(v,m)=>{console.log((v?'ok   ':'FAIL ')+m);if(!v)F++;};const er=[];
+const K='rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -',K0='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -',K2='rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -';
+const EN='The best move for white.\n\nHere Nf3 is good. BREAK the plan with Bc4.',ES='Aquí la dama está bien, y el rey no.';
+const go=async(lang,mode)=>{const c=await b.newContext({...devices['Pixel 5'],serviceWorkers:'block'});await c.addInitScript(([lang,mode,n])=>{localStorage.setItem('ot.lang',lang);if(!localStorage.getItem('ot.notes')){localStorage.setItem('ot.notes',JSON.stringify(n));localStorage.setItem('ot.lines.v1',JSON.stringify([{id:'l1',name:'Kings Pawn',side:'w',moves:['e4','e5','Nf3'],created:1}]));}
+  window.__n=0;window.__c=0;delete window.Translator;if(mode!=='none')window.Translator={availability:async()=>mode,create:async()=>{window.__c++;return {translate:async t=>{window.__n++;if(/BREAK/.test(t))return 'ES['+t.replace(/Bc4|Nf3/g,'Cc4')+']';return 'ES['+t+']';}};}};},[lang,mode,{[K]:EN,[K0]:ES,[K2]:EN+' You win.'}]);
+ const p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>er.push(e.message));p.open=async()=>{await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(1500);await p.evaluate(()=>{const l=document.querySelector('#landing');if(l&&l.open)document.querySelector('#landBoard').click();});};p.nt=()=>p.evaluate(()=>{const e=document.querySelector('#posNote');return e.hidden?null:e.textContent;});
+ p.mv=async(f,t)=>{for(const s of [f,t]){await p.click(`#board [data-s="${s}"]`);await p.waitForTimeout(100);}await p.waitForTimeout(400);};await p.open();return p;};
+const WANT='ES[The best move for white.]\n\nES[Here Nf3 is good.] BREAK the plan with Bc4.';
+let p=await go('es','available');ok(await p.nt()===ES,'a Spanish note stays');await p.mv('e2','e4');const v=await p.nt();ok(v===WANT,'English note in Spanish, a sentence that breaks a move stays: '+JSON.stringify(v));
+await p.click('#posNote');ok(await p.inputValue('#noteTx')===EN,'editing shows the original');await p.click('#noteX');ok(await p.evaluate(([k,e])=>JSON.parse(localStorage.getItem('ot.notes'))[k]===e,[K,EN]),'the note itself is not touched');
+await p.open();await p.evaluate(()=>window.__n=0);const cur=await p.nt();if(cur!==WANT)await p.mv('e2','e4').catch(()=>{});ok(await p.nt()===WANT&&await p.evaluate(()=>window.__n)===0,'kept: not translated twice');
+await p.click('#bFind');await p.waitForTimeout(1200);const tn=await p.evaluate(()=>{const e=document.querySelector('#trNote');return e.hidden?null:e.textContent;});ok(/^ES\[/.test(tn||''),'also in the tree '+JSON.stringify(tn&&tn.slice(0,40)));
+p=await go('es','downloadable');await p.mv('e2','e4');await p.waitForTimeout(300);ok(await p.nt()===WANT&&await p.evaluate(()=>window.__c)===1,'first time, needs a download: after a tap');
+p=await go('es','unavailable');await p.mv('e2','e4');ok(await p.nt()===EN,'translator not available: original');
+p=await go('es','none');await p.mv('e2','e4');ok(await p.nt()===EN,'browser without translator: original');
+p=await go('en','available');await p.mv('e2','e4');ok(await p.nt()===EN&&await p.evaluate(()=>window.__c)===0,'app in English: original');
+ok(!er.length,'no errors '+er);console.log('FAILS',F);await b.close();})().catch(e=>{console.log('CRASH',e.message.slice(0,400));process.exit(1);});

@@ -18,3 +18,15 @@ Cuando funcione, en Premoves, arriba de la lista, sale "también con la app cerr
 Para probarlo: guarda una premove, cierra la app, juega la jugada del rival desde Lichess con otra cuenta y espera 1 o 2 minutos.
 
 Ojo: el servidor guarda el token de Lichess de quien guarde premoves (el tuyo y el de cualquiera que use tu app), en tu Cloudflare.
+
+## Arreglar los PGN de Lichess
+
+Que los estudios y archivos PGN de Lichess se importen bien.
+
+- Estudio entero cuando el autor apagó la descarga: hoy solo entra capítulo a capítulo.
+- Probar con estudios reales, también con posiciones hechas a mano.
+- Probar que un PGN exportado desde la app se abre bien en Lichess.
+
+## Añadir aperturas fácilmente
+
+Mirar cómo hacer que la app te dé aperturas ya hechas, o que añadirlas sea muy fácil (por ejemplo, elegir una de una lista y que se guarden sus líneas).

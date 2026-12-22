@@ -81,6 +81,6 @@ await p.evaluate(()=>{document.querySelector('#bReset').click();});await p.waitF
 await p.evaluate(()=>document.querySelector('#bFind').click());await p.waitForTimeout(700);await shot('all');const ab=await p.$$eval('#trG .tn',a=>a.map(e=>e.textContent));ok(ab[0]==='Start'||ab[0]==='Inicio','all: '+ab.slice(0,4).join(' / '));
 /* copied text comes back the same */
 const txt=await p.evaluate(()=>JSON.parse(localStorage.getItem('ot.lines.v1')).length);await p.evaluate(()=>{navigator.clipboard.writeText=t=>{window.__c=t;return Promise.resolve();};});
-const ex=await p.evaluate(async()=>{const b=[...document.querySelectorAll('#gearMenu button,#moreMenu button')].find(x=>/bExp|bCopy/i.test(x.id));if(b)b.click();await new Promise(r=>setTimeout(r,300));return window.__c||'';});console.log(ex);
+const ex=await p.evaluate(async()=>{const b=[...document.querySelectorAll('#gearMenu button')].find(x=>/bExp|bCopy/i.test(x.id));if(b)b.click();await new Promise(r=>setTimeout(r,300));return window.__c||'';});console.log(ex);
 if(ex){await p.evaluate(()=>localStorage.setItem('ot.lines.v1','[]'));await p.reload();await p.waitForTimeout(1200);const m2=await imp(ex);const l2=await L();ok(l2.length===7&&JSON.stringify(l2.map(x=>x.side+x.name+x.moves).sort())===JSON.stringify(l.map(x=>x.side+x.name+x.moves).sort()),'copy and paste gives the same lines: '+m2);}else ok(false,'no copy button found');
 ok(!er.length,'no errors '+er);console.log('FAILS',F);await b.close();})().catch(e=>{console.log('CRASH',e.message.slice(0,400));process.exit(1);});

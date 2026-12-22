@@ -84,15 +84,15 @@ with sync_playwright() as p:
     if CASE.startswith("ui"):
         page.click("#gear")
         page.wait_for_timeout(250)
-        for s in ["#sndOn", "#legalOn", "#coordOn", "#animOn", "#thm", "#pcsTog", "#gmAutoQ", "#gmZen", "#gmZenI"]:
+        for s in ["#sndOn", "#legalOn", "#coordOn", "#animOn", "#thm", "#pcs", "#gmAutoQ", "#gmCfL", "#gmCfD", "#gmZen"]:
             exp(vis(page, s) or vis(page, f"label:has({s})"), "shows " + s)
-        for s in ["#ntfOn", "#arrTog", "#eloTog", "#spdTog", "#langTog", "#moreMenu", "#bExport"]:
+        for s in ["#ntfOn", "#arrOpts", "#eloOpts", "#popSeg", "#langSeg", "#gTabs", "#bExport"]:
             exp(not (vis(page, s) or vis(page, f"label:has({s})")), "hides " + s)
         gm = page.locator("#gearMenu").bounding_box()
         vw, vh = VIEW["viewport"]["width"], VIEW["viewport"]["height"]
         exp(gm and gm["x"] >= 0 and gm["x"] + gm["width"] <= vw + 1 and gm["y"] >= 0, "menu on screen", str(gm))
-        page.click("#gmZenI")
-        exp(vis(page, "#gmZenInfo"), "zen info opens")
+        ys = page.evaluate("()=>['coordOn','legalOn','sndOn','animOn','thm','pcs','gmAutoQ','gmCfL','gmCfD','gmZen'].map(i=>document.getElementById(i).getBoundingClientRect().top)")
+        exp(ys == sorted(ys), "switches first, then colour and pieces, playing options last", str(ys))
         page.screenshot(path=os.path.join(OUT, CASE + "-menu.png"))
         # flip
         first = lambda: page.evaluate("()=>document.querySelector('#onBoard .sq').dataset.s")
@@ -158,7 +158,7 @@ with sync_playwright() as p:
         exp(page.evaluate("!document.querySelector('#onOv #gearW') && !!document.querySelector('#gearW') && !document.querySelector('#gearW').classList.contains('inGm')"), "gear back on main page")
         page.evaluate("()=>{const l=document.querySelector('#landing');if(l&&l.open)l.close();document.querySelector('#gear').click()}"); page.wait_for_timeout(200)
         exp(not vis(page, "#gmAutoQ"), "main menu hides game items")
-        exp(all(page.evaluate("([t,q])=>{document.querySelector('#gearMenu').tab(t);return document.querySelector(q).offsetHeight>0}", x) for x in (["e","#arrTog"],["a","#langTog"],["l","#bExport"])), "main menu keeps its items, in their tabs")
+        exp(all(page.evaluate("([t,q])=>{document.querySelector('#gearMenu').tab(t);return document.querySelector(q).offsetHeight>0}", x) for x in (["b","#thm"],["e","#arrOpts"],["a","#langSeg"],["a","#sndOn"],["l","#bExport"])), "main menu keeps its items, in their tabs")
 
     exp(not err, "no console errors", str(err[:3]))
     b.close()

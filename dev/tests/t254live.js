@@ -9,7 +9,7 @@ const FS=`const app=m=>m;export const initializeApp=()=>({}),getFirestore=()=>({
 const U={uid:localStorage.getItem('t.uid'),isAnonymous:false,email:'x@x',displayName:''};export const getAuth=()=>({currentUser:U,authStateReady:async()=>{}}),onAuthStateChanged=(a,cb)=>setTimeout(()=>cb(U),50);
 const P=a=>a.filter(x=>typeof x==='string').join('/');export const doc=(...a)=>({p:(a[0].p?a[0].p+'/':'')+P(a),id:a[a.length-1]}),collection=(...a)=>({p:P(a)});
 const S=(p,d)=>({id:p.split('/').pop(),ref:{p},exists:()=>d!=null,data:()=>d});
-export const setDoc=(r,d)=>__fs('set',r.p,d),deleteDoc=r=>__fs('del',r.p),getDoc=async r=>S(r.p,await __fs('get',r.p)),getDocs=async c=>{const a=(await __fs('list',c.p)).map(([p,d])=>S(p,d));return {docs:a,empty:!a.length,forEach:f=>a.forEach(f)};};
+export const setDoc=(r,d)=>__fs('set',r.p,d),deleteDoc=r=>__fs('del',r.p),getDoc=async r=>S(r.p,await __fs('get',r.p)),getDocFromServer=async r=>S(r.p,await __fs('get',r.p)),getDocs=async c=>{const a=(await __fs('list',c.p)).map(([p,d])=>S(p,d));return {docs:a,empty:!a.length,forEach:f=>a.forEach(f)};};
 export const onSnapshot=(c,o,cb)=>{if(typeof o==='function')cb=o;let on=true,go=false;const M=new Map(),L=window.__subs=window.__subs||[];/* like the real one: docs is always the whole list */
 const say=ch=>{const docs=[...M].map(([p,d])=>S(p,d));cb({docChanges:()=>ch,forEach:g=>docs.forEach(g),docs,size:docs.length});};
 L.push((p,d)=>{if(!on||!p.startsWith(c.p+'/'))return;M.set(p,d);if(go)say([{type:'added',doc:S(p,d)}]);});

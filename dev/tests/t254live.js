@@ -10,7 +10,10 @@ const U={uid:localStorage.getItem('t.uid'),isAnonymous:false,email:'x@x',display
 const P=a=>a.filter(x=>typeof x==='string').join('/');export const doc=(...a)=>({p:(a[0].p?a[0].p+'/':'')+P(a),id:a[a.length-1]}),collection=(...a)=>({p:P(a)});
 const S=(p,d)=>({id:p.split('/').pop(),ref:{p},exists:()=>d!=null,data:()=>d});
 export const setDoc=(r,d)=>__fs('set',r.p,d),deleteDoc=r=>__fs('del',r.p),getDoc=async r=>S(r.p,await __fs('get',r.p)),getDocs=async c=>{const a=(await __fs('list',c.p)).map(([p,d])=>S(p,d));return {docs:a,empty:!a.length,forEach:f=>a.forEach(f)};};
-export const onSnapshot=(c,cb)=>{let on=true;const L=window.__subs=window.__subs||[];const f=(p,d)=>{if(on&&p.startsWith(c.p+'/'))cb({docChanges:()=>[{type:'added',doc:S(p,d)}],forEach:g=>g(S(p,d)),docs:[S(p,d)]});};L.push(f);__fs('list',c.p).then(a=>on&&cb({docChanges:()=>a.map(([p,d])=>({type:'added',doc:S(p,d)})),forEach:g=>a.forEach(([p,d])=>g(S(p,d))),docs:a.map(([p,d])=>S(p,d))}));return()=>{on=false;};};
+export const onSnapshot=(c,o,cb)=>{if(typeof o==='function')cb=o;let on=true,go=false;const M=new Map(),L=window.__subs=window.__subs||[];/* like the real one: docs is always the whole list */
+const say=ch=>{const docs=[...M].map(([p,d])=>S(p,d));cb({docChanges:()=>ch,forEach:g=>docs.forEach(g),docs,size:docs.length});};
+L.push((p,d)=>{if(!on||!p.startsWith(c.p+'/'))return;M.set(p,d);if(go)say([{type:'added',doc:S(p,d)}]);});
+__fs('list',c.p).then(a=>{if(!on)return;for(const [p,d] of a)M.set(p,d);go=true;say([...M].map(([p,d])=>({type:'added',doc:S(p,d)})));});return()=>{on=false;};};
 export const runTransaction=async(db,fn)=>fn({get:getDoc,set:(r,d)=>{setDoc(r,d)},delete:r=>{deleteDoc(r)},update:(r,d)=>{setDoc(r,d)}}),writeBatch=()=>({set:setDoc,delete:deleteDoc,commit:async()=>{}}),serverTimestamp=()=>Date.now(),query=c=>c,where=()=>0,limit=()=>0,orderBy=()=>0;export class GoogleAuthProvider{setCustomParameters(){}};
 export const signInAnonymously=async()=>({user:U}),signOut=async()=>{},linkWithPopup=async()=>{},signInWithPopup=async()=>{},signInWithCredential=async()=>{},deleteUser=async()=>{};`;
 const store=new Map(),pages=[],er=[];let writes=0;

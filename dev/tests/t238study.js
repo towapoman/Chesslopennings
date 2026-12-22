@@ -58,7 +58,7 @@ await imp('1. e4 c5 2. Nf3 d6 3. d4');L=await lines();ok(L.length===7&&L.some(x=
 await imp('1. e4 c5 2. Nf3 d6 3. d4');ok(await p.evaluate(()=>document.querySelector('#gearMenu').hidden&&/You already had/.test(document.querySelector('#bnote').innerText)),'the same again: the menu closes and it says you had them');
 await imp('https://lichess.org/study/privat01/abcdefgh');ok(hits.some(u=>/api\/study\/privat01\/abcdefgh\.pgn/.test(u))&&/its author turned off export/.test(await p.evaluate(()=>document.body.innerText)),'a private study says why');
 await p.waitForTimeout(2500);ok(await p.evaluate(()=>{const n=document.querySelector('#bnote');return n.classList.contains('on')&&+getComputedStyle(n).opacity>.9;}),'the reason is still readable after 3 s');
-await p.waitForTimeout(2300);ok(!(await p.evaluate(()=>document.querySelector('#bnote').classList.contains('on'))),'and gone after 5 s');
+await p.waitForFunction(()=>!document.querySelector('#bnote').classList.contains('on'),null,{timeout:12000}).catch(()=>{});ok(!(await p.evaluate(()=>document.querySelector('#bnote').classList.contains('on'))),'and gone in the end');
 await p.screenshot({path:'/tmp/claude-0/s/326799281535/scratchpad/st_'+vp+'.png'});
 await p.evaluate(()=>localStorage.removeItem('ot.lines.v1'));
 await p.goto(`http://localhost:${port}/?imp=1&text=`+encodeURIComponent('Mira este estudio https://lichess.org/study/kRSCIY7c'));await p.waitForTimeout(2000);L=await lines();

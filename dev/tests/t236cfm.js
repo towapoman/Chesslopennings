@@ -21,7 +21,7 @@ const bars=await p.evaluate(()=>({top:(document.querySelector('.pzbw #onTop')||{
 ok(/Bob/.test(bars.top)&&/tester/.test(bars.bot)&&!bars.side,'names and clocks in bars above and below the board '+JSON.stringify(bars));
 if(cs==='rapid-on'||cs==='daily-off'){await p.click('#gear');await p.waitForTimeout(200);const id=cs==='rapid-on'?'#gmCfL':'#gmCfD';
   const st=await p.evaluate(id=>({L:document.querySelector('#gmCfL').checked,D:document.querySelector('#gmCfD').checked,vis:!!document.querySelector(id).offsetParent}),id);
-  ok(!st.L&&st.D&&st.vis,'defaults: normal off, daily on, shown in the game settings '+JSON.stringify(st));await p.click(id);await p.click('#gear');await p.waitForTimeout(200);}
+  ok(!st.L&&st.D&&st.vis,'defaults: normal off, daily on, shown in the game settings '+JSON.stringify(st));if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/ingm_'+vp+'.png'});ok(await p.evaluate(()=>{const v=q=>document.querySelector(q).offsetHeight>0;return !v('#gTabs')&&!v('#moreMenu')&&!v('#langTog')&&!v('#arrTog')&&v('#sndOn')&&v('#pcsTog')&&v('#gmZen');}),'in a game: only the board part, no tabs');await p.click(id);await p.click('#gear');await p.waitForTimeout(200);}
 if(cs==='rapid')await p.screenshot({path:__dirname+'/ev/cfm_bars_'+vp+'.png'});
 const sq=async q=>{await p.click(`#onBoard [data-s="${q}"]`);await p.waitForTimeout(150);};
 await sq('g1');await sq('f3');await p.waitForTimeout(500);

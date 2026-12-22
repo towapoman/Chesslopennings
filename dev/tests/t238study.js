@@ -42,7 +42,7 @@ const hits=[];await c.route('https://lichess.org/**',r=>{const u=r.request().url
 await c.route('https://explorer.lichess.ovh/**',r=>r.fulfill({json:{moves:[],white:0,black:0,draws:0}}));
 const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));let F=0;const ok=(v,m)=>{console.log((v?'ok   ':'FAIL ')+m);if(!v)F++;};
 const lines=()=>p.evaluate(()=>{const o=JSON.parse(localStorage.getItem('ot.lines.v1')||'[]');return (Array.isArray(o)?o:o.lines||[]).map(l=>l.side+':'+l.moves.join(' '));});
-const imp=async t=>{await p.click('#gear');await p.waitForTimeout(200);await p.click('#bImport');await p.fill('#impTxt',t);await p.click('#impGo');await p.waitForTimeout(800);};
+const imp=async t=>{await p.click('#gear');await p.waitForTimeout(200);await p.click('#gTabs [data-g="l"]');await p.click('#bImport');await p.fill('#impTxt',t);await p.click('#impGo');await p.waitForTimeout(800);};
 await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(1200);await p.click('#landBoard').catch(()=>{});await p.waitForTimeout(400);
 await imp('https://lichess.org/study/kRSCIY7c');let L=await lines();
 ok(hits.some(u=>u==='https://lichess.org/api/study/kRSCIY7c.pgn?orientation=true'),'the study link is fetched as PGN '+JSON.stringify(hits));

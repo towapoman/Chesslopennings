@@ -20,6 +20,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(800)
         page.evaluate("() => { const m=document.querySelector('#landing'); if(m&&m.open) m.close(); }")
         page.click('#gear')
+        page.click('#gTabs [data-g=a]')
         page.wait_for_timeout(200)
         acc = page.locator('#bAcc')
         check(label + ' settings create', acc.count() == 1 and acc.is_visible() and 'Create account' in acc.inner_text())

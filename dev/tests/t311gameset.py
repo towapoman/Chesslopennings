@@ -158,7 +158,7 @@ with sync_playwright() as p:
         exp(page.evaluate("!document.querySelector('#onOv #gearW') && !!document.querySelector('#gearW') && !document.querySelector('#gearW').classList.contains('inGm')"), "gear back on main page")
         page.evaluate("()=>{const l=document.querySelector('#landing');if(l&&l.open)l.close();document.querySelector('#gear').click()}"); page.wait_for_timeout(200)
         exp(not vis(page, "#gmAutoQ"), "main menu hides game items")
-        exp(vis(page, "#arrTog") and vis(page, "#langTog") and vis(page, "#bExport"), "main menu keeps its items")
+        exp(all(page.evaluate("([t,q])=>{document.querySelector('#gearMenu').tab(t);return document.querySelector(q).offsetHeight>0}", x) for x in (["e","#arrTog"],["a","#langTog"],["l","#bExport"])), "main menu keeps its items, in their tabs")
 
     exp(not err, "no console errors", str(err[:3]))
     b.close()

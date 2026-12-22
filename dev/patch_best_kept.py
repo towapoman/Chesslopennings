@@ -5,7 +5,7 @@ R=[
 ("  if(arrEff()==='eng'){const fen=pos.fen();mv=(ENG.fen===fen?ENG.lines.filter(Boolean):[]).map(l=>({from:l.pv[0].slice(0,2),to:l.pv[0].slice(2,4),promotion:l.pv[0][4]}));}",
  "  const best=gmBest(),uci=u=>({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});\n"
  "  /* a best move already known from the game's analysis is drawn at once and stays; the others join it when the engine has finished */\n"
- "  if(arrEff()==='eng'){let u=(ENG.fen===pos.fen()?ENG.lines.filter(Boolean):[]).map(l=>l.pv[0]);if(best)u=[best,...(ENG.busy?[]:u.filter(x=>x!==best))];mv=u.map(uci);}"),
+ "  if(arrEff()==='eng'){let u=(ENG.fen===pos.fen()?ENG.lines.filter(Boolean):[]).map(l=>l.pv[0]);if(best)u=[best,...(ENG.mem.get(ENG.fen)===ENG.lines?u.filter(x=>x!==best):[])];mv=u.map(uci);}"),
 ("const l=REP.show&&ENG.fen===pos.fen()&&ENG.lines[0];","const l=REP.show&&(best||ENG.fen===pos.fen()&&ENG.lines[0]?.pv[0]);"),
 ("if(l){mv.push({from:l.pv[0].slice(0,2),to:l.pv[0].slice(2,4),promotion:l.pv[0][4]});col.push('#22b14c');}","if(l){mv.push(uci(l));col.push('#22b14c');}"),
 ("const ENG={w:null,","const ENG={mem:new Map(),w:null,"),

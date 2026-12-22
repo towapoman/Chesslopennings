@@ -29,6 +29,11 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 
 - Si estás revisando una partida (o algo parecido) y haces una variante, una manera fácil de volver de un toque al punto donde la empezaste y seguir con la partida, sin tener que ir para atrás y luego para adelante.
 
+## Mejores palabras en toda la app, en español y en inglés
+
+- Encontrar una manera de repasar todas las palabras de la aplicación (los menús y el juego en sí) en los dos idiomas.
+- Que sean cortas, concisas y tengan sentido: nada de frases raras que no se entienden.
+
 ## Por decidir: puzles con tus errores
 
 El dueño todavía tiene que pensar si lo quiere. No hacerlo sin preguntar.

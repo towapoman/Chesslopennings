@@ -25,6 +25,10 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 - Debajo del informe, un botón "Analizar" que lleve a la pantalla de analizar.
 - Cambiar el nombre del botón "Precisión": no se entiende. Mejor "Informe de la partida" o algo así de claro.
 
+## Volver a la partida después de probar una variante
+
+- Si estás revisando una partida (o algo parecido) y haces una variante, una manera fácil de volver de un toque al punto donde la empezaste y seguir con la partida, sin tener que ir para atrás y luego para adelante.
+
 ## Por decidir: puzles con tus errores
 
 El dueño todavía tiene que pensar si lo quiere. No hacerlo sin preguntar.

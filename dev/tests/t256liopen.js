@@ -1,0 +1,15 @@
+// Lichess (mocked): a running live game opens when the app does, also on a device that never saw it; the opponent's profile opens over it. node t256liopen.js <port> pc|phone
+const {chromium,devices}=require('playwright');(async()=>{const [,,port='8811',m='phone']=process.argv;const b=await chromium.launch();let F=0;const ok=(v,t)=>{console.log((v?'ok   ':'FAIL ')+t);if(!v)F++;};
+const run=async(speed,f)=>{const c=await b.newContext({...(m==='pc'?{viewport:{width:1366,height:768}}:devices['Pixel 5']),serviceWorkers:'block'}),er=[];
+await c.addInitScript(()=>{localStorage.setItem('ot.lang','es');localStorage.setItem('ot.liTok','t');localStorage.setItem('ot.liScope','play');});
+await c.addInitScript(sp=>{const of=window.fetch;const J=o=>new Response(JSON.stringify(o),{headers:{'content-type':'application/json'}}),ST=o=>new Response(new ReadableStream({start(k){k.enqueue(new TextEncoder().encode(JSON.stringify(o)+'\n'));}}));
+ const g={gameId:'abcd1234',fullId:'abcd1234xxxx',color:'black',speed:sp,isMyTurn:true,opponent:{username:'Rival'},fen:'',lastMove:'e2e4'};
+ window.fetch=(u,o)=>{u=String(u&&u.url||u);if(!/lichess/.test(u))return of(u,o);if(/account\/playing/.test(u))return Promise.resolve(J({nowPlaying:[g]}));if(/api\/account$/.test(u))return Promise.resolve(J({id:'yo',username:'Yo'}));if(/stream\/event/.test(u))return Promise.resolve(ST({type:'gameStart',game:g}));
+ if(/game\/stream/.test(u))return Promise.resolve(ST({type:'gameFull',id:g.gameId,speed:sp,white:{id:'rival',name:'Rival',rating:1500},black:{id:'yo',name:'Yo',rating:1400},clock:{initial:600000,increment:0},initialFen:'startpos',state:{type:'gameState',moves:'e2e4',wtime:600000,btime:600000,status:'started'}}));
+ if(/api\/user\/Rival/.test(u))return Promise.resolve(J({username:'Rival',createdAt:1.6e12,perfs:{blitz:{games:12,rating:1533},puzzle:{games:4,rating:1777}},count:{all:12,win:7,loss:4,draw:1}}));return Promise.resolve(J({}));};},speed);
+const p=await c.newPage();p.on('pageerror',e=>er.push(e.message));await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(2500);await f(p);ok(!er.length,'no errors '+er);await c.close();};
+const st=p=>p.evaluate(()=>({g:window.__ON.G&&window.__ON.G.moves.join(),ov:!document.querySelector('#onOv').hidden,menu:!!document.querySelector('#landing[open]'),fp:!document.querySelector('#fpOv').hidden,t:document.querySelector('#fpOv').innerText.replace(/\s+/g,' ')}));
+await run('rapid',async p=>{let s=await st(p);ok(s.g==='e2e4'&&s.ov&&!s.menu,'live game: opens by itself');await p.click('#onTop .pAv');await p.waitForTimeout(400);s=await st(p);ok(s.fp&&/1533/.test(s.t)&&/7 ganadas/.test(s.t),'profile: '+s.t.slice(0,160));if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/lip_'+m+'.png'});
+ await p.click('#fpOv .pgX');s=await st(p);ok(!s.fp&&s.ov&&s.g==='e2e4','back to the game');});
+await run('correspondence',async p=>{const s=await st(p);ok(!s.ov&&s.menu,'daily game: never opens by itself');});
+console.log('FAILS',F);await b.close();})().catch(e=>{console.log('CRASH',e.message.slice(0,400));process.exit(1);});

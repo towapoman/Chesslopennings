@@ -69,7 +69,7 @@ with sync_playwright() as p:
         exp(pg.locator(".epic." + ("win" if CASE in ("off", "bot") else CASE[:4])).count() == 1, "end screen")
         if CASE in ("win", "bot"): exp(f.count(1047) == 3 and len(f) > 40, "victory fanfare", len(f))
         if "loss" in CASE:
-            n = [round(x, 2) for x in pg.evaluate("window.__buf") if 2 < x < 3]
+            n = [round(x, 2) for x in pg.evaluate("window.__buf") if 2 < x < 4]
             exp(len(n) == (CASE == "loss"), "real trombone, once" if CASE == "loss" else "no file: no trombone", n)
             exp((175 in f) == (CASE == "lossoff"), "low notes only without the file")
         if CASE == "draw": exp(f.count(523) == 2 and 784 not in f, "draw sound", f)

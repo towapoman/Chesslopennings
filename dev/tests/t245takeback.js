@@ -40,6 +40,8 @@ await A.evaluate(()=>{document.querySelector('#onTk').style.pointerEvents='none'
 /* 5. a reload while it is asked keeps it; then accepted, times never grow */
 await K('g8','f6');await B.click('#onTkB');await B.waitForTimeout(400);const t0=await st(B);await A.reload();await A.waitForFunction(()=>!!document.querySelector('#onTk'),null,{timeout:12000});ok(true,'kept after closing the app');await A.waitForTimeout(3500);await A.click('#onTkY');await B.waitForFunction(()=>(JSON.parse(localStorage.getItem('ot.p2g')).S.tb|0)===3,null,{timeout:20000});await A.waitForTimeout(300);a=await st(A);c=await st(B);ok(a.mv===c.mv&&/b1c3$/.test(a.mv)&&a.tb===c.tb&&a.b<=t0.b&&a.w<=t0.w,'accepted after coming back '+JSON.stringify([a,c]));
 await K('b8','c6');ok(/b8c6$/.test((await st(A)).mv),'and the game goes on');
+/* analysed while it is played, out of sight (t259one.js) */
+for(const [p,n] of [[A,'phone'],[B,'pc']]){const k=await p.waitForFunction(()=>{const x=JSON.parse(localStorage.getItem('ot.anPart')||'[]')[0];return x&&x.k==='d4 d5 c4 e6 Nc3 Nc6'&&x.s.length===7&&x.k;},null,{timeout:30000}).then(h=>h.jsonValue()).catch(()=>'');ok(k==='d4 d5 c4 e6 Nc3 Nc6'&&!await p.$('#onRep'),n+' analysis under way: '+k);}
 /* the end and its record */
 await B.click('#onRes2');await B.click('#onRes2');await B.waitForTimeout(900);const g=await A.evaluate(()=>JSON.parse(localStorage.getItem('ot.games')||'[]')[0]);ok(g&&(g.san||[]).join(' ')==='d4 d5 c4 e6 Nc3 Nc6'&&(!g.clk||g.clk.length===6),'the saved game has only the moves that count '+(g&&g.san));ok(!(await A.$('#onTkB')),'game over: no takeback');
 /* accuracy next to the names on the end screen */

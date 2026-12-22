@@ -1,0 +1,27 @@
+// marks of the moves in a game review and their count in the report; an old report is completed without changing its numbers. node t321marks.js <port> pc|phone|land
+const {chromium,devices}=require('playwright');const D=process.env.SHOTS;(async()=>{const [,,port='8811',m='phone']=process.argv,b=await chromium.launch();let F=0;const ok=(v,t)=>{console.log((v?'ok   ':'FAIL ')+t);if(!v)F++;};
+const c=await b.newContext({...(m==='pc'?{viewport:{width:1366,height:768}}:devices[m==='land'?'Pixel 5 landscape':'Pixel 5']),serviceWorkers:'block'});
+const S='e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#'.split(' '),G={id:'d:1',t:Date.now(),src:'direct',w:'Ana',b:'Beto',col:'w',res:'0-1',why:'Mate',tc:'10+0',san:S,clk:S.map(()=>[6e5,6e5]),t0:[6e5,6e5],inc:[0,0]};
+await c.addInitScript(g=>{if(localStorage.getItem('ot.games'))return;localStorage.setItem('ot.lang','es');localStorage.setItem('ot.games',g);},JSON.stringify([G]));
+await c.addInitScript(()=>{const W=window.Worker;window.GO=[];window.Worker=function(u,o){const w=new W(u,o),p=w.postMessage.bind(w);w.postMessage=x=>{if(/^go nodes/.test(x))window.GO.push(x);p(x);};return w;};});
+const p=await c.newPage(),er=[];p.setDefaultTimeout(9000);p.on('pageerror',e=>er.push(e.message));p.on('response',r=>{if(r.status()===404)er.push('404 '+r.url());});
+const home=async()=>{await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(900);await p.evaluate(()=>{const l=document.querySelector('#landing');if(l.open)l.close();});},open=()=>p.evaluate(()=>{document.querySelector('#prGm').click();document.querySelector('[data-gi]').click();});
+const rep=()=>p.evaluate(()=>{const x=JSON.parse(localStorage.getItem('ot.games'))[0];return x.rep&&{...x.rep,acc:x.acc};}),wait=async()=>{for(let i=0;i<300;i++){const r=await rep();if(r?.k!=null)return r;await p.waitForTimeout(200);}return null;};
+const ply=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('ot.pos.v1')).ply),go=async k=>{for(let n;(n=await ply())!==k;){await p.click(n>k?'#bBack':'#bFwd');await p.waitForTimeout(70);}await p.waitForTimeout(250);};
+const st=()=>p.evaluate(()=>{const T=document.querySelector('#repMv'),q=T.getBoundingClientRect(),B=document.querySelector('#board').getBoundingClientRect(),r=[...document.querySelectorAll('#board .sq.rk')];return {k:T.hidden?'':(/jm-(\w)/.exec(T.className)||[])[1],to:r.filter(e=>!e.classList.contains('rkf')).map(e=>e.dataset.s).join(),from:r.filter(e=>e.classList.contains('rkf')).map(e=>e.dataset.s).join(),in:q.left>=B.left-1&&q.right<=B.right+1&&q.top>=B.top-1};});
+await home();await open();const r=await wait();ok(r&&r.k.length===14&&[...r.k].every((x,i)=>/[osg]/.test(x)?r.j[i]==='.':x===r.j[i]),'a kind for every move: '+r?.k);if(!r)process.exit(1);
+console.log('     searches '+await p.evaluate(()=>window.GO.length)+', without the best move '+await p.evaluate(()=>window.GO.filter(x=>/searchmoves/.test(x)).length));
+ok(r.k[8]==='b'&&/[os]/.test(r.k[9])&&r.k[13]==='s','Nxf7 blunder, Qxg2 best or only, mate best');
+await go(0);ok(!(await st()).k,'nothing before the first move');const seq='e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5 d8g5 e5f7 g5g2 h1f1 g2e4 c4e2 d4f3'.split(' ');let good=0;
+for(let i=1;i<=14;i++){await go(i);const s=await st();if(s.k===r.k[i-1]&&s.from+s.to===seq[i-1]&&s.in)good++;else console.log('     ',i,JSON.stringify(s));if(D&&(i===9||i===10||i===6||i===5))await p.screenshot({path:`${D}/mk_${m}_${i}.png`});}
+ok(good===14,'every move with its mark, on its squares, inside the board: '+good);await go(9);ok((await st()).k==='b','backwards too');
+await p.evaluate(()=>document.querySelector('#board').scrollIntoView());await p.click('#grvP');await p.waitForTimeout(250);if(D)await p.screenshot({path:`${D}/mk_${m}_table.png`});
+const T=await p.evaluate(()=>{const e=[...document.querySelectorAll('#repB .repT>:not(hr)')].map(x=>x.textContent),o=[];for(let i=0;i<e.length;i+=3)o.push(e.slice(i,i+3));const B=document.querySelector('#repB');return {o,fit:B.scrollWidth<=B.clientWidth};});const nm=T.o.slice(2,8);ok(T.fit&&nm.reduce((a,x)=>a+ +x[0],0)===7&&nm.reduce((a,x)=>a+ +x[2],0)===7,'the counts add up to all the moves: '+JSON.stringify(nm));
+await p.click('#repX');
+/* a variation: no mark; back: there again */
+await go(4);await p.click('#board [data-s="d2"]');await p.click('#board [data-s="d4"]');await p.waitForTimeout(250);ok(!(await st()).k,'a variation has no mark');await p.click('#bBack');await p.waitForTimeout(250);ok((await st()).k===r.k[3],'back in the game: the mark');
+await p.click('#grvO');await p.waitForTimeout(300);ok(!(await st()).k&&!(await st()).to,'outside the review: no marks');
+/* a report from before */
+await p.evaluate(()=>{const a=JSON.parse(localStorage.getItem('ot.games'));delete a[0].rep.k;localStorage.setItem('ot.games',JSON.stringify(a));localStorage.removeItem('ot.anOp');localStorage.removeItem('ot.anPart');});await home();await open();const q=await wait();const n=await p.evaluate(()=>window.GO.length),ns=await p.evaluate(()=>window.GO.filter(x=>/searchmoves/.test(x)).length);
+ok(q&&q.k===r.k&&q.s===r.s&&q.b===r.b&&q.j===r.j&&String(q.acc)===String(r.acc)&&n===ns,'an old report: same numbers, only the missing part is searched ('+n+') '+q?.k);await p.waitForTimeout(400);ok(!!(await st()).k||await ply()===0,'and the mark shows');
+ok(!er.length,'no errors '+er);console.log('FAILS',F);await b.close();})().catch(e=>{console.log('CRASH',e.message.slice(0,500));process.exit(1);});

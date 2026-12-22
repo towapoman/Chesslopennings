@@ -1,0 +1,32 @@
+// "From Lichess" worker: both accounts are checked, only people you follow come back, changes and disconnecting are respected.
+import w from '../../lifriends/worker.js';
+let F=0;const ok=(v,m)=>{console.log((v?'ok   ':'FAIL ')+m);if(!v)F++;};
+const kv=new Map();let puts=0;
+const val=(k,t)=>{const v=kv.get(k)??null;return v&&t==='json'?JSON.parse(v):v;};
+const env={LICHESS:'https://li.test',FIRESTORE:'https://fs.test',LF:{get:async(k,t)=>{if(Array.isArray(k)){if(k.length>100)throw Error('over 100 keys');return new Map(k.map(x=>[x,val(x,t)]));}return val(k,t);},put:async(k,v)=>{puts++;kv.set(k,v);},delete:async k=>{kv.delete(k);}}};
+const jwt=(u,sig='good')=>'h.'+btoa(JSON.stringify({user_id:u})).replace(/=+$/,'')+'.'+sig;
+const follows={ann:['bob','magnus'],bob:[],cat:Array.from({length:250},(_,i)=>'x'+i).concat('ann'),ann2:[]},names={u1:'AnnApp',u2:'BobApp',u3:'CatApp'};
+globalThis.fetch=async(url,o={})=>{const u=String(url),b=(o.headers.Authorization||'').slice(7);
+  if(u.startsWith('https://fs.test')){const uid=u.split('/').pop();if(b!==jwt(uid))return new Response('',{status:403});
+    return names[uid]?Response.json({fields:{user:{stringValue:names[uid]},fid:{stringValue:'AAAAA'+uid[1]}}}):new Response('',{status:404});}
+  const n=b.replace('t-','');if(!follows[n])return new Response('',{status:401});
+  if(u.endsWith('/api/account'))return Response.json({id:n,username:n.toUpperCase()});
+  if(b==='t-bob')return new Response('',{status:403});
+  return new Response(follows[n].map(x=>JSON.stringify({id:x})).join('\n')+'\n');};
+const go=async(path,b,origin='https://towapoman.github.io')=>{const r=await w.fetch(new Request('https://x'+path,{method:'POST',headers:{Origin:origin},body:JSON.stringify({app:'main',...b})}),env);return {s:r.status,...(r.status===200?await r.json():{})};};
+const A={tok:'t-ann',id:jwt('u1')},B={tok:'t-bob',id:jwt('u2')},C={tok:'t-cat',id:jwt('u3')};
+ok((await go('/match',A,'https://evil.com')).s===403,'other sites are refused');
+ok((await go('/match',{...A,tok:'nope'})).s===401&&!kv.size,'a bad Lichess login is refused');
+ok((await go('/match',{...A,id:jwt('u1','fake')})).s===401&&!kv.size,'a false app account is refused');
+ok((await go('/match',{...A,id:'junk'})).s===401&&(await go('/match',{...A,app:'../x'})).s===400,'junk is refused');
+let r=await go('/match',A);ok(r.s===200&&!r.rows.length,'nobody else has the app: nothing');
+r=await go('/match',B);ok(r.s===200&&!r.rows.length,'a login that cannot read who they follow still counts, without suggestions');
+r=await go('/match',A);ok(r.rows.length===1&&r.rows[0].user==='BobApp'&&r.rows[0].uid==='u2'&&r.rows[0].li==='BOB','the one I follow who has the app, nobody else');
+const n=puts;await go('/match',A);ok(puts===n,'nothing new: nothing written');
+r=await go('/match',C);ok(r.rows.length===1&&r.rows[0].user==='AnnApp','more than 100 followed');
+ok(!(await go('/match',{...A,app:'test'})).rows.length,'main and test apps are apart');
+names.u2='Bob_2';await go('/match',B);ok((await go('/match',A)).rows[0].user==='Bob_2','a new username is picked up');
+await go('/match',{tok:'t-ann2',id:jwt('u1')});ok(!kv.has('main:li:ann')&&kv.has('main:li:ann2'),'another Lichess account replaces the first');
+await go('/forget',{id:jwt('u2')});ok(!(await go('/match',A)).rows.length&&!kv.has('main:u:u2'),'disconnected: gone from suggestions');
+ok(![...kv].some(x=>x.join().includes('t-')),'no login is stored');
+console.log('worker FAILS',F);process.exit(F?1:0);

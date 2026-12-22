@@ -1,0 +1,25 @@
+// a note at the start position belongs to its line: it shows only with that line open. node t267startnote.js <port> pc|phone
+const {chromium,devices}=require('playwright');const D=process.env.SHOTS;(async()=>{const [,,port='8811',m='phone']=process.argv;const b=await chromium.launch();let F=0;const ok=(v,t)=>{console.log((v?'ok   ':'FAIL ')+t);if(!v)F++;};
+const P0='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -';
+const c=await b.newContext({...(m==='pc'?{viewport:{width:1366,height:768}}:devices['Pixel 5']),serviceWorkers:'block'}),p=await c.newPage(),er=[];p.setDefaultTimeout(9000);p.on('pageerror',e=>{if(!/Access is denied/.test(e.message))er.push(e.message);});
+await c.addInitScript(([P0])=>{localStorage.setItem('ot.lang','es');if(!localStorage.getItem('ot.notes'))localStorage.setItem('ot.notes',JSON.stringify({[P0]:'Vieja\n\nIntro italiana'}));},[P0]);
+const T=['[Event "S: Uno"]\n[Orientation "white"]\n\n{Intro italiana} 1. e4 e5 2. Nf3 Nc6 3. Bc4 (3. Bb5 a6) Bc5 *','[Event "S: Dos"]\n[Orientation "white"]\n\n{Intro dama} 1. d4 d5 2. c4 e6 *','[Event "S: Tres"]\n[Orientation "white"]\n\n1. c4 c5 *'].join('\n\n');
+const imp=async t=>{await p.goto(`http://localhost:${port}/?imp=1&text=`+encodeURIComponent(t));await p.waitForTimeout(3300);};
+const note=()=>p.evaluate(()=>{const e=document.querySelector('#posNote');return e.hidden?'':e.textContent;}),notes=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('ot.notes')));
+const start=async()=>{for(let i=0;i<12&&!(await p.evaluate(()=>document.querySelector('#bBack').disabled));i++){await p.click('#bBack');await p.waitForTimeout(60);}await p.waitForTimeout(150);};
+/* the line's own "load" button, wherever its list is */
+const load=async mv=>{await p.evaluate(mv=>{const l=JSON.parse(localStorage.getItem('ot.lines.v1'));const a=(Array.isArray(l)?l:l.lines).find(x=>x.moves.join(' ')===mv);const f=()=>document.querySelector(`li[data-id="${a.id}"] [data-a="load"]`);if(!f())document.querySelectorAll('[data-a="gtog"]').forEach(x=>{if(!f())x.click();});f().click();},mv);await p.waitForTimeout(300);};
+await imp(T);ok(await note()==='','bare board: no note');let n=await notes();ok(n[P0]==='Vieja'&&Object.values(n).filter(x=>x==='Intro italiana').length===2&&Object.values(n).filter(x=>x==='Intro dama').length===1,'each line has its own, and it left the old shared one: '+JSON.stringify(n));
+await load('d4 d5 c4 e6');ok(await note()==='Intro dama','opening the line shows its note');if(D)await p.screenshot({path:`${D}/startnote_${m}.png`});await p.click('#bFwd');await p.waitForTimeout(200);ok(await note()==='','after a move it goes');await p.click('#bBack');await p.waitForTimeout(200);ok(await note()==='Intro dama','and back at the start it is there');
+await load('e4 e5 Nf3 Nc6 Bb5 a6');ok(await note()==='Intro italiana','another line: its own');
+await load('c4 c5');await start();ok(await note()==='Vieja','a line without one: the old note, from before');
+await p.click('#posNote');await p.click('#noteDel');await p.waitForTimeout(200);n=await notes();ok(!n[P0]&&await note()==='','deleting the old one');
+await p.click('#bNote');await p.fill('#noteTx','Mi inglesa');await p.click('#noteOk');await p.waitForTimeout(200);ok(await note()==='Mi inglesa'&&(await notes())['^w:c4 c5']==='Mi inglesa','a note written here is of this line');
+await p.click('#bReset');await p.waitForTimeout(200);ok(await note()==='','bare board: nothing');await p.click('#bNote');await p.waitForTimeout(200);ok(await p.evaluate(()=>document.querySelector('#noteOv').hidden)&&/Abre antes una línea/.test(await p.evaluate(()=>document.body.innerText)),'no line open: it says to open one');
+const was=JSON.stringify(await notes());await imp(T);ok(JSON.stringify(await notes())===was,'imported again: nothing doubled');
+/* exported and imported elsewhere: each line keeps its own */
+await p.evaluate(()=>[...document.querySelectorAll('#appNav button')].find(x=>/rbol/.test(x.textContent)).click());await p.waitForSelector('#tpOv .tpC');const G=await p.evaluate(()=>[...document.querySelectorAll('#tpOv .tpC')].map(c=>c.dataset.g));
+for(const g of G){const on=await p.evaluate(g=>{const c=[...document.querySelectorAll('#tpOv .tpC')].find(c=>c.dataset.g===g);if(c.classList.contains('on')||c.classList.contains('sel'))return 1;c.dispatchEvent(new MouseEvent(document.querySelector('#tpExp')?.offsetHeight?'click':'contextmenu',{bubbles:true,cancelable:true}));},g);await p.waitForTimeout(120);}
+{const [d]=await Promise.all([p.waitForEvent('download'),p.click('#tpExp')]),t=require('fs').readFileSync(await d.path(),'utf8'),own=o=>JSON.stringify(Object.entries(o).filter(x=>x[0][0]==='^').sort()),a=own(await notes());
+ await p.evaluate(()=>{localStorage.setItem('ot.lines.v1','[]');localStorage.setItem('ot.notes','{"x":""}');});await p.goto('about:blank');await imp(t);const z=own(await notes());ok(z===a,'exported and imported: same notes in the same lines '+(z===a?'':z+' / '+a));}
+ok(!er.length,'no errors '+er);console.log('FAILS',F);await b.close();})().catch(e=>{console.log('CRASH',e.message.slice(0,500));process.exit(1);});

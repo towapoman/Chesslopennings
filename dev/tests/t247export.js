@@ -19,7 +19,7 @@ const get=p=>p.evaluate(()=>({l:JSON.parse(localStorage.getItem('ot.lines.v1')||
 const B=await start({});for(const [f,t] of [[f1,t1],[f2,t2]]){await B.setInputFiles('#restoreF',{name:f,mimeType:'application/octet-stream',buffer:Buffer.from(t)});await B.waitForTimeout(900);}
 const r=await get(B),o=await get(A),mv=a=>a.map(x=>x.split('|')[0]+x.split('|')[2]).sort().join('\n');console.log(r.l);
 ok(mv(r.l)===mv(o.l.filter(x=>x[0]==='w')),'same lines');ok(r.l.filter(x=>/Final de peón/.test(x)).length===2,'the set-up one keeps its name');
-ok(r.n[N0]==='Al empezar'&&r.n[N3]==='Peón y rey'&&r.n[N1]==='Dos caballos (ojo)\n\n1. Ng5 es agudo\n2. d3 es "tranquilo"'&&!r.n[N2],'same notes, with their rows '+JSON.stringify(r.n[N1]));
+ok(!r.n[N0]&&Object.entries(r.n).some(([k,v])=>k[0]==='^'&&v==='Al empezar')&&r.n[N3]==='Peón y rey'&&r.n[N1]==='Dos caballos (ojo)\n\n1. Ng5 es agudo\n2. d3 es "tranquilo"'&&!r.n[N2],'same notes, with their rows '+JSON.stringify(r.n[N1]));
 const sm=m=>JSON.stringify(Object.keys(m).filter(k=>k!=='e4 c5').sort().map(k=>[k,m[k].a,m[k].s]));ok(sm(r.m)===sm(o.m),'same arrows and squares '+(sm(r.m)===sm(o.m)?'':sm(r.m)));ok(r.f.join()===o.f.filter(x=>x[0]==='w').join(),'same flags '+r.f);
 await B.setInputFiles('#restoreF',{name:f1,mimeType:'x',buffer:Buffer.from(t1)});await B.waitForTimeout(900);const r2=await get(B);ok(JSON.stringify(r2)===JSON.stringify(r),'importing it twice changes nothing');
 /* the old backup still restores */

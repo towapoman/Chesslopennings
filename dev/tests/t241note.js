@@ -15,7 +15,7 @@ await p.click('#posNote');await p.waitForTimeout(200);ok(await p.evaluate(()=>!d
 const c2=await b.newContext(o);await c2.addInitScript(()=>localStorage.setItem('ot.lang','es'));const q=await c2.newPage();q.on('pageerror',e=>er.push(e.message));
 await q.goto(`http://localhost:${port}/?imp=1&text=`+encodeURIComponent('{Intro del estudio} 1. e4 e5 2. Nf3 Nc6 *'));await q.waitForTimeout(3300);
 const pn=()=>q.evaluate(()=>{const e=document.querySelector('#posNote');return e.hidden?'':e.textContent;}),tap=async()=>{const r=await q.$eval('#trG .tn',e=>{const r=e.getBoundingClientRect();return [r.right-12,r.bottom-8];});await q.mouse.click(...r);await q.waitForTimeout(500);};
-ok(await pn()==='Intro del estudio','the start position shows its note');
+ok(await pn()==='','a bare board has no note: it is of its line (t267startnote.js)');
 await q.click('#bFind');await q.waitForTimeout(800);await tap();await q.click('#trOpen');await q.waitForTimeout(500);ok(await pn()==='Intro del estudio','the first box opens the note of the start position');
 await q.evaluate(()=>{const o=JSON.parse(localStorage.getItem('ot.notes'));const k=Object.keys(o)[0];localStorage.setItem('ot.notes',JSON.stringify({'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -':'Del caballo'}));});
 await q.goto(`http://localhost:${port}/`);await q.waitForSelector('#landing[open]',{timeout:5000}).catch(()=>{});await q.waitForTimeout(500);await q.evaluate(()=>{if(document.querySelector('#landing').open)document.querySelector('#landBoard').click();});await q.waitForTimeout(500);

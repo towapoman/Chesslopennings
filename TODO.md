@@ -52,22 +52,6 @@ El dueño todavía tiene que pensar si lo quiere. No hacerlo sin preguntar.
 
 Idea: las jugadas malas de tus partidas se convierten en puzles.
 
-## Partida contra el ordenador: pantalla de partida
-
-Solo apuntado: no hacerlo hasta que el dueño lo pida.
-
-- Jugar contra el ordenador es una partida. La pantalla tiene que ser la de una partida, como contra un amigo o en Lichess.
-- Hoy se juega en el tablero de estudio, con la barra de nivel abajo. Eso no vale.
-
-## Notas en la posición de salida
-
-Solo apuntado: no hacerlo hasta que el dueño lo pida.
-
-- Si una línea importada o hecha a mano tiene una nota en la posición de salida, esa nota no debe salir al estar en esa posición.
-- Varias líneas pueden empezar igual y cada una puede tener su nota: no hay forma de enseñarlas todas ahí.
-- La nota sale al abrir esa línea, no en cualquier posición de salida.
-- Ejemplo: un estudio de Lichess con una nota al inicio; luego, en un 1 contra 1 contra el ordenador, esa nota salía en la posición de salida.
-
 ## Clanker Ideas
 
 Ideas de la IA, **no del dueño**. Si el dueño pregunta qué hay en el to-do, se dicen aparte y con este nombre, "Clanker Ideas", nunca como cosas que añadió él. No hacer ninguna sin que la pida. Si pide una, se quita de aquí.

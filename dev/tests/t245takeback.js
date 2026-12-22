@@ -33,4 +33,7 @@ await K('g8','f6');await B.click('#onTkB');await B.waitForTimeout(400);const t0=
 await K('b8','c6');ok(/b8c6$/.test((await st(A)).mv),'and the game goes on');
 /* the end and its record */
 await B.click('#onRes2');await B.click('#onRes2');await B.waitForTimeout(900);const g=await A.evaluate(()=>JSON.parse(localStorage.getItem('ot.games')||'[]')[0]);ok(g&&(g.san||[]).join(' ')==='d4 d5 c4 e6 Nc3 Nc6'&&(!g.clk||g.clk.length===6),'the saved game has only the moves that count '+(g&&g.san));ok(!(await A.$('#onTkB')),'game over: no takeback');
+/* accuracy next to the names on the end screen */
+for(const [p,n] of [[A,'phone'],[B,'pc']]){await p.waitForFunction(()=>[...document.querySelectorAll('#onOv .onAcc')].filter(e=>/^Precisión \d+%$/.test(e.textContent)).length===2,null,{timeout:20000}).catch(()=>{});await p.waitForTimeout(6500);const r=await p.evaluate(()=>[...document.querySelectorAll('#onOv .onAcc')].map(e=>{const a=e.getBoundingClientRect(),n=e.previousElementSibling.getBoundingClientRect(),k=e.closest('.pBar').querySelector('.onCk').getBoundingClientRect();return [e.textContent,a.left>=n.right&&a.right<=k.left];}));ok(r.length===2&&r.every(x=>/^Precisión \d+%$/.test(x[0])&&x[1]),n+' accuracy between name and clock '+r);if(D)await p.screenshot({path:D+'/acc_'+n+'.png'});}
+ok(await A.evaluate(()=>JSON.parse(localStorage.getItem('ot.games'))[0].acc.length===2),'saved with the game');
 ok(!er.length,'no errors '+er);console.log('FAILS',F);await b.close();})().catch(e=>{console.log('CRASH',e.message.slice(0,500));process.exit(1);});

@@ -1,7 +1,7 @@
 // conditional premoves in a daily game: saved from the analysis, played when the opponent plays the expected move, dropped when not
 const {chromium,devices}=require('playwright');(async()=>{const [port,vp,cs]=[process.argv[2],process.argv[3]||'pc',process.argv[4]||'game'];
 const b=await chromium.launch();const c=await b.newContext(vp==='pc'?{viewport:{width:1366,height:768}}:{...devices['Pixel 5']});
-const gid='dly1';let cur='e2e4';const posts=[];
+const gid='dly1';let cur=cs==='sweep'?'e2e4 e7e5':'e2e4';const posts=[];
 const full=()=>({type:'gameFull',id:gid,rated:false,variant:{key:'standard'},speed:'correspondence',clock:null,daysPerTurn:3,
  white:{id:'tester',name:'tester',rating:1500},black:{id:'bob',name:'Bob',rating:1480},state:{type:'gameState',moves:cur,wtime:259200000,btime:259200000,winc:0,binc:0,status:'started'}});
 const FEN_E4E5='rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
@@ -56,5 +56,5 @@ await p.screenshot({path:__dirname+'/ev/cond_game_'+vp+'.png'});
 ok(!posts.some(u=>/\/move\//.test(u)),'nothing sent yet');
 cur='e2e4 e7e5';await p.waitForTimeout(12000);ok(posts.filter(u=>/move\/g1f3/.test(u)).length===1,'they play e5: Nf3 is sent once by itself '+JSON.stringify(posts));
 cur='e2e4 e7e5 g1f3 d7d6';await p.waitForTimeout(12000);st=await p.evaluate(()=>localStorage.getItem('ot.cond'));
-ok(!posts.some(u=>/move\/f1b5/.test(u))&&st===null,'they leave the line: nothing more is sent, the line is dropped '+st);
+ok(!posts.some(u=>/move\/f1b5/.test(u))&&st==='{}','they leave the line: nothing more is sent, the line is dropped '+st);
 console.log(vp,cs,'FAILS',F,'errors',er);await b.close();})();

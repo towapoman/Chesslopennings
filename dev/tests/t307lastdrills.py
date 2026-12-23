@@ -71,7 +71,8 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
 
     pg.evaluate("()=>document.querySelector('#appNav [data-tab=learn]').click()")
-    pg.wait_for_selector("#learn:not([hidden]) [data-action=drills]")
+    pg.wait_for_selector("#learn:not([hidden]) [data-action=hist]")
+    pg.click("#learn [data-action=hist]")
     pg.click("#learn [data-action=drills]")
     pg.wait_for_timeout(300)
     exp(pg.locator("#learn .dsRow").count() == 1, "Last drills row")
@@ -80,7 +81,7 @@ with sync_playwright() as p:
     pg.click("#learn .dsRow")
     pg.wait_for_timeout(300)
     t = pg.inner_text("#learnContent")
-    exp("Drill again" in t and "Show on tree" in t and "Ruy Lopez" in t, "set page", t[:120].replace("\n", " "))
+    exp("Drill again" in t and "Show in tree" in t and "Ruy Lopez" in t, "set page", t[:120].replace("\n", " "))
     exp(pg.locator("#learnContent .dhR").count() == 0 and pg.locator("#learnContent .dsHead .dsAct button").count() == 2, "no line list, buttons in the top box")
     if MODE == "pc":
         bx = pg.evaluate("()=>{const h=document.querySelector('.dsHead').getBoundingClientRect(),a=document.querySelector('.dsHead .dsAct').getBoundingClientRect(),t=document.querySelector('.dsHead b').getBoundingClientRect();return {right:a.left>t.right,h:document.querySelector('.dsAct button').offsetHeight}}")
@@ -113,6 +114,7 @@ with sync_playwright() as p:
     pg.click("#dStop")
     pg.evaluate("()=>document.querySelector('#appNav [data-tab=learn]').click()")
     pg.wait_for_timeout(400)
+    pg.click("#learn [data-action=hist]")
     pg.click("#learn [data-action=drills]")
     pg.wait_for_timeout(300)
     pg.click("#learn .dsRow")

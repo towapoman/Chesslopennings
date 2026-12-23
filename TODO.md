@@ -33,22 +33,9 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 - Encontrar una manera de repasar todas las palabras de la aplicación (los menús y el juego en sí) en los dos idiomas.
 - Que sean cortas, concisas y tengan sentido: nada de frases raras que no se entienden.
 
-## Por decidir: guardar premoves desde Analizar, en las partidas diarias
-
-El dueño todavía tiene que pensar si lo quiere. No hacerlo sin preguntar.
-
-- Poder añadir premoves mientras analizas una partida diaria, además de en la sección Premoves (que se queda). Hoy solo se pueden guardar desde esa sección.
-
 ## Desafiar a alguien por la app sin puntuación
 
 - Al desafiar a alguien a través de la app, poder elegir que la partida sea sin puntuación (que no cambie el Elo de ninguno). Hoy esa opción ("Puntuada") solo está al jugar por Lichess.
-
-## Que todos los chats respondan con mega resúmenes
-
-No es de la app: es para los agentes (los "clankers").
-
-- Que todos los agentes, en todos los chats, respondan por defecto con un resumen muy corto, para no tener que leer nada más.
-- Sitio probable: las instrucciones globales de cada agente (`~/.claude/CLAUDE.md` y `~/.codex/AGENTS.md`), para que valga en todos los proyectos.
 
 ## Por decidir: repasar errores sin decirte qué jugada hiciste
 
@@ -63,6 +50,5 @@ Ideas de la IA, **no del dueño**. Si el dueño pregunta qué hay en el to-do, s
 - **Repasar hoy**: un botón que elige las líneas que toca repasar (las falladas vuelven pronto, las dominadas cada vez menos).
 - **Huecos en tu árbol**: marcar la respuesta más popular del rival para la que aún no tienes línea.
 - **Entrenar aperturas desde Aprender**: hoy ahí casi todo son puzles.
-- **Menos filas en Aprender**: juntar "Historial" e "Historial de entrenos", y esconder "Repasar errores" cuando hay 0.
 - **La pista del Árbol** ("Toca… Mantén…") desaparece después de usarla un par de veces.
 - **Aviso de memoria llena**: el navegador da poco espacio a la app; si se llena, las partidas y análisis nuevos dejan de guardarse sin avisar. (Explicada al dueño; falta que diga si la quiere.)

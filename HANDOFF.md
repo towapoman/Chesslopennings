@@ -26,8 +26,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v422` is live, so the next is `ot-v423`.
-  - Test app: `ot-t204` is live, so the next is `ot-t205`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v423` is live, so the next is `ot-v424`.
+  - Test app: `ot-t205` is live, so the next is `ot-t206`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **Design philosophy (applies to everything on screen):** zero redundancy, intuitive, simple, easy to navigate. One fact, one place: if a colour, icon or position already says it, do not write it too. Example: a row of the game history has the green/red/grey badge and the opponent's name, no "me – them" and no 0-1.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
@@ -46,7 +46,7 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 Push pattern (main repo):
 ```sh
 git fetch -q; git log --oneline HEAD..origin/main   # must be empty, otherwise merge first
-sed -i "s/const C='ot-v422'/const C='ot-v422'/" sw.js
+sed -i "s/const C='ot-v423'/const C='ot-v422'/" sw.js
 git add -A && git commit -m "Short description"
 git push origin HEAD            # work branch
 git push origin HEAD:main       # live site
@@ -200,7 +200,7 @@ How to run:
 | `t319quota.py <port> [count]` | What the account sync costs in Firestore writes and reads, and that it still syncs (two devices, offline, quota gone). Same emulator setup as `t314friendly.py`. Expect `FAILS 0`. |
 | `t314friendly.py <port> [shots]` | Daily games with a friend, two players, on the Firebase emulators with the real rules: `firebase emulators:exec --project demo-daily "python …/t314friendly.py <port>"` in a folder with a copy of `firestore.rules` and a `firebase.json` with auth on 9399 and firestore on 8399 (Java 25). Empty the emulators between runs. Expect `FAILS 0`. |
 | `t311gameset.py <port> ui-phone\|ui-pc\|ui-phoneH\|promo\|low\|back` | In-game settings (Lichess game mocked): items shown/hidden, flip, zen, confirm resign/draw, legal dots, auto-queen, 2 beeps under 10 s / 3 under 5 s (fake AudioContext), gear goes back after the game. Expect `FAILS 0`. |
-| `t326revset.py <port> phone\|pc\|phoneH [es]` | Settings inside the puzzles (Mistake review, free practice, one from History): items shown/hidden, each one changes the board, gear / Esc / phone Back / tap outside keep the place, all as before outside it. Expect `FAILS 0`. |
+| `t326revset.py <port> phone\|pc\|phoneH [es]` | Settings inside the puzzles (Puzzle mistake review, free practice, one from History): items shown/hidden, each one changes the board, gear / Esc / phone Back / tap outside keep the place, all as before outside it. Expect `FAILS 0`. |
 | `prevL.js <set>` | Preview image of a piece set on brown squares. |
 | `nav.js`, `probe.js` | Helpers. |
 
@@ -235,7 +235,7 @@ How to run:
   - **In-game settings** (Lichess and direct games): the main `#gearW` moves into `#onOv .tbar` while `#onOv.inGame` (`gwPlace`, MutationObserver) and back after; class `inGm` hides the study items and shows `.gmOnly`. Order (owner's choice, `gwPlace` moves the rows): coordinates, move dots, sound (it lives in General outside a game), animation, colour, pieces, and last *While playing*: auto-queen (`ot.autoQ`), confirm moves, zen mode (`ot.zen`, `#onOv.zen` hides chat, captured pieces, ratings). Flip board is not in the settings: it is the 5th button of the arrows row (`#onFlip`; `G.flip`, `vo()`, `flipBars()`). Always on, not settings (owner's choice): resign and draw offer need a second tap, and low-time beeps (`sfx('low2')` under 10 s, `sfx('low3')` under 5 s; silent only when Sound is off). Games against the computer use the same ones.
   - **Settings in the puzzles** (all of them): the same `gwPlace` moves the gear into `#pzOv .tbar` while `#pzOv` is open, with class `inRv` on top of `inGm`. Shown: coordinates, legal moves (the puzzle board obeys `ot.legal` too), sound, animation, checkmate animation, colour, pieces; evaluation bar and engine lines only while analysing. Esc, phone Back and a tap outside close only the settings.
 - **Learn.**
-  - History (page `hist` of the Learn hub): one row on Learn, with Puzzle history and Drill history inside; Back goes history → History → Learn, also after replaying a puzzle. Mistake review only shows when there is something to review. Test `t330learnrows.py <port> phone|pc|land [shots]`.
+  - History (page `hist` of the Learn hub): one row on Learn, with Puzzle history and Drill history inside; Back goes history → History → Learn, also after replaying a puzzle. Puzzle mistake review only shows when there is something to review. Test `t330learnrows.py <port> phone|pc|land [shots]`.
   - Drill history: stats and a cheeky verdict on your drills (`drillHist()`, test `t305drillhist.py <port> phone|pc|land`).
   - Puzzles: rating, "Progress" training runs (adaptive), free practice, mistake review, history, analysis.
   - Puzzles from my games (`MY`, `my*`): your own mistakes and blunders in games with a finished report (`rec.rep`, also chess.com ones), worked out each time from the saved games; nothing is analysed again and only solved ones are stored. The report does not say if other moves were as good, so a move that is not its best is checked by the engine when played and counts if it loses under 5 points of winning chance. Unrated, not in the history. Test `t327mypuzzles.js <port> pc|phone|land [es|en]`.

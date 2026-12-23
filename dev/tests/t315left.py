@@ -1,6 +1,7 @@
 # Friend games: the friend closes the app and does not come back. Before their first move the game is aborted, after it they lose by resignation.
 # Back within the countdown: the game goes on. Back after it: they see the result. Two browsers, a fake Peer between them.
-# python t315left.py <port> abort|resign|back [phone|pc] [folder for screenshots]   Expect FAILS 0.
+# cut: both are still there and only the link between them breaks: nobody wins, and when it is back the game goes on.
+# python t315left.py <port> abort|resign|back|cut [phone|pc] [folder for screenshots]   Expect FAILS 0.
 import sys,re
 from playwright.sync_api import sync_playwright
 port=sys.argv[1];mode=sys.argv[2] if len(sys.argv)>2 else 'resign';dev=sys.argv[3] if len(sys.argv)>3 else 'phone';shots=sys.argv[4] if len(sys.argv)>4 else ''
@@ -9,17 +10,19 @@ def ok(v,m):
     global F
     print('ok  ' if v else 'FAIL',m,flush=True)
     if not v:F+=1
-FAKE=r"""(()=>{const net={},P={};window.__in=m=>{if(m.k==='conn'){const p=P[m.to];if(!p)return;const c=mk(m.cid,m.from);p.f.connection&&p.f.connection.forEach(f=>f(c));setTimeout(()=>{c.open=true;c.e('open');__net({k:'ok',cid:m.cid});},10);}else{const c=net[m.cid];if(!c)return;if(m.k==='ok'){c.open=true;c.e('open');}else if(m.k==='d')c.e('data',JSON.parse(m.d));else if(m.k==='x'){c.open=false;c.e('close');}}};
+FAKE=r"""(()=>{const net={},P={};window.__in=m=>{if(m.k==='na'){for(const p of Object.values(P))(p.f.error||[]).forEach(f=>f({type:'peer-unavailable',message:'Could not connect to peer '+m.to}));}else if(m.k==='conn'){const p=P[m.to];if(!p)return;const c=mk(m.cid,m.from);p.f.connection&&p.f.connection.forEach(f=>f(c));setTimeout(()=>{c.open=true;c.e('open');__net({k:'ok',cid:m.cid});},10);}else{const c=net[m.cid];if(!c)return;if(m.k==='ok'){c.open=true;c.e('open');}else if(m.k==='d')c.e('data',JSON.parse(m.d));else if(m.k==='x'){c.open=false;c.e('close');}}};
 const mk=(cid,peer)=>net[cid]={peer,open:false,f:{},on(n,f){(this.f[n]=this.f[n]||[]).push(f);},e(n,a){(this.f[n]||[]).forEach(f=>f(a));},send(d){__net({k:'d',cid,d:JSON.stringify(d)});},close(){if(this.open){this.open=false;__net({k:'x',cid});this.e('close');}}};
-window.Peer=class{constructor(id){this.id=typeof id==='string'?id:'g'+Math.random();this.f={};P[this.id]=this;setTimeout(()=>(this.f.open||[]).forEach(f=>f(this.id)),20);}on(n,f){(this.f[n]=this.f[n]||[]).push(f);}connect(to){const cid=Math.random()+'';const c=mk(cid,to);__net({k:'conn',to,cid,from:this.id});return c;}destroy(){this.destroyed=true;delete P[this.id];}reconnect(){}};})();"""
+window.Peer=class{constructor(id){this.id=typeof id==='string'?id:'g'+Math.random();this.f={};P[this.id]=this;setTimeout(()=>(this.f.open||[]).forEach(f=>f(this.id)),20);}on(n,f){(this.f[n]=this.f[n]||[]).push(f);}get open(){return true;}connect(to){const cid=Math.random()+'';const c=mk(cid,to);__net({k:'conn',to,cid,from:this.id});return c;}destroy(){this.destroyed=true;delete P[this.id];}reconnect(){}};})();"""
 GONE=12000 if mode=='back' else 3000
 with sync_playwright() as pw:
-    b=pw.chromium.launch();pages=[None,None];ctx=[];queue=[]
+    b=pw.chromium.launch();pages=[None,None];ctx=[];queue=[];cut=[False]
     def opn(i):
         p=ctx[i].new_page();p.set_default_timeout(10000);p.on('pageerror',lambda e:errs.append(str(i)+' '+str(e)));pages[i]=p;return p
     def pump():
         while queue:
             i,m=queue.pop(0);q=pages[1-i]
+            if cut[0]:continue
+            if m['k']=='conn' and (not q or q.is_closed()):q=pages[i];m={'k':'na','to':m['to']}   # what the PeerJS server answers
             if q and not q.is_closed():
                 try:q.evaluate('m=>window.__in(m)',m)
                 except Exception:pass
@@ -60,6 +63,10 @@ with sync_playwright() as pw:
     mv(A,'e2','e4',False)
     if mode!='abort':mv(B,'e7','e5',True)
     ok(st(A)==('started:1' if mode=='abort' else 'started:2'),'moves played '+st(A))
+    if mode=='cut':
+        cut[0]=True;wait(26000);ok(st(A)=='started:2' and st(B)=='started:2','link broken, both still there: nobody wins '+st(A)+' '+st(B));ok('Esperando' in msg(A),'it says it is waiting: '+msg(A))
+        cut[0]=False;wait(12000);mv(A,'g1','f3',False);ok(till(B,"()=>JSON.parse(localStorage.getItem('ot.p2g')).S.moves.length===3"),'link back: the game goes on '+st(B))
+        ok(not errs,'no errors '+str(errs));print('FAILS',F);b.close();sys.exit()
     B.close();pages[1]=None   # the friend's app is closed
     ok(till(A,"()=>/Si no vuelve en \\d+ s/.test((document.querySelector('#onMsg')||{}).textContent||'')",12000),'countdown shown: '+msg(A))
     if shots:A.screenshot(path=f'{shots}/left_count_{mode}_{dev}.png')
@@ -69,7 +76,7 @@ with sync_playwright() as pw:
         ok(A.evaluate("()=>!!document.querySelector('#onRes2')"),'game still running on A');mv(A,'g1','f3',False);wait(800)
         ok(st(B)=='started:3','moves still go through '+st(B))
     else:
-        till(A,"()=>!!document.querySelector('#onLobby')",GONE+9000);m=msg(A);body=A.evaluate('()=>document.body.innerText')
+        till(A,"()=>!!document.querySelector('#onLobby')",GONE+20000);m=msg(A);body=A.evaluate('()=>document.body.innerText')
         if mode=='abort':ok(re.search('partida anulada',m,re.I),'aborted message: '+m);ok('Partida anulada' in body,'result line says aborted')
         else:ok('abandonó' in m,'resigned message: '+m);ok('Has ganado' in body,'A won')
         if shots:A.screenshot(path=f'{shots}/left_end_{mode}_{dev}.png')

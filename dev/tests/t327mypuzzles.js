@@ -1,5 +1,5 @@
 // Puzzles from my games (Learn): which positions, no repeats, best move, another good move, the bad one, solved ones stay out, nothing else is touched, link to the game.
-// node t326mypuzzles.js <port> pc|phone|land [es|en]   (SHOTS=folder for pictures)
+// node t327mypuzzles.js <port> pc|phone|land [es|en]   (SHOTS=folder for pictures)
 const {chromium,devices}=require('playwright');const D=process.env.SHOTS;(async()=>{const [,,port='8811',m='phone',lang='es']=process.argv;const b=await chromium.launch();let F=0;const ok=(v,t)=>{console.log((v?'ok   ':'FAIL ')+t);if(!v)F++;};
 const c=await b.newContext({...(m==='pc'?{viewport:{width:1366,height:768}}:m==='land'?devices['Pixel 5 landscape']:devices['Pixel 5']),serviceWorkers:'block'}),p=await c.newPage(),er=[];p.setDefaultTimeout(15000);p.on('pageerror',e=>/Access is denied/.test(e)||er.push(String(e)));
 const w=n=>p.waitForTimeout(n),E=lang==='en',shot=n=>D&&p.screenshot({path:`${D}/my_${n}_${m}_${lang}.png`});

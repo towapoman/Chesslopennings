@@ -17,10 +17,17 @@ await cl(R);s=await st();ok(s.ply===E[1]&&s.n===2&&!s.arr&&!s.mark&&!s.re,'Retry
 await p.click('#board [data-s="d2"]');await p.click('#board [data-s="d3"]');await w(200);s=await st();ok(s.ply===E[1]+1&&s.mark&&!s.arr&&s.re,'any other move can be made '+s.mark);
 await p.waitForFunction(()=>!/jm-wait/.test(document.querySelector('#repMv').className),null,{timeout:12000}).catch(()=>{});s=await st();ok(/jm-[a-z]$/.test(s.mark),'and is judged '+s.mark);await shot('tried');
 await cl('#bBack');s=await st();ok(s.ply===E[1]&&!s.mark,'back by hand: ready for another');await cl('#bFwd');s=await st();ok(s.arr&&s.n===2,'forward: the bad move');
-await cl(BM);await w(300);s=await st();ok(s.ply===E[1]&&s.arr==='#22b14c'&&s.n===2,'Best move: of the second one '+JSON.stringify(s));await cl(BM);ok(!(await st()).arr,'hidden again');
+const G2='#22b14c',pos=()=>p.evaluate(()=>{const o=JSON.parse(localStorage.getItem('ot.pos.v1'));return o.line.slice(0,o.ply).join(' ');}),bestAt=async(n,t)=>{const a=await pos();await cl(BM);await p.waitForFunction(()=>document.querySelector('#arrows polygon')?.getAttribute('fill')==='#22b14c',null,{timeout:12000}).catch(()=>{});s=await st();const z=await pos();ok(s.ply===n&&s.arr===G2&&/jm-[so]/.test(s.mark)&&z.split(' ').slice(0,-1).join(' ')===a.split(' ').slice(0,n-1).join(' '),t+': '+a.split(' ').pop()+' -> '+z.split(' ').pop()+' '+JSON.stringify(s));return [a,z];};
+{const [a,z]=await bestAt(E[1]+1,'Best move: played in place of the second error');ok(a!==z&&s.n===2,'another move, same error');await shot('best');await cl(BM);s=await st();ok(await pos()===a&&s.arr&&s.arr!==G2,'hidden: the bad move is back');
+await cl(BM);await cl(R);s=await st();ok(s.ply===E[1]&&!s.arr,'Retry after it: your move again');await bestAt(E[1]+1,'Best move while trying');await cl(BM);s=await st();ok(s.ply===E[1]&&!s.arr,'hidden: trying again');}
 await cl('#bFwd',2);s=await st();ok(s.ply===E[1]+2&&!s.arr&&s.n===2&&s.re,'the rival\'s answer: no arrow');await cl(R);ok((await st()).ply===E[1],'Retry there: your last move');
 await cl('#repNav [data-r="-1"]');s=await st();ok(s.ply===E[0]+1&&s.n===1,'previous: the first one');await cl('#bBack',4);s=await st();const good=s.ply;ok(!s.arr&&s.n===1,'a move that was not an error: no arrow');
-await cl(BM);await w(2500);s=await st();ok(s.ply===good&&s.arr==='#22b14c','Best move there: without leaving the position');
+await bestAt(good,'Best move for a move that was not an error, of either side');await cl(BM);ok((await st()).ply===good,'and back');
+{const o=await pos();await cl('#bBack');await bestAt(good-1,'and for the other side');await cl(BM);await cl('#bFwd');ok(await pos()===o,'the game goes on as it was');}
+/* deep in a side line: the engine has to look for it */
+await p.click('#board [data-s="a2"]');await p.click('#board [data-s="a3"]').catch(()=>{});if((await st()).ply===good){await p.click('#board [data-s="a7"]');await p.click('#board [data-s="a6"]');}await w(200);
+{const n=(await st()).ply;await p.click(n%2?'#board [data-s="h7"]':'#board [data-s="h2"]');await p.click(n%2?'#board [data-s="h6"]':'#board [data-s="h3"]');await w(200);await bestAt(n+1,'in a line of your own, the last move made');await shot('side');await cl(BM);ok((await st()).ply===n+1,'and back');}
+await cl('#bBack',(await st()).ply-good);
 await cl('#repNav [data-r="1"]');ok((await st()).ply===E[0]+1,'next, from before the first one: the first one');for(let i=1;i<E.length;i++){await cl('#repNav [data-r="1"]');s=await st();ok(s.ply===E[i]+1&&s.n===i+1&&s.arr,'in order: '+s.n);await cl(R);ok((await st()).ply===E[i],'and Retry');}
-ok(await p.isDisabled('#repNav [data-r="1"]'),'the last one: no next');await cl('#bBack',(await st()).ply);s=await st();ok(s.ply===0&&!s.re,'start of the game: nothing to retry');
+ok(await p.isDisabled('#repNav [data-r="1"]'),'the last one: no next');await cl('#bBack',(await st()).ply);s=await st();ok(s.ply===0&&!s.re&&await p.isDisabled(BM),'start of the game: nothing to retry');
 ok(!er.length,'no errors '+er);console.log('FAILS',F);await b.close();})().catch(e=>{console.log('CRASH',e.message.slice(0,500));process.exit(1);});

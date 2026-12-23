@@ -56,7 +56,7 @@ ok(JSON.stringify(ex.m['e4'])==='{"a":[["e2","e4","g"]],"s":[]}'&&JSON.stringify
 await imp('[Event "z"]\n[FEN "8/8/8/8/8/8/8/8 w - - 0 1"]\n\n1. d4 d5 *');ok((await lines()).length===6&&/1 chapter has a board that chess rules don't allow/.test(await p.evaluate(()=>document.querySelector('#bnote').innerText)),'an impossible board is left out and said');
 await imp('1. e4 c5 2. Nf3 d6 3. d4');L=await lines();ok(L.length===7&&L.some(x=>/e4 c5 Nf3 d6 d4$/.test(x)),'plain moves still import');
 await imp('1. e4 c5 2. Nf3 d6 3. d4');ok(await p.evaluate(()=>document.querySelector('#gearMenu').hidden&&/You already had/.test(document.querySelector('#bnote').innerText)),'the same again: the menu closes and it says you had them');
-await imp('https://lichess.org/study/privat01/abcdefgh');ok(hits.some(u=>/api\/study\/privat01\/abcdefgh\.pgn/.test(u))&&/its author turned off export/.test(await p.evaluate(()=>document.body.innerText)),'a private study says why');
+await imp('https://lichess.org/study/privat01/abcdefgh');ok(hits.some(u=>/api\/study\/privat01\/abcdefgh\.pgn/.test(u))&&/This study is private/.test(await p.evaluate(()=>document.body.innerText)),'a private study says why');
 await p.waitForTimeout(2500);ok(await p.evaluate(()=>{const n=document.querySelector('#bnote');return n.classList.contains('on')&&+getComputedStyle(n).opacity>.9;}),'the reason is still readable after 3 s');
 await p.waitForFunction(()=>!document.querySelector('#bnote').classList.contains('on'),null,{timeout:12000}).catch(()=>{});ok(!(await p.evaluate(()=>document.querySelector('#bnote').classList.contains('on'))),'and gone in the end');
 await p.screenshot({path:'/tmp/claude-0/s/326799281535/scratchpad/st_'+vp+'.png'});

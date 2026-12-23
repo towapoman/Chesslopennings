@@ -1,0 +1,359 @@
+[Event "🏆Repertoire for 1.e4 players🏆: ⭐ Introduction ⭐"]
+[Date "2021.01.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B00"]
+[Opening "King's Pawn Game"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⭐ Introduction ⭐"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/aiumPq7d"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.01.31"]
+[UTCTime "22:16:50"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ Hello! Welcome to LeninPerez's studio called '' Repertoire for 1.e4 players. ''
+1.e4 is the most common opening move in chess, so there are a LOT of openings and defenses with this move. In this study I am going to show you all openings with 1.e4, or at least the most popular ones.
+
+Before starting the study, I would like you to press the ❤️ below the study to support me.
+Now, let this wonderful study begin!
+
+What is the first movement that we are going to talk about in this study? } 1. e4 { Well, today we are going to talk about this move.
+It is the most used in online games and GM games.
+If you like to start your games with this move like I do, then you will really like this study.
+Go to the next chapters of this study! } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚪ Italian Opening ⚪"]
+[Date "2021.01.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C54"]
+[Opening "Italian Game: Classical Variation"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚪ Italian Opening ⚪"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/OxOxctbV"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.01.31"]
+[UTCTime "22:28:26"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ We started talking about the Italian Opening.
+It is one of the oldest and most popular openings in chess!
+
+What is our first move? } 1. e4 { Very well! } 1... e5 { When the black player makes 1.e5 he is making way for "open openings."
+How do you pressure the e5 pawn? } 2. Nf3 { That's! } 2... Nc6 { The black player defends the pawn.
+Now you can play 3.d4 and play the ''Scotch Opening,'' 3.Bb5 and play the ''Ruy Lopez,'' or play 3.Bc4 and play the ''Italian Opening.''
+So what should you play? } { [%csl Gc4,Gd4,Gb5][%cal Gf1c4,Gd2d4,Gc4b5] } 3. Bc4 { Excellent! This is the Italian Opening.
+As I mentioned, it is one of the most popular openings in chess! It is also one of the first openings chess students learn.
+He develops his pieces quickly, and also the king is very close to castling.
+Level of opening: Very Easy
+Famous Practitioners: Gioachino Greco (among others)
+If you want to learn MUCH MORE about this opening, I invite you to go to my study: https://lichess.org/study/vJsZScnC } 3... Bc5 { You want to make d4, but for now you can't.
+What pawn move support d4? } 4. c3 { Very well! } 4... Nf6 { Now you can choose to play d4 or d3.
+Use this grand opening to win many games! } { [%cal Gd2d3,Gd3d4] } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚪ Ruy Lopez ⚪"]
+[Date "2021.01.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C70"]
+[Opening "Ruy Lopez: Morphy Defense, Caro Variation"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚪ Ruy Lopez ⚪"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/8Tw0EwkV"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.01.31"]
+[UTCTime "22:44:23"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ What is your first move? } 1. e4 e5 { How do you pressure the e5 pawn? } { [%csl Re5] } 2. Nf3 Nc6 { In the previous chapter I told you the move of Ruy Lopez.
+Could you do it now? } 3. Bb5 { It is an open opening and is known as the Ruy López opening, because it was the Spanish chess player Ruy López de Segura who popularized it in the 16th century.
+It has been the subject of much analysis by game theorists and its variants are numerous.
+Level of opening: Easy
+Famous Practitioners: Bobby Fischer (among others)
+If you want to learn MUCH MORE from this opening, visit my studio: https://lichess.org/study/BkaKI2VK } 3... a6 { This is the Morphy defense. It is the most common defense against the opening Ruy Lopez.
+Where would you move the bishop? } 4. Ba4 { That's! } 4... b5 5. Bb3 Nf6 { What should you do now? } 6. O-O { This is a VERY COMMON position for Ruy Lopez. } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚪ Scotch Opening ⚪"]
+[Date "2021.01.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C44"]
+[Opening "Scotch Game: Lolli Variation"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚪ Scotch Opening ⚪"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/msFPBd3X"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.01.31"]
+[UTCTime "22:54:46"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ Can you perform the movements you know? } 1. e4 e5 2. Nf3 Nc6 { What move is the Scotch Opening? } 3. d4 { It is an opening that is included within the open openings. White with the pawn move to d4 wants to quickly break through the center to gain an advantage and eliminate the only central pawn on the black side.
+It is much more aggressive than the Italian Opening or Ruy Lopez.
+Level of opening: Easy
+Famous Practitioners: Garry Kasparov } 3... exd4 { Capture the pawn } 4. Nxd4 Nxd4 5. Qxd4 { Nice job!
+You can choose between all these 3 openings to use in your games! } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚪ The Four Knights ⚪"]
+[Date "2021.01.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C47"]
+[Opening "Four Knights Game: Scotch Variation Accepted"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚪ The Four Knights ⚪"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/25vh5uOw"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.01.31"]
+[UTCTime "23:07:43"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ Your first move? } 1. e4 e5 { The second? } 2. Nf3 Nc6 { Play Nc3 } { [%csl Gc3][%cal Gb1c3] } 3. Nc3 Nf6 { This is the opening of the 4 knights.
+I think you already realized why it's called that. And there are 4 horses on the board :D
+Level: Very easy
+There is no popular chess player who stands out for using this opening.
+Play 4.d4 } { [%csl Bf6,Bc6,Bc3,Bf3,Gd4][%cal Gd2d4] } 4. d4 exd4 5. Nxd4 { These openings are very easy and fun to play :) } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚪ King's Gambit ⚪"]
+[Date "2021.01.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C39"]
+[Opening "King's Gambit Accepted: King's Knight's Gambit"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚪ King's Gambit ⚪"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/vGnIkDio"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.01.31"]
+[UTCTime "23:00:39"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ The first move? } 1. e4 e5 { Here you can play Nf3 and probably transpose to the 4 openings I showed you before, but to play the King's Gambit you must do 2.f4 } { [%csl Gf4][%cal Gf2f4] } 2. f4 { The ancient King's Gambit is an opening beloved by Romantics. White sacrifices the f-pawn to knock out Black's central e5 pawn. Ideally White would like to take over the center and regain the pawn on f4.
+It's a SUPER AGGRESSIVE gambit so it's NOT EASY to play.
+Level: Hard
+Famous Practitioners: Paul Morphy } 2... exf4 { Develop this knight } { [%csl Gg1] } 3. Nf3 g5 4. h4 { If you like romantic chess, this gambit should be your first choice for openings. } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚫ Sicilian Defense ⚫"]
+[Date "2021.01.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B54"]
+[Opening "Sicilian Defense: Modern Variations, Main Line"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚫ Sicilian Defense ⚫"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/3G8zN3SQ"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.01.31"]
+[UTCTime "23:18:19"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+
+1. e4 { Now you have the orientation towards the black pieces, and the move 1.e4 is so common and so good, (for Fischer the best move to start a game) that the black pieces have prepared a LOT to fight against this move.
+Play 1.c5 } { [%csl Gc5][%cal Gc7c5] } 1... c5 { The Sicilian defense is the MOST POPULAR defense against 1.e4, due to its amazing performance. It is a defense to PLAY TO WIN! This move prevents White from playing d4 and controlling the center.
+Level: Medium
+Famous Practitioners: Garry Kasparov (among others) } 2. Nf3 { The white player has many answers, but Nf3 is the most common of all.
+Play 2.d6 } { [%csl Gd6][%cal Gd7d6] } 2... d6 3. d4 cxd4 4. Nxd4 { Develop your knight } { [%csl Gg8] } 4... Nf6 5. Nc3 { Now you have different options to play. To know ALL the variations, visit my study: https://lichess.org/study/jsSks17H } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚫ French Defense ⚫"]
+[Date "2021.01.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C11"]
+[Opening "French Defense: Classical Variation, Steinitz Variation"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚫ French Defense ⚫"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/88q3RETD"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.01.31"]
+[UTCTime "23:28:14"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+
+1. e4 { Play 1.e6 } { [%csl Ge6][%cal Ge7e6] } 1... e6 { The French Defense meets 1.e4 with 1 ... e6, preparing to counter the e4 pawn with 2 ... d5. Black blocks in their light-squared bishop, but gains a solid pawn chain and counter-attacking possibilities. The French Defense is named after a 1834 correspondence game between the cities of London and Paris, in which the French defense was utilized.
+Level: Easy
+Famous Practitioners: Viktor Korchnoi } 2. d4 { Play 2.d5 } { [%csl Gd5][%cal Gd7d5] } 2... d5 { The white player has many options to play as I show you with the arrows. } { [%csl Bd5,Be5,Bc3,Bd2][%cal Be4d5,Be4e5,Bb1c3,Bb1d2] } 3. Nc3 { Nc3 is the most common way for the white player to play.
+Develop your knight } { [%csl Gg8] } 3... Nf6 4. e5 Nfd7 5. f4 { How would you pressure the pawn on d4? } { [%csl Rd4] } 5... c5 { A very original defense :D } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚫ Caro-Kann Defense ⚫"]
+[Date "2021.01.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B13"]
+[Opening "Caro-Kann Defense: Exchange Variation"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚫ Caro-Kann Defense ⚫"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/fPlkyu4C"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.01.31"]
+[UTCTime "23:39:10"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+
+1. e4 { Play 1.c6 } { [%csl Gc6][%cal Gc7c6] } 1... c6 { The Caro-Kann was named after Horatio Caro and Marcus Kann who analyzed it in 1886. Black supports the move ...d5, to challenge the e4 pawn, while being ready to recapture.
+The Caro-Kann is considered to be a fairly solid, quiet opening.
+Level: Medium
+Famous Practitioners: Anatoly Karpov } 2. d4 { Play 2.d5 } { [%csl Gd5][%cal Gd7d5] } 2... d5 { Again the white player has many options to play. } { [%csl Bd5,Be5,Bc3,Bd2][%cal Be4d5,Be4e5,Bb1c3,Bb1d2] } 3. exd5 { This is the Exchange Variation } 3... cxd5 4. Bd3 { How can you pressure the pawn on d4? } { [%csl Rd4] } 4... Nc6 5. c3 { Develop your knight } { [%csl Gg8] } 5... Nf6 { If you are a solid and quiet player, this defense is ideal for you! } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚫ Petrov Defense ⚫"]
+[Date "2021.01.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C42"]
+[Opening "Petrov's Defense"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚫ Petrov Defense ⚫"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/zc0Zye94"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.01.31"]
+[UTCTime "23:47:20"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+
+1. e4 { Play 1.e5 } { [%csl Ge5][%cal Ge7e5] } 1... e5 2. Nf3 { Play 2.Nf6 } { [%csl Gf6][%cal Gg8f6] } 2... Nf6 { The Petrov or Russian Defense is one of the most effective defenses when it comes to achieving equality, but it is also true that it is very difficult to win with it, since almost always the result will be a draw.
+It is a way of avoiding Nc6 and fighting open openings, which have a lot of theory.
+Level: Easy
+Famous Practitioners: Fabiano Caruana } 3. Nxe5 { How can you drive the horse out of that square? } { [%csl Re5] } 3... d6 { Very well! } 4. Nf3 { What should you do now? } 4... Nxe4 { Like the Caro-Kann Defense, this is also a very solid defense! } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚫ Nimzowitsch Defense ⚫"]
+[Date "2021.01.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B00"]
+[Opening "Nimzowitsch Defense"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚫ Nimzowitsch Defense ⚫"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/iYXFcfVD"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.01.31"]
+[UTCTime "23:55:39"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+
+1. e4 { Play 1.Nc6 } { [%csl Gc6][%cal Gb8c6] } 1... Nc6 { The Nimzowitsch Defense by transposition can lead to countless openings. It was created by Aarón Nimzowitsch.
+The level of this defense is medium, since it is not recommended for the most beginners.
+Famous Practitioners: Aaron Nimzowitsch } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚫ Alekhine's Defense ⚫"]
+[Date "2021.02.01"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B03"]
+[Opening "Alekhine Defense"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚫ Alekhine's Defense ⚫"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/uAcNeTrf"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.02.01"]
+[UTCTime "00:03:52"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+
+1. e4 { Play 1.Nf6 } { [%csl Gf6][%cal Gg8f6] } 1... Nf6 { A radical defense, first introduced to master chess by the fourth world champion, Alexander Alekhine. Black immediately attacks the e4 pawn with his knight, tempting White to advance all of his center pawns in the hope that they will prove over-extended.
+Level: Medium
+Famous Practitioners: Alexander Alekhine } 2. e5 { Where would you take this knight? } { [%csl Gf6][%cal Re5f6] } 2... Nd5 3. d4 { Although you lose time with your knight, you are hopeful that the white pawns are well advanced and may become weak in the future.
+Play 2-d6 } { [%csl Bd4,Be5] } 3... d6 4. exd6 { Now you can play cxe5 or exe5.
+Actually the 2 options are good, but cxe5 is more common. } { [%csl Yd6][%cal Yc7d6,Ye7d6] } 4... cxd6 5. Nf3 { If you exe5 the light-squared bishop will be locked, if you play cxe5 (like now), the dark-squared bishop will be locked.
+How can you spice up this bishop on the h1-a8 diagonal } { [%csl Rf8][%cal Gh8a1] } 5... g6 { Very well! You can use this defense in your games :D } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚫ Scandinavian Defense ⚫"]
+[Date "2021.02.01"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Mieses-Kotroc Variation"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚫ Scandinavian Defense ⚫"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/nJM9otwM"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.02.01"]
+[UTCTime "00:23:09"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+
+1. e4 { Play 1.d5 } { [%csl Gd5][%cal Gd7d5] } 1... d5 { In the Scandinavian Defense, Black meets 1.e4 by immediately putting the question to the e4 pawn, attacking it with 1... d5. This opening often leads to tricky, scrappy play by Black.
+The level of this defense is difficult, as it can be a bit difficult to match the white player.
+Famous Practitioners: Magnus Carlsen } 2. exd5 { Capture the pawn } 2... Qxd5 3. Nc3 { Now you must remove the queen, who has many squares to go to. } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚫ Pirc Defense ⚫"]
+[Date "2021.02.01"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B07"]
+[Opening "Pirc Defense"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚫ Pirc Defense ⚫"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/fz2FvE4Q"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.02.01"]
+[UTCTime "00:30:42"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+
+1. e4 { Play 1.d6 } { [%csl Gd6][%cal Gd7d6] } 1... d6 { The Pirc is a newer, radical kind of opening, in which Black allows White to occupy the center with pawns, and then attempts to counterattack the pawn center and prove it to be over-extended. It is named after the Slovenian Grandmaster Vasja Pirc. The Pirc Defense always involves the fianchetto of the black king's bishop; if the move ...g6 is not played soon, then it is not the Pirc.
+Level: Medium
+Famous Practitioners: Vasja Pirc } 2. d4 { Develop your knight } { [%csl Gg8] } 2... Nf6 3. Nc3 { Play 3.g6 } { [%csl Gg6][%cal Gg7g6] } 3... g6 { Soon you should play Bg7 and e5 } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⚫ Philidor Defense ⚫"]
+[Date "2021.02.01"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C41"]
+[Opening "Philidor Defense: Exchange Variation"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⚫ Philidor Defense ⚫"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/n6u0WfJF"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.02.01"]
+[UTCTime "02:17:08"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+
+1. e4 { Play 1.e5 } { [%csl Ge5][%cal Ge7e5] } 1... e5 2. Nf3 { Play 2.d6 } { [%csl Gd6][%cal Gd7d6] } 2... d6 { This is the Philidor Defense. As the name implies, it was created by Philidor. Perhaps because of its age, this defense is no longer widely used.
+Level: Easy
+Famous Practitioners: Philidor :D } 3. d4 exd4 4. Nxd4 { Develop your knight } { [%csl Gg8] } 4... Nf6 5. Nc3 { Which piece is the best to move now? } { [%csl Gb8] } 5... Nc6 { Surprise your opponents with this defense! } *
+
+
+[Event "🏆Repertoire for 1.e4 players🏆: ⭐ Conclusion ⭐"]
+[Date "2021.02.01"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🏆Repertoire for 1.e4 players🏆"]
+[ChapterName "⭐ Conclusion ⭐"]
+[ChapterURL "https://lichess.org/study/4JQtS6iu/Tku8Jgrm"]
+[Annotator "https://lichess.org/@/LeninPerez"]
+[UTCDate "2021.02.01"]
+[UTCTime "02:31:23"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ Thank you for being in the last phase of this study.
+
+There are more openings with 1.e4, but many are variations of the openings I showed you, and others are not popular.
+
+I urge you to press the heart that is underneath the study to support me and motivate me to do more.
+
+I'm LeninPerez, and we'll see you in a next studio! } *
+
+

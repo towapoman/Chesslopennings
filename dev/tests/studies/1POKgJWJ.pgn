@@ -1,0 +1,1050 @@
+[Event "🎯Study Plan🎯 - Road to Mastery: VERY IMPORTANT: PLEASE READ"]
+[Date "2020.04.28"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "VERY IMPORTANT: PLEASE READ"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/ALvOgmLO"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.04.28"]
+[UTCTime "16:06:21"]
+[Orientation "white"]
+
+{ Hello guys, I am asking for YOUR support here. Please take a few seconds to subscribe to Pyphax on YouTube. He will be posting chess videos and you can win up to 500$ in his cash events. } { [%anno "CM Pyphax", pyphax] https://www.youtube.com/channel/UCTW88bV7QtZp4nDtPlydmrg My channel :)
+
+Join chess vibes https://lichess.org/team/chess-vibes for free cash tournaments and coaching } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 📌Introduction"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "📌Introduction"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/fnPoMIu5"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "00:09:44"]
+[Orientation "white"]
+
+{ This study is designed to help amateurs and anyone below the 2200 FIDE level improve and learn new things. I hope you enjoy my study and learn something new!
+
+If you enjoyed the study or if you learned something new, please consider donating a few dollars to support my hard work. Instead of coaching privately, I decided to make this study public for all to enjoy. Here is the link if you feel kind
+
+https://www.paypal.com/donate/?token=SKJARGGc1Iz9I0HZKqIDfIQspHIJf19kPIbuom3q82WM3HwevQ4zxWy_IJpmk86MVJ4FJm&country.x=CA&locale.x=CA
+
+Also, please join https://lichess.org/team/the-mythical-fireplace It is a team created for a discord server. Also, I can teach for a very cheap price online (no voice/by typing) so don't hesitate to send me a message if you are interested.
+
+Here's the legend of the symbols I use:
+
+🧩 - Puzzles/Tactics
+🥊 - Opening Repertoire
+🗡️ - Traps
+🍁 - Short Games (Chance to find the winning move/combination)
+🕒 - Tournament Situations (take more time on these)
+💎 - Precious Novelty
+
+Please take a moment to click the 💗 button below. It gives me a lot of encouragement and compensates for the time I spent making the study.
+
+Without further ado, let's start improving our game. } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🧩Puzzle 1"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🧩Puzzle 1"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/6nzuTNN9"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[FEN "5rk1/p2r1pp1/1pQ5/2nB4/4PR2/7P/P3q1P1/3R2K1 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:00:00"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ Spend around 1-2 minutes calculating lines and variations. } 1. Rdf1 { [%csl Gf7][%cal Gf1f7,Gd5f7] } 1... Rxd5 2. Qxd5 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🧩Puzzle 2"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🧩Puzzle 2"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/5Af4jJrB"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[FEN "2r1r3/4b2k/p2pR2B/1p1n1R1N/3P3p/8/PP4PP/7K b - - 0 1"]
+[SetUp "1"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:02:21"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+
+{ Take no more than 3 minutes calculating a forced variation here. } 1... Bg5 2. Rf7+ Kg8 3. Rg7+ Kh8 4. Bxg5 Rxe6 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🧩Puzzle 3"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🧩Puzzle 3"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/mJ5DCbOx"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[FEN "r2qk2r/pp1b2pp/3p1p2/Q2np3/8/B1PB1N2/P2N1PPP/R4RK1 b - - 0 1"]
+[SetUp "1"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:05:23"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+
+{ Tip: Be careful. This puzzle is harder than the two others; be vigilant. The answer is not as easy at it seems. } 1... Qxa5 2. Nc4 Qa4 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🧩Puzzle 4"]
+[Date "2020.02.02"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🧩Puzzle 4"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/EDwc4BDp"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[FEN "1rk4r/4Qp1p/p1ppb1p1/B5P1/4nP1P/8/PbP1K3/3R3R b - - 0 1"]
+[SetUp "1"]
+[UTCDate "2020.02.02"]
+[UTCTime "17:52:08"]
+[Orientation "black"]
+[ChapterMode "gamebook"]
+
+{ Sweet and simple. } 1... Rb7 2. Qxf7 (2. Qxb7+ Kxb7) *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🥊Opening Setup ---> The Stonewall Attack"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D00"]
+[Opening "Queen's Pawn Game"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🥊Opening Setup ---> The Stonewall Attack"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/SSLslQJj"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:09:09"]
+[Orientation "black"]
+
+1. d4 d5 2. e3 Nf6 3. f4 c5 4. c3 Nc6 5. Nf3 e6 6. Bd3 Be7 7. O-O O-O 8. Nbd2 { This is the optimal Stonewall Setup. It is considered as universal because you can play it in almost any black reply. Watch the following few moves to learn a common middlegame idea. } 8... Rb8 9. Ne5 Qc7 10. Rf3 b5 11. Rh3 b4 12. Bxh7+ Nxh7 13. Qh5 { A brilliant way where white can win in only 13 moves. It is a solid opening with lots of attacking potential. Of course, if black is a highly experienced and strong player you may not be able to win as quickly, but there are many other plans such as g2-g4 h4-h5 and potentially putting the queen on g3 through the Qe1 route.
+I personally have had great success with this opening, it works great for the under 2000 FIDE level, The Stonewall Attack has gotten me from 1400 FIDE to 2050 FIDE. I still use it, but now I prepare a secret weapon opening that will hopefully carry me to NM and over. If you're interested in learning it, I'll release the opening and its novelties at 1000 likes, so please click the heart button below! You can also message me privately about it :) } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🥊Opening Setup ---> The Hedgehog"]
+[Date "2020.01.30"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B90"]
+[Opening "Sicilian Defense: Najdorf Variation, Adams Attack"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🥊Opening Setup ---> The Hedgehog"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/1fLFkm6q"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.30"]
+[UTCTime "01:00:24"]
+[Orientation "black"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. h3 e6 7. Bd3 Be7 8. Be3 b6 9. O-O Bb7 10. Qf3 Nbd7 11. Rac1 Rc8 12. Rfd1 O-O 13. Nde2 Re8 14. Ng3 Qc7 { This is the hedgehog setup, with pawns on e6, d6, b6, and a6 that forms a very solid and flexible pawn structure for black. This setup can arise from various openings including the Sicilian and the English Opening. Black has a fianchettoed bishop on b7 that will potentially make use of the a8-h1 diagonal with d5 or f5. The hedgehog setup is more for positional players who like to outplay their opponent slowly. Here is an example of a central breakthrough using the active black pieces. } 15. Kh2 d5 16. exd5 exd5 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 💎QGD Exchange Variation Novelty"]
+[Date "2020.01.10"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D35"]
+[Opening "Queen's Gambit Declined: Exchange Variation, Positional Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "💎QGD Exchange Variation Novelty"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/8cUpSrGo"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.10"]
+[UTCTime "22:40:01"]
+[Orientation "white"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 c6 6. e3 Bf5 7. Qf3 Bg6 8. Bxf6 Qxf6 9. Qxf6 gxf6 { This is a common fast endgame that has been played mostly in the 2400+ level. It is slightly favorible for white in my opinion due to black's weak pawn structure (f7 and f6) but to compensate black has the bishop pair. } 10. Nf3 Nd7 11. Nh4 Be7 12. Ne2 { From now on it will be Magnus Carlsen's brilliant game against Kramnik. I hope you enjoy. } { [%cal Ge2g3,Gg3f5,Gh4f5,Ge2f4,Gg2g3,Gf1h3] } 12... Nb6 13. Ng3 Bb4+ 14. Kd1 Na4 15. Ngf5 Kd7 16. Rb1 Ke6 17. Bd3 Rhc8 18. Ke2 Bf8 19. g4 c5 20. Ng2 cxd4 21. exd4 Bd6 22. h4 h5 23. Ng7+ Ke7 24. gxh5 Bxd3+ 25. Kxd3 Kd7 26. Ne3 Nb6 27. Ng4 Rh8 28. Rhe1 Be7 29. Nf5 Bd8 30. h6 Rc8 31. b3 Rc6 32. Nge3 Bc7 33. Rbc1 Rxc1 34. Rxc1 Bf4 35. Rc5 Ke6 36. Ng7+ Kd6 37. Ng4 Nd7 38. Rc2 f5 39. Nxf5+ Ke6 40. Ng7+ Kd6 41. Re2 Kc6 42. Re8 Rxe8 43. Nxe8 Nf8 44. Ne5+ Bxe5 45. dxe5 Kd7 46. Nf6+ Ke6 47. h5 Kxe5 { A brilliant tactical trick will be played. Can you spot it? } 48. Nd7+ { Yes! Well done, deflecting the f8 knight from the crucial h7 square where the h6 pawn will promote itself into a queen! } 48... Nxd7 49. h7 Nc5+ { Kramnik gives a spite check before resigning. } 50. Ke2 { Carlsen, M. - Kramnik, Vladimir, 1-0, 4th Norway Chess 2016, https://lichess.org/b6Ltr4hi } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🗡️Fishing Pole Trap"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C65"]
+[Opening "Ruy Lopez: Berlin Defense, Fishing Pole Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🗡️Fishing Pole Trap"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/Mx9H8QLU"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:21:03"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Ng4 5. h3 h5 6. hxg4 hxg4 7. Ne1 Qh4 8. f4 g3 9. Nf3 Qh1# *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🗡️Lasker Trap"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D08"]
+[Opening "Queen's Gambit Declined: Albin Countergambit, Lasker Trap"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🗡️Lasker Trap"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/7vvtbydi"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:22:34"]
+[Orientation "black"]
+
+1. d4 d5 2. c4 e5 3. dxe5 d4 4. e3 Bb4+ 5. Bd2 dxe3 6. Bxb4 exf2+ 7. Ke2 fxg1=N+ 8. Rxg1 (8. Ke1 Qh4+ { [%csl Gh4] } 9. Kd2 Nc6 10. Bc3 Bg4 11. Qe1 O-O-O+ 12. Bd3 Rxd3+ (12... Qg5+ 13. Kc2 Rxd3 14. Kxd3 Bf5+ { [%cal Gf5b1] })) 8... Bg4+ 9. Kf2 Bxd1 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🗡️Budapest Trap"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Indian Defense: Lazard Gambit"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🗡️Budapest Trap"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/ZC0fNwWp"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:23:12"]
+[Orientation "black"]
+
+1. d4 Nf6 2. Nd2 e5 3. dxe5 Ng4 4. h3 Ne3 5. fxe3 Qh4+ 6. g3 Qxg3# *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🗡️Blackburne-Shilling Trap"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C50"]
+[Opening "Italian Game: Blackburne-Kostić Gambit"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🗡️Blackburne-Shilling Trap"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/dXTshWxH"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:24:50"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🗡️Elephant Trap"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D35"]
+[Opening "Queen's Gambit Declined: Exchange Variation, Positional Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🗡️Elephant Trap"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/8vJH6TlD"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:25:55"]
+[Orientation "black"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 Nbd7 6. Nxd5 Nxd5 7. Bxd8 Bb4+ 8. Qd2 Bxd2+ 9. Kxd2 Kxd8 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🗡️Mortimer Trap"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C65"]
+[Opening "Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Mortimer Trap"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🗡️Mortimer Trap"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/aneuuvkJ"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:29:36"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. d3 Ne7 5. Nxe5 c6 6. Nc4 { [%csl Gd6][%cal Gc4d6] } 6... Ng6 7. e5 (7. Ba4 b5) 7... Nd5 8. Ba4 b5 { [%cal Gb5c4,Gb5a4] } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🗡️Noah's Ark Trap"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C71"]
+[Opening "Ruy Lopez: Noah's Ark Trap"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🗡️Noah's Ark Trap"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/P8m6YM1v"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:31:51"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 d6 5. d4 b5 6. Bb3 Nxd4 7. Nxd4 exd4 8. Qxd4 c5 9. Qd5 Be6 10. Qc6+ Bd7 11. Qd5 c4 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🗡️Siberian Trap"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B21"]
+[Opening "Sicilian Defense: Smith-Morra Gambit Accepted, Siberian Variation, Siberian Trap"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🗡️Siberian Trap"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/mm6PnT6w"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:33:29"]
+[Orientation "black"]
+
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 e6 6. Bc4 Qc7 7. O-O Nf6 8. Qe2 Ng4 9. h3 Nd4 { [%cal Gd4f3,Gd4e2] } 10. Qd1 (10. Nxd4 Qh2#) 10... Nxf3+ 11. Qxf3 Qh2# *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🗡️Fajarowicz Trap"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A51"]
+[Opening "Indian Defense: Budapest Defense, Fajarowicz Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🗡️Fajarowicz Trap"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/eGhnrKVy"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:35:26"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 Ne4 4. Nf3 d6 5. exd6 Bxd6 6. g3 Nxf2 7. Kxf2 Bxg3+ *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🗡️Englund Gambit Trap"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A40"]
+[Opening "Englund Gambit: Main Line"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🗡️Englund Gambit Trap"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/j7CdK705"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:36:40"]
+[Orientation "black"]
+
+1. d4 e5 2. dxe5 Nc6 3. Nf3 Qe7 4. Bf4 Qb4+ 5. Bd2 Qxb2 6. Bc3 Bb4 7. Qd2 (7. Bxb4 Nxb4 { [%cal Gb4c2,Gb2a1] }) 7... Bxc3 { [%csl Ga1] } 8. Qxc3 (8. Nxc3 Qxa1+) 8... Qc1# *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🗡️Rubinstein Trap"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D63"]
+[Opening "Queen's Gambit Declined: Orthodox Defense, Main Line"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🗡️Rubinstein Trap"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/jfoVrIGa"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:26:44"]
+[Orientation "white"]
+
+1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Bg5 Nbd7 5. e3 Be7 6. Nc3 O-O 7. Rc1 Re8 8. Qc2 a6 9. cxd5 exd5 10. Bd3 c6 11. O-O Ne4 12. Bf4 f5 13. Nxd5 cxd5 14. Bc7 { Please note that this trap can happen after many deviations. It is just the Nxd5 then Bc7 idea that matters. } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🗡️Légal Trap"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C41"]
+[Opening "Philidor Defense"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🗡️Légal Trap"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/xziOm1dg"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "01:25:20"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5# *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Richard Rapport - Tim Rogers"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B10"]
+[Opening "Caro-Kann Defense"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Richard Rapport - Tim Rogers"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/HDnX0G7Y"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "16:32:55"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 c6 2. Nc3 d5 3. Qe2 dxe4 4. Nxe4 Nd7 { Mate in one. } 5. Nd6# *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Kermur Sire de Légal - Saint Brie"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C41"]
+[Opening "Philidor Defense"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Kermur Sire de Légal - Saint Brie"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/vrEQ7n7q"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "16:34:08"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 { How do you launch a killing attack on black's king? } 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5# *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Hikaru Nakamura - Evgeny Romanov"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Classical Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Hikaru Nakamura - Evgeny Romanov"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/V61ePXGH"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "16:45:50"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. Nxc6 Bxe3 7. fxe3 dxc6 8. Qd4 Qg6 9. Nc3 Bd7 10. O-O-O O-O-O { Believe it or not, it's an mate in two for white here. } 11. Qxa7 { [%cal Ga7a8] } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁David Brodsky - Armando Cortez"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C43"]
+[Opening "Petrov's Defense: Modern Attack, Center Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁David Brodsky - Armando Cortez"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/vAxk0qkY"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "16:41:21"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 e5 2. Nf3 Nf6 3. d4 Nxe4 4. Bd3 d5 5. Nxe5 Nd7 6. Nxd7 Bxd7 7. O-O Bd6 8. Qh5 Nf6 9. Re1+ Be6 { A simple tactic. } 10. Rxe6+ *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Alexander Morozevich - Viktor Korchnoi"]
+[Date "2020.01.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C77"]
+[Opening "Ruy Lopez: Morphy Defense, Anderssen Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Alexander Morozevich - Viktor Korchnoi"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/pZR0pJjX"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.06"]
+[UTCTime "16:49:52"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. d3 b5 6. Bb3 Bc5 7. Nc3 d6 8. Nd5 Ng4 9. O-O Na5 10. Bg5 f6 11. Bd2 Nxb3 12. axb3 c6 { How do you win material here? } 13. Ba5 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁David Smerdon - Robert Ris"]
+[Date "2020.01.08"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C47"]
+[Opening "Four Knights Game: Gunsberg Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁David Smerdon - Robert Ris"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/yfTXje2U"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.08"]
+[UTCTime "00:49:48"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. a3 Bd6 5. Bc4 O-O 6. d3 h6 7. g4 Nh7 8. g5 hxg5 9. Rg1 Bc5 10. Nd5 Ne7 11. Bxg5 Nxg5 12. Nxg5 Nxd5 { Intermediate move! } 13. Qh5 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Le Minh Quang Nguyen - Trung Nguyen"]
+[Date "2020.01.08"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C54"]
+[Opening "Italian Game: Classical Variation, Greco Gambit, Greco Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Le Minh Quang Nguyen - Trung Nguyen"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/odH17lam"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.08"]
+[UTCTime "00:55:02"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 Nxe4 8. O-O Nxc3 9. bxc3 Bxc3 10. Qb3 Bxa1 11. Bxf7+ Kf8 12. Bg5 Ne7 13. Ne5 d6 14. Bg6 Qe8 15. Bxe8 Kxe8 16. Qf7+ Kd8 17. Qxe7# *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Peter Leko - Jaan Ehlvest"]
+[Date "2020.01.08"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B07"]
+[Opening "Modern Defense: Geller's System"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Peter Leko - Jaan Ehlvest"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/hVtmZZqs"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.08"]
+[UTCTime "00:56:21"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 g6 2. Nf3 Bg7 3. d4 d6 4. c3 Nf6 5. Bd3 O-O 6. O-O c5 7. h3 Nc6 8. d5 Na5 9. Re1 e5 { Win the knight! } 10. b4 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Judit Polgar - Angelo Papa"]
+[Date "2020.01.11"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B06"]
+[Opening "Modern Defense: Pseudo-Austrian Attack"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Judit Polgar - Angelo Papa"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/XR5ybgwf"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.11"]
+[UTCTime "23:26:07"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. f4 a6 5. a4 Nc6 6. Be3 e6 7. Nf3 Nge7 8. Bd3 f5 9. O-O fxe4 10. Bxe4 O-O 11. Qd2 Nf5 12. Bf2 Qf6 13. d5 exd5 14. Nxd5 Qf7 15. Rae1 Bd7 16. Nxc7 Rac8 17. Bd5 Rxc7 18. Bxf7+ Rxf7 19. Ng5 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁 Vasily Yemelin - Baadur Jobava"]
+[Date "2020.01.11"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B50"]
+[Opening "Sicilian Defense: Modern Variations, Anti-Qxd4 Move Order"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁 Vasily Yemelin - Baadur Jobava"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/FKDzfDn4"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.11"]
+[UTCTime "23:28:34"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 c5 2. Nf3 d6 3. d4 Nf6 4. Nc3 cxd4 5. Nxd4 Qb6 6. Bg5 Nc6 7. Be3 Qxb2 8. Ndb5 Qb4 9. Bd2 Nxe4 10. a3 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Garry Kasparov - Guy West"]
+[Date "2020.01.11"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B40"]
+[Opening "Sicilian Defense: Pin Variation, Koch Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Garry Kasparov - Guy West"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/bXogTmZ5"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.11"]
+[UTCTime "23:29:39"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 c5 2. Nf3 Nf6 3. Nc3 e6 4. d4 cxd4 5. Nxd4 Bb4 6. e5 Nd5 7. Bd2 Nxc3 8. bxc3 Bf8 9. Bd3 d6 10. Qe2 Nd7 11. Nxe6 Qb6 12. Nc7+ *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Hikaru Nakamura - Julio Becerra Rivero"]
+[Date "2020.01.11"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B29"]
+[Opening "Sicilian Defense: Nimzowitsch Variation, Main Line"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Hikaru Nakamura - Julio Becerra Rivero"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/0bz4HURu"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.11"]
+[UTCTime "23:35:58"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 c5 2. Nf3 Nf6 3. e5 Nd5 4. Nc3 e6 5. Nxd5 exd5 6. d4 Nc6 7. dxc5 Bxc5 8. Qxd5 d6 9. Bc4 Qe7 10. Bg5 f6 11. O-O-O dxe5 { Activity first! } 12. Rhe1 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Viktor Korchnoi - Boris Spassky"]
+[Date "2020.01.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B71"]
+[Opening "Sicilian Defense: Dragon Variation, Levenfish Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Viktor Korchnoi - Boris Spassky"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/QLOvgc5r"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.21"]
+[UTCTime "02:13:39"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. f4 Bg4 7. Bb5+ Nbd7 8. Bxd7+ Qxd7 9. Qd3 e5 10. Nf3 Bxf3 11. Qxf3 Qg4 { Deflect the black queen's only defender! } 12. Nd5 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁David Howell - Tim Spanton"]
+[Date "2020.01.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B22"]
+[Opening "Sicilian Defense: Alapin Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁David Howell - Tim Spanton"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/7k6iaQ7e"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.21"]
+[UTCTime "02:16:34"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 c5 2. c3 g6 3. d4 cxd4 4. cxd4 d5 5. Nc3 dxe4 6. Bc4 Nf6 7. Qb3 e6 8. d5 exd5 9. Nxd5 Nxd5 10. Bxd5 Bb4+ 11. Qxb4 Qxd5 { Fork. } 12. Qc3 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Aman Hambleton - Robert Gardner"]
+[Date "2020.01.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B00"]
+[Opening "Lion Defense: Lion's Jaw"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Aman Hambleton - Robert Gardner"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/nzhHSpxp"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.21"]
+[UTCTime "02:19:31"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 d6 2. d4 Nf6 3. f3 c5 4. c3 Qa5 5. Nd2 cxd4 6. Nb3 Qh5 7. cxd4 g6 8. Be3 Bg7 9. Ne2 g5 10. Qc1 Nc6 11. Bxg5 Bd7 { Try to trap black's queen! } 12. h4 { Nf4 is coming for white, black is powerless to stop the threat. } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁James Plaskett - Jorge Sammur"]
+[Date "2020.01.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B00"]
+[Opening "Nimzowitsch Defense: Kennedy Variation, Paulsen Attack"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁James Plaskett - Jorge Sammur"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/e5CspEqH"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.21"]
+[UTCTime "02:21:40"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. e4 Nc6 2. d4 e5 3. dxe5 Nxe5 4. Nf3 Bb4+ 5. c3 Nxf3+ 6. Qxf3 Bc5 7. Nd2 Qf6 8. Nc4 d6 9. b4 Bb6 10. a4 c5 11. Bf4 Bg4 12. Nxd6+ Qxd6 { A very strong intermediate move that will instantly give white the full point. } 13. Bb5+ *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Frank Teed - Eugene Delmar"]
+[Date "2020.01.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A80"]
+[Opening "Dutch Defense: Hopton Attack"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Frank Teed - Eugene Delmar"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/6MGfgRUz"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.21"]
+[UTCTime "02:26:53"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. d4 f5 2. Bg5 h6 3. Bf4 g5 4. Bg3 f4 5. e3 h5 6. Bd3 Rh6 { Mate in two. } 7. Qxh5+ Rxh5 8. Bg6# *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Alex Yermolinsky - Emory Tate"]
+[Date "2020.01.23"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A43"]
+[Opening "Benoni Defense: Old Benoni"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Alex Yermolinsky - Emory Tate"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/HQOxu60p"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.23"]
+[UTCTime "01:27:33"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. d4 c5 2. d5 e6 3. Nc3 exd5 4. Nxd5 Ne7 5. Bg5 h6 6. Bh4 Qa5+ 7. c3 Nf5 { Can you find a brilliant move that even stockfish 11+ fails to find? (Unless you give it a lot of time). } 8. Qa4 Qxa4 9. Nc7# *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Walter Browne - Maurice Ashley"]
+[Date "2020.01.25"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E15"]
+[Opening "Queen's Indian Defense: Fianchetto Variation, Nimzowitsch Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Walter Browne - Maurice Ashley"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/5tfwjg2z"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.25"]
+[UTCTime "18:04:00"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 5. Nbd2 Bb7 6. Bg2 c5 7. e4 Nxe4 8. Ne5 Nc3 9. Qh5 g6 10. Qh3 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁 Shakhriyar Mamedyarov - Judit Polgar"]
+[Date "2020.01.30"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Trompowsky Attack: Edge Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁 Shakhriyar Mamedyarov - Judit Polgar"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/LTK86Xxf"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.30"]
+[UTCTime "00:49:40"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. d4 Nf6 2. Bg5 Ne4 3. Bh4 d5 4. f3 Nd6 5. Nc3 c6 6. e4 Qb6 7. Qd2 e6 8. O-O-O dxe4 9. fxe4 Qa5 10. Kb1 Nd7 11. Nd5 { Mamedyarov, S. - Polgar, Ju, 1-0, FIDE World Blitz 2014, https://lichess.org/CYCePa2I } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Nigel Davies - Nauzet Perez Gutierrez"]
+[Date "2020.01.30"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D70"]
+[Opening "Neo-Grünfeld Defense: with Nf3"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Nigel Davies - Nauzet Perez Gutierrez"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/6XcR3HNL"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.30"]
+[UTCTime "00:52:47"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. d4 Nf6 2. Nf3 g6 3. c4 d5 4. cxd5 Qxd5 5. Nc3 Qa5 6. Bd2 Bf5 7. e4 Bg4 8. e5 Nfd7 9. Bc4 c6 10. Bxf7+ Kxf7 11. Ng5+ *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Larry Christiansen - Antony Karpov"]
+[Date "2020.01.30"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E12"]
+[Opening "Queen's Indian Defense: Petrosian Variation, Farago Defense"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Larry Christiansen - Antony Karpov"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/uOWnvsbI"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.01.30"]
+[UTCTime "00:54:18"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. a3 Ba6 5. Qc2 Bb7 6. Nc3 c5 7. e4 cxd4 8. Nxd4 Nc6 9. Nxc6 Bxc6 10. Bf4 Nh5 11. Be3 Bd6 12. Qd1 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Simon Williams - Robert Kemp"]
+[Date "2020.02.02"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A80"]
+[Opening "Dutch Defense"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Simon Williams - Robert Kemp"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/tanPpLN7"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.02.02"]
+[UTCTime "17:59:27"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. d4 f5 2. Nf3 g6 3. h4 Nf6 4. h5 Nxh5 5. e4 fxe4 6. Rxh5 exf3 7. Qxf3 e6 8. Bd3 Bb4+ 9. c3 Rf8 10. Rxh7 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Igor Novikov - Benjamin Finegold"]
+[Date "2020.02.02"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D07"]
+[Opening "Queen's Gambit Declined: Chigorin Defense, Main Line, Alekhine Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Igor Novikov - Benjamin Finegold"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/fTokxJDD"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.02.02"]
+[UTCTime "18:01:46"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. d4 d5 2. c4 Nc6 3. Nf3 Bg4 4. Qa4 Bxf3 5. gxf3 dxc4 6. e3 e5 7. dxe5 Qd5 8. Nc3 Qxf3 9. Rg1 O-O-O 10. Be2 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Alexei Shirov - Alexander Motylev"]
+[Date "2020.02.03"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D20"]
+[Opening "Queen's Gambit Accepted: Linares Variation"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Alexei Shirov - Alexander Motylev"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/3sw6Wr15"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.02.03"]
+[UTCTime "23:15:46"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. d4 d5 2. c4 dxc4 3. e4 c5 4. d5 Nf6 5. Nc3 b5 6. Bf4 Ba6 7. Nf3 b4 8. Bxb8 bxc3 9. Qa4+ Qd7 10. Qxa6 cxb2 11. Rb1 Rxb8 12. Ne5 Qb7 13. Rxb2 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Loek Van Wely - Todd Miller"]
+[Date "2020.02.03"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A40"]
+[Opening "Queen's Pawn Game: Modern Defense"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Loek Van Wely - Todd Miller"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/jYPvtJW3"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.02.03"]
+[UTCTime "23:17:37"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+1. d4 g6 2. c4 Bg7 3. Nf3 d6 4. Nc3 Nd7 5. e4 e5 6. Be2 Nh6 7. h4 c6 8. h5 Ng4 9. Bg5 Qb6 10. Na4 Qc7 11. d5 Nc5 12. Nxc5 Qa5+ 13. Nd2 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🍁Pavel Blatny - Tomas Litkavsky"]
+[Date "2020.02.03"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🍁Pavel Blatny - Tomas Litkavsky"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/f22D5Gaf"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.02.03"]
+[UTCTime "23:26:13"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+ *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🕒 Situation 1"]
+[Date "2020.01.08"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🕒 Situation 1"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/1PlTxbpw"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[FEN "8/3P3k/n2K3p/2p3n1/1b4N1/2p1p1P1/8/3B4 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2020.01.08"]
+[UTCTime "01:00:31"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ Stockfish 10+ Cannot solve this position. It is a famous position published in many chess books and websites. The chances are slim that such a crazy position arrives to one of your games, but you will work hard thinking on this to apply this thinking method in your games. Try to calculate as far as possible and not react promptly. } 1. Nf6+ { Well done! Black is now forced to move his king. } 1... Kg7 2. Nh5+ { Well done. If black goes back to h7 in this position, white has the brilliant check Bc2! to force Black's king to the 8th rank, where white can promote with check. } (2. Ne8+ { Sorry, after Kf8, white has no more checks and nothing to do as d8=Q loses to the simple Nf7. Try another knight check. }) (2. d8=Q { This loses immediately to Nf7+ }) 2... Kg6 { Now you face a decisive choice, take at least 5 minutes calculating all the critical variations, and after you spent some good quality time, play your move. } 3. Bc2+ { Congratulations! You have found this brilliant sacrifice. } (3. Nf4+ { After Kf5, black's king can escape from Bc2+ via the g4 square. }) 3... Kxh5 { Now, it seems like White has no more forcing moves, but can you spot the brilliant 3-move combination to create a mating net on Black's king? } 4. d8=Q { Well done! Now black is forced to fork the queen and king or he will just lose very soon to Qe8+ and Qxe3 } (4. Ke5 { This move is much too slow, as the black king can run to g4. Try to force white in another way than checking. }) 4... Nf7+ { Begining the journey to f5. } 5. Ke6 Nxd8+ 6. Kf5 { Well done. In the next few moves, I will not guide you anymore. Just keep remembering that you must force checkmate every move or Black will defend easily. } 6... e2 7. Be4 e1=N 8. Bd5 c2 9. Bc4 c1=N 10. Bb5 Nc6 11. Bxc6 Nc7 12. Ba4 Nb3 13. Bxb3 c4 14. Bd1+ Nf3 15. Bxf3# { If you feel kind, please make a small donation! I appreciate the support :)
+https://www.paypal.com/donate/?token=SKJARGGc1Iz9I0HZKqIDfIQspHIJf19kPIbuom3q82WM3HwevQ4zxWy_IJpmk86MVJ4FJm&country.x=CA&locale.x=CA } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🏁 King Endgames (Basics)"]
+[Date "2020.01.08"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🏁 King Endgames (Basics)"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/SysNsCLJ"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[FEN "4k3/8/8/8/8/8/3KP3/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2020.01.08"]
+[UTCTime "01:39:07"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ Hello everyone! We're here for the Endgame part of this study. To win this position, always remember: King first. It is a general rule for all endgames mostly those where the king cannot be attacked. He is a fighter, not only a piece that must be defended. } 1. Ke3 { This technique is called opposition. You will see more afterwards. } { [%csl Ge3,Ge8] } 1... Ke7 2. Ke4 { Keeping the opposition. If black goes Kd6 we can go Kf5 and push e4. } { [%csl Ge4,Ge7] } 2... Ke6 3. e3 { Now black must move. } 3... Kd6 4. Kf5 Ke7 5. Ke5 { Opposition! } { [%csl Ge5,Ge7] } 5... Kd7 6. Kf6 Ke8 7. Ke6 { Black is forced to abandon the control on one of the crucial squares f7 or d7. } 7... Kf8 8. e4 Ke8 9. e5 Kd8 10. Kf7 Kd7 11. e6+ Kd6 12. e7 Kc5 13. e8=Q { The Black king watches helplessly as the pawn marches to the end of the board and promotes to a queen. White will therefore checkmate Black very soon. } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🏁 King Endgames (Tactical Trick)"]
+[Date "2020.01.08"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🏁 King Endgames (Tactical Trick)"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/OE1NzU90"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[FEN "8/5ppp/1pp5/p2p1PPP/2kP4/K7/1P6/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2020.01.08"]
+[UTCTime "01:44:49"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ At first sight, white is down 2 pawns and will be about to lose the d4 pawn. However, in this position, white has a brilliant resource that can win him the game. In your games, you should try to create the situation (drawn with the blue circles). } { [%csl Bg5,Bh5,Bh7,Bg7,Bf7,Bf5][%cal Gg5g6] } 1. g6 { Breaking through! Black must recapture. } { [%cal Gg6f7,Gg6h7] } 1... fxg6 2. h6 { Deflecting black's g7 pawn away from the f6 square. Also threatening to take on g7 and promote to a queen. } { [%cal Gh6g7] } 2... gxh6 3. f6 { The black king is way too far and white will promote very soon. } { [%csl Gf8,Rc4][%cal Bf6f7,Bf7f8] } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🏁 Rook Endgames - Lucena Position"]
+[Date "2020.01.11"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🏁 Rook Endgames - Lucena Position"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/L3kJsOWv"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[FEN "1K6/1P2k3/8/8/8/r7/8/3R4 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2020.01.11"]
+[UTCTime "23:38:45"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ The idea here is to build a bridge for the white king to take shelter. Use a hint if you are incertain of what to play. } 1. Rd4 { Well done. } 1... Ke8 { Time to execute the plan! } 2. Kc7 Rc3+ { Keep marching! } 3. Kb6 Rb3+ 4. Kc6 Rc3+ 5. Kb5 Rb3+ 6. Rb4 { Congratulations! Now you have blocked the black rook and will promote your pawn very soon. This rook blocking technique is more commonly known as "The Bridge". Now you learned how to win the famous Lucena position. } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🏁 Rook Endgames - Philidor Position"]
+[Date "2020.01.12"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🏁 Rook Endgames - Philidor Position"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/IiLVGNBy"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[FEN "4k3/R7/8/3KP1r1/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2020.01.12"]
+[UTCTime "00:00:07"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ Easy win here, White to play and win. } 1. Kd6 Rg1 2. Ra8+ { Kicking out the black king. } 2... Kf7 3. e6+ { Advancing with check } 3... Kf6 4. Rf8+ Kg7 5. e7 { Forcing promotion next move, all black can do is to give some spite checks. } 5... Rd1+ 6. Kc5 Rc1+ 7. Kd4 Rd1+ 8. Kc3 Rc1+ 9. Kd2 { White zigzags onto the black rook and it is forced to move, following with e8=Q. } *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🏁 Queen Endgames - The Lone Pawn"]
+[Date "2020.01.24"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🏁 Queen Endgames - The Lone Pawn"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/bfKr75kR"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[FEN "8/8/1K6/8/8/3Q4/6p1/6k1 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2020.01.24"]
+[UTCTime "01:21:55"]
+[Orientation "white"]
+
+{ [%anno "FM chessmagic24", chessmagic24] The idea here is to advance the white king towards the pawn. The Black pawn must be prevented from advancing so that White can advance his own king. This method only works for pawns on b, d, e and g-files. If the pawn is on one of the other files, other methods are used. } 1. Kc5 Kh2 { [%anno "FM chessmagic24", chessmagic24] There are many, many winning variations here, but only some will be shown. } 2. Qe2 { [%anno "FM chessmagic24", chessmagic24] Pinning the Black pawn, not allowing it to advance. } { [%cal Ge2h2] } 2... Kh3 (2... Kg3 3. Qe1+ Kh2 (3... Kh3 4. Qg1 { [%anno "FM chessmagic24", chessmagic24] This is a very important technique to win these types of endgames: simply put the Queen in front of the pawn and Black has no way of kicking the Queen out. White can therefore safely advance his own king towards the pawn. Example: } 4... Kg3 5. Kd4 Kh3 6. Ke3 Kg3 7. Ke2 Kh3 8. Kf2 Kh4 9. Qxg2) 4. Qh4+ Kg1 5. Kd4 { [%anno "FM chessmagic24", chessmagic24] ...going back to the main line. }) 3. Qf2 { [%anno "FM chessmagic24", chessmagic24] Forcing the Black King Back to h2. } 3... Kh2 { [%cal Gf2h2] } 4. Kd4 { [%anno "FM chessmagic24", chessmagic24] The g2-pawn was pinned, so White advanced his king. } 4... Kh1 5. Qh4+ Kg1 6. Ke3 { [%anno "FM chessmagic24", chessmagic24] Advancing the king, again, when the Black pawn could not promote. } 6... Kf1 { [%anno "FM chessmagic24", chessmagic24] A forced move. } 7. Qf2# *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: 🏁 Rook Endgames - The Passive Rook"]
+[Date "2020.02.01"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "🏁 Rook Endgames - The Passive Rook"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/DwIDLBYX"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[FEN "R7/P4k2/8/8/8/r7/6K1/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2020.02.01"]
+[UTCTime "01:23:16"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ In this chapter, we're going to look at a common rook endgame idea where both sides have a Rook, but one side has a pawn on the 7th-rank and their Rook is passive, or "trapped", in front of the pawn.
+
+If Black's King is on any of the red squares when it's White to move, this position is a draw.
+
+With Black's King on b6 or b7, Black will simply capture the pawn on the next move.
+
+With Black's King on c6 or c7, Black will play Kb7 on the next move and be able to either capture the pawn or occupy the promotion square by playing Ka8.
+
+With Black's King on a1, a2, or a6, it's impossible for White to move their Rook away from the promotion square with tempo as no checks are available. White either has to move their Rook and lose the pawn, or move their King. The White King has nowhere to hide, so black can just check White forever.
+
+If the black King is on any square other than the red squares, it is a win for White.
+
+With Black's king on d7, e7 or f7, White can play Rh8. Black can't respond with Rxa7 due to Rh7+, winning the rook on a7. The best Black can do is to delay the eventual loss.
+
+With Black's King on any other square not mentioned, White can move their Rook away from the promotion square with a check and promote their pawn on the next move.
+
+*Special thanks to the practice mode in lichess.org for the information I will display on these chapters. } { [%cal Ga8h8] } 1. Rh8 { We are now threatening to promote. However, Black can't play Rxa7 due to Rh7+, winning the rook on a7. The best Black can do is to delay the eventual loss. } 1... Ra2+ { [%cal Gg2f3] } 2. Kf3 Ra3+ { [%cal Gf3e4] } 3. Ke4 Ra4+ { [%cal Ge4d5] } 4. Kd5 Ra5+ { [%cal Gd5c6] } 5. Kc6 Ra6+ { [%cal Gc6b7] } 6. Kb7 { We are now threatening a8=Q, so Black has to give up their Rook. } 6... Rxa7+ { [%cal Gb7a7] } 7. Kxa7 *
+
+
+[Event "🎯Study Plan🎯 - Road to Mastery: ⛳Credits"]
+[Date "2020.02.01"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "🎯Study Plan🎯 - Road to Mastery"]
+[ChapterName "⛳Credits"]
+[ChapterURL "https://lichess.org/study/1POKgJWJ/oxq4BKPM"]
+[Annotator "https://lichess.org/@/MagicalzDragonz"]
+[UTCDate "2020.02.01"]
+[UTCTime "01:23:36"]
+[Orientation "white"]
+
+{ Special thanks to @PureEssence and the lichess practice site for the information that I used in this study. } *
+
+

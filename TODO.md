@@ -5,13 +5,6 @@
 - La imagen `img/blunder.png` parece el emoji de Apple, que tiene derechos de autor, y la app es pública. Cambiarla por una de licencia libre (por ejemplo, la de Google Noto).
 - Basta con sustituir ese archivo, con el mismo nombre, y quitar el aviso de `CREDITS.md`, `HANDOFF.md` y el comentario de `JM` en `index.html`.
 
-## Arreglar los PGN de Lichess
-
-Que los estudios y archivos PGN de Lichess se importen bien.
-
-- Estudio entero cuando el autor apagó la descarga: hoy solo entra capítulo a capítulo.
-- Probar con estudios reales, también con posiciones hechas a mano.
-
 ## Aperturas ya hechas
 
 Mirar cómo añadir a la aplicación aperturas ya hechas.
@@ -47,12 +40,6 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida. Los puzles ya existen (Ap
 El dueño todavía tiene que pensar si merece la pena. No hacerlo sin preguntar.
 
 Idea: te dice que en esa posición hiciste una jugada mala, sin decirte cuál, y tienes que encontrar una buena.
-
-## Por decidir: comprobar los PGN exportados en Lichess
-
-Al dueño ahora no le importa exportar. No hacerlo sin preguntar.
-
-- Probar que un PGN exportado desde la app se abre bien en Lichess.
 
 ## Clanker Ideas
 

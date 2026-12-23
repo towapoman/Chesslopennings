@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     p.mouse.move(a['x']+h,a['y']+h);p.mouse.down();p.mouse.move(z['x']+h,z['y']+h+4,steps=5);ok(seen('.pc:not(.viCol .pc,#viBoard .pc)')==0,'dragging: none seen');p.mouse.move(z['x']+h,z['y']+h);p.mouse.up();p.wait_for_timeout(350)
     ok(n('#board [data-s=d5] .bP')==1,'dragging moves');tap('e4');tap('d5');ok(seen('.capr i')>=1,'the captured piece is shown');shot('board')
     ok(seen('.viCol .pc')==2,'Vision: the colours are shown')
-    ok(p.evaluate("()=>{const d=document.createElement('div');d.className='pPick';d.innerHTML='<div><button class=wQ></button></div>';document.body.append(d);const v=getComputedStyle(d.querySelector('button')).backgroundImage!=='none';d.remove();return v}"),'promotion: the choice is shown')
+    ok(p.evaluate("()=>{const d=document.createElement('div');d.className='pPick';d.innerHTML='<div><button><i class=wQ></i></button></div>';document.body.append(d);const v=getComputedStyle(d.querySelector('i')).backgroundImage!=='none';d.remove();return v}"),'promotion: the choice is shown')
     p.evaluate("()=>document.querySelector('#pcs [data-p=cburnett]').click()");ok(seen('#board .pc')==n('#board .pc')>0,'back to Classic')
     home();p.click('#landLinks button');p.wait_for_timeout(1500);p.go_back();p.wait_for_timeout(1500);k=seen('#landBoard i');ok(k>=30,f'menu, back from the board: the pieces with Classic {k}')
     p.evaluate("()=>document.querySelector('#pcs [data-p=blind]').click()");ok(n('#landBoard i.wK')==1 and seen('#landBoard i')==0,'and none with Blind');shot('menu')

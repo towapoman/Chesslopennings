@@ -82,7 +82,6 @@ r("function jmGame(){if(!GRV.on||","function jmGame(){if(!REP.on&&!(EP.mk&&engSt
 r("$('#pzANxt').hidden=!a;","$('#pzANxt').hidden=!a;$('#pzEngB').hidden=!a;")
 r("  function peGo(){peInit();","  window.pzEngGo=()=>{if(PZ.an)peGo();};\n  function peGo(){if(PZ.an&&(engUI(),document.body.classList.contains('noEln')&&document.body.classList.contains('noEbar'))){peStop();PE.fen='';PE.lines=[];peDraw();return;}peInit();")
 # Back and Esc
-r("      if(v('#cropOv'))return tap('#cropNo');\n      if(v('#dxOv'))","      if(engShut())return stay();\n      if(v('#cropOv'))return tap('#cropNo');\n      if(v('#dxOv'))")
-r("  if(v('#gearMenu'))return tap('#gear');\n  if(v('#gmOv'))","  if(engShut())return did();\n  if(v('#gearMenu'))return tap('#gear');\n  if(v('#gmOv'))")
+r("function topBack(){\n","function topBack(){\n  if(engShut())return true;\n")
 r("Object.assign(D,{'Appearance':'Apariencia',","Object.assign(D,{'Move marks':'Marcas de las jugadas','Appearance':'Apariencia',")
 open(p,'w',encoding='utf8',newline='').write(s.replace('\n','\r\n') if cr else s)

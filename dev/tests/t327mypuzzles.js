@@ -8,15 +8,23 @@ const home=async()=>{await p.goto('about:blank');await p.goto(`http://localhost:
 await home();
 /* a report by hand: j = kinds, best = {ply: move}, ev = {position: centipawns} */
 await p.evaluate(()=>{
-  const rep=(san,j,best,ev)=>{const c=x=>String.fromCharCode(48+'abcdefgh'.indexOf(x[0])+8*(x[1]-1));return {v:2,j,k:j.replace(/\./g,'g'),ph:[san.length,san.length],op:[80,80],mi:null,en:null,
+  const n36=v=>Math.round((v+1000)*1295/2000).toString(36).padStart(2,'0');
+  /* a = {ply of a mistake: value without the best move, null = not known}; if not given, that of the move played */
+  const rep=(san,j,best,ev,a={})=>{const c=x=>String.fromCharCode(48+'abcdefgh'.indexOf(x[0])+8*(x[1]-1));return {v:2,j,k:j.replace(/\./g,'g'),ph:[san.length,san.length],op:[80,80],mi:null,en:null,a:[...j].map((x,i)=>/[mb]/.test(x)?a[i]===null?'  ':n36(a[i]??ev[i+1]??30):'').join(''),
     b:Array.from({length:san.length+1},(_,i)=>best[i]?c(best[i])+c(best[i].slice(2)):'  ').join(''),s:Array.from({length:san.length+1},(_,i)=>Math.round(((ev[i]??30)+1000)*1295/2000).toString(36).padStart(2,'0')).join('')};};
   const S=['e4','e5','Nf3','Nc6','Bc4','Nd4','Nxe5','Qg5','Nxf7','Qxg2'];
   const g=(id,t,o)=>({id,t,src:'direct',san:S,w:'Yo',b:'Rival <b>',res:'0-1',col:'w',acc:[50,90],...o});
   const a=[
     g('g1',5000,{rep:rep(S,'......b.b.',{6:'f3d4',8:'c4f7'},{6:60,7:-120,8:-120,9:-600,10:-700})}),
     g('g2',4000,{rep:rep(S,'......b...',{6:'f3d4'},{6:60,7:-120})}),                       /* the same position again */
-    g('g3',3000,{san:['e4','e5','Qh5','Nf6','a3','d6'],rep:rep(['e4','e5','Qh5','Nf6','a3','d6'],'..i.b.',{2:'g1f3',4:'h5e5'},{2:30,4:80,5:-500})}), /* the inaccuracy does not count */
+    g('g3',3000,{san:['e4','e5','Qh5','Nf6','a3','d6'],rep:rep(['e4','e5','Qh5','Nf6','a3','d6'],'..i.b.',{2:'g1f3',4:'h5e5'},{2:30,4:80,5:-500},{4:null})}), /* the inaccuracy does not count */
     g('g4',2000,{san:['d4','d5','c4','a6','Nc3','a5'],rep:rep(['d4','d5','c4','a6','Nc3','a5'],'...m.m',{3:'e7e6',5:'g8f6'},{3:20,4:140,5:900,6:1000}),col:'b',w:'Otro',b:'Yo'}), /* the second one: already lost */
+    /* mistakes that do not make a good puzzle */
+    g('n1',1900,{san:['d4','d5','Nc3','Nf6','a3','a6'],rep:rep(['d4','d5','Nc3','Nf6','a3','a6'],'....m.',{4:'c1f4'},{4:60,5:-60},{4:40})}), /* several good moves */
+    g('n2',1800,{san:['c4','e5','Nc3','Nf6','a3','a6'],rep:rep(['c4','e5','Nc3','Nf6','a3','a6'],'....m.',{4:'g1f3'},{4:900,5:450})}),          /* still winning */
+    g('n3',1700,{san:['e4','d5','exd5','a6'],col:'b',rep:rep(['e4','d5','exd5','a6'],'...m',{3:'d8d5'},{3:20,4:250})}),                        /* only taking back */
+    g('n4',1600,{san:['f4','d5','Nf3','c5','a3','a6'],rep:rep(['f4','d5','Nf3','c5','a3','a6'],'....m.',{4:'e2e3'},{4:-256,5:-600})}),          /* lost anyway */
+    g('n5',1500,{san:['e4','e5','Qh5','Nc6','Qxf7+'],col:'w',rep:rep(['e4','e5','Qh5','Nc6','Qxf7+'],'....b',{4:'g1f3'},{4:30,5:-900},{4:20})}), /* several good moves */
     g('g5',1000,{san:['d4','d5'],acc:undefined}),
     {id:'g6',t:500,src:'import',san:S,w:'A',b:'B',rep:rep(S,'......b...',{6:'f3d4'},{})},      /* not mine */
     g('g7',400,{rep:{v:2,j:'mb'}}),g('g8',300,{rep:{v:2,j:'..b...',b:'zzzzzzzzzzzzzz',s:'zz'},san:['e4','xx']})];
@@ -68,7 +76,7 @@ await p.evaluate(()=>{localStorage.setItem('ot.myPz','{"a":1}');});await home();
 await p.evaluate(()=>{localStorage.setItem('ot.games','[]');});await home();await learn();ok(/No puzzles from your games yet|Aún no hay puzles de tus partidas/.test(await card()),'without games');
 /* many games: time */
 await p.evaluate(()=>{const S='e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1 Bf8 Ng3 g6 a4 c5 d5 c4 Bg5 h6 Be3 Nc5 Qd2 h5 Bg5 Be7 Bh6 Nh7 Rf1 Bf8 Bxf8 Rxf8'.split(' '),n=S.length;
-  localStorage.setItem('ot.games',JSON.stringify(Array.from({length:300},(_,i)=>({id:'m'+i,t:9e5-i,src:'direct',san:S,w:'Yo',b:'R',col:'w',res:'*',acc:[1,1],rep:{v:2,j:'.'.repeat(n-2-i%9*2)+'b'+'.'.repeat(1+i%9*2),b:'67'.repeat(n+1),s:'i0'.repeat(n+1),k:'g'.repeat(n)}}))));});
+  localStorage.setItem('ot.games',JSON.stringify(Array.from({length:300},(_,i)=>({id:'m'+i,t:9e5-i,src:'direct',san:S,w:'Yo',b:'R',col:'w',res:'*',acc:[1,1],rep:{v:2,a:'  ',j:'.'.repeat(n-2-i%9*2)+'b'+'.'.repeat(1+i%9*2),b:'67'.repeat(n+1),s:'i0'.repeat(n+1),k:'g'.repeat(n)}}))));});
 await home();const T0=Date.now();await learn();await p.waitForFunction(()=>/\d|No puz|Aún/.test(document.querySelector('[data-action=mine] small').textContent),null,{timeout:60000});console.log('     300 games: '+(Date.now()-T0)+' ms');
 await home();await learn();const T1=Date.now();await p.click('[data-action=mine]');await p.waitForFunction(()=>!document.querySelector('#pzOv').hidden);const T2=Date.now()-T1;ok(T2<2500,'the first one opens without waiting for them all: '+T2+' ms');await w(5000);await p.click('#pzNext');await w(1000);ok(await p.evaluate(()=>!document.querySelector('#pzOv').hidden),'and the rest join it');
 ok(!er.length,'no errors '+er);console.log('FAILS',F);await b.close();process.exit(F?1:0);})().catch(e=>{console.log('CRASH',e.message.slice(0,500));process.exit(1);});

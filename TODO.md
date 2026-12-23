@@ -16,12 +16,6 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 - En la revisión de una partida (y al acabarla), ver dónde fallaste en la apertura.
 - Un botón para practicarla: el rival te hace las mismas jugadas que en esa partida y tú tienes que responder bien esta vez.
 
-## Puzles de mis partidas: elegir bien las jugadas
-
-Solo apuntado: no hacerlo hasta que el dueño lo pida. Los puzles ya existen (Aprender, "Puzles de mis partidas"); falta que sean mejores.
-
-- Filtrar de forma inteligente: fuera las jugadas tontas, dentro solo las posiciones interesantes, de las que se aprende. Hoy entran todos los errores y errores graves; solo se quitan los de partidas que ya estaban perdidas (`myGame`).
-
 ## Volver a la partida después de probar una variante
 
 - Si estás revisando una partida (o algo parecido) y haces una variante, una manera fácil de volver de un toque al punto donde la empezaste y seguir con la partida, sin tener que ir para atrás y luego para adelante.

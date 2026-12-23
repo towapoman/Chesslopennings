@@ -41,6 +41,17 @@ await next();await mv('h5g6');await judged();ok(/Not the move|No es/.test(await 
 await next();ok(await p.evaluate(()=>document.querySelector('#pzBoard').firstElementChild.dataset.s==='h1'),'Black at the bottom');await mv('c7c6');await judged();t=await msg();ok(/(Good move! The best was|¡Buena jugada! La mejor era) e6/.test(t),'another good move counts: '+t);ok(await done()===2,'and is saved');await shot('good');
 ok(await snap()===was,'rating, history, seen and games untouched');
 await p.click('#pzMyGo');await w(900);ok(await p.evaluate(()=>document.body.classList.contains('grv')&&document.querySelector('#pzOv').hidden&&!!document.querySelector('#board>[data-s=a6] .bP')&&!document.querySelector('#board>[data-s=c3] .wN')),'View game: that game, at that move');await shot('game');
+/* and back to the same puzzle: the button, the arrow, the phone's Back; also from the board and from the mistakes */
+const pz=()=>p.evaluate(()=>[document.querySelector('#pzOv').hidden,document.querySelector('#pzMsg').textContent,document.querySelector('#pzInfo').textContent,[...document.querySelectorAll('#pzBoard [data-s]')].map(e=>e.dataset.s+(e.querySelector('[class]')?.className||'')).join()].join('|'));
+const inGame=()=>p.evaluate(()=>document.body.classList.contains('grv')&&document.querySelector('#pzOv').hidden);
+ok(/^(Back to puzzle|Volver al puzle)$/.test(await p.innerText('#grvZ')),'the button is there');ok(await p.evaluate(()=>[...document.querySelectorAll('#grvB button')].every(b=>b.hidden||!b.offsetWidth||b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1&&b.getBoundingClientRect().right<=innerWidth)),'the buttons fit');
+await p.click('#grvZ');await w(700);const p1=await pz();ok(/^false/.test(p1)&&/e6/.test(p1)&&/Otro/.test(p1),'button: the same puzzle, solved as it was');await shot('back');
+await p.click('#pzMyGo');await w(700);await p.click('#grvX');await w(700);ok(await pz()===p1,'arrow: the same');
+await p.click('#pzMyGo');await w(700);await p.evaluate(()=>history.back());await w(900);ok(await pz()===p1,"the phone's Back: the same");
+await p.click('#pzMyGo');await w(700);await p.click('#grvO');await w(400);await p.evaluate(()=>grvBack());await w(400);ok(await inGame()&&await p.isVisible('#grvZ'),'from the board, back in the review: still there');
+await p.click('#grvE');await w(500);ok(!await p.isVisible('#grvZ'),'hidden while going through the mistakes');await p.click('#grvX');await w(500);ok(await inGame(),'arrow: first to the review');await p.click('#grvX');await w(700);ok(await pz()===p1,'then to the puzzle');
+await p.click('#pzMyGo');await w(700);await learn();await p.evaluate(()=>document.querySelector('#appNav [data-tab=home]').click());await w(500);await p.click('.grvGo:visible');await w(600);ok(await inGame()&&!await p.isVisible('#grvZ'),'left through the menu and opened from the board: no button');
+await learn();await p.click('[data-action=mine]');await w(1100);ok(await p.evaluate(()=>!document.querySelector('#pzOv').hidden),'puzzles open as always');await p.click('#pzClose');await w(400);
 await learn();ok(/· 2 /.test(await card()),'two left: '+(await card()).replace(/\n/g,' | '));
 /* closing while the engine is checking */
 await p.click('[data-action=mine]');await w(1100);await mv('d2d3');await p.click('#pzClose');await w(400);await p.click('[data-action=mine]');await w(1100);ok(await p.evaluate(()=>!document.querySelector('#pzOv').hidden&&!!document.querySelector('#pzBoard [data-s=d2] .wP')),'closed while checking: it opens again');

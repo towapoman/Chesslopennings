@@ -1,0 +1,26 @@
+// a tap on the board clears the highlighted squares and arrows as a click does; making a move by tap or drag does not. node t331tapclear.js <port> pc|phone|land
+const {chromium,devices}=require('playwright');(async()=>{const [,,port='8811',m='phone']=process.argv,b=await chromium.launch();let F=0;const ok=(v,t)=>{console.log((v?'ok   ':'FAIL ')+t);if(!v)F++;};
+const c=await b.newContext({...(m==='pc'?{viewport:{width:1366,height:768},hasTouch:true}:devices[m==='land'?'Pixel 5 landscape':'Pixel 5']),serviceWorkers:'block'});
+const S='e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#'.split(' '),G={id:'d:1',t:Date.now(),src:'direct',w:'Ana',b:'Beto',col:'w',res:'0-1',why:'Mate',tc:'10+0',san:S};
+await c.addInitScript(g=>{if(!localStorage.getItem('ot.games'))localStorage.setItem('ot.games',g);},JSON.stringify([G]));
+const p=await c.newPage(),er=[];p.setDefaultTimeout(9000);p.on('pageerror',e=>er.push(e.message));
+await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(1200);await p.evaluate(()=>{const l=document.querySelector('#landing');if(l.open)l.close();});await p.waitForTimeout(400);
+const at=async s=>{const r=await p.locator('#board').boundingBox(),w=await p.evaluate(()=>document.querySelector('#board .sq').dataset.s[0]==='a'),x='abcdefgh'.indexOf(s[0]),y=8-s[1];return [r.x+((w?x:7-x)+.5)*r.width/8,r.y+((w?y:7-y)+.5)*r.height/8];};
+const tap=async s=>{await p.touchscreen.tap(...await at(s));await p.waitForTimeout(250);};
+const mark=async()=>{await p.mouse.move(...await at('d5'));await p.mouse.down({button:'right'});await p.mouse.up({button:'right'});await p.mouse.move(...await at('a6'));await p.mouse.down({button:'right'});await p.mouse.move(...await at('c6'),{steps:4});await p.mouse.up({button:'right'});await p.waitForTimeout(150);};
+const n=()=>p.evaluate(()=>document.querySelectorAll('#board [class*="mk-"]').length+document.querySelectorAll('#mkG>g').length);
+const saved=()=>p.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('ot.marks')||'{}')).join());
+const ply=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('ot.pos.v1')||'{}').ply||0);
+await mark();ok(await n()===2,'square and arrow drawn');
+await tap('e5');ok(await n()===0&&await saved()==='','tap on an empty square clears both');
+await mark();await tap('e8');ok(await n()===0,"tap on the rival's piece clears");
+await mark();await p.mouse.click(...await at('e5'));await p.waitForTimeout(150);ok(await n()===0,'click still clears');
+await mark();await tap('e2');ok(await n()===2,'tap on my piece keeps them');
+await tap('e4');ok(await ply()===1&&await saved()==='-','move by taps: played, drawings kept in that position');
+await p.click('#bBack');await p.waitForTimeout(400);ok(await n()===2,'going back shows them again');
+const cd=await c.newCDPSession(p),T=async(t,s)=>{const [x,y]=s?await at(s):[];await cd.send('Input.dispatchTouchEvent',{type:t,touchPoints:s?[{x,y}]:[]});};
+await T('touchStart','d2');await T('touchMove','d3');await T('touchMove','d4');await T('touchEnd');await p.waitForTimeout(400);
+ok(await ply()===1&&/(^|,)-(,|$)/.test(await saved()),'move by finger drag: played, drawings kept');
+await p.evaluate(()=>{document.querySelector('#prGm').click();document.querySelector('[data-gi]').click();});await p.waitForTimeout(900);
+await mark();const k=await n();await tap('h5');ok(k===2&&await n()===0,'finished game: tap clears');
+ok(!er.length,'no errors '+er.join(' | '));console.log('FAILS '+F);await b.close();process.exit(F?1:0);})();

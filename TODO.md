@@ -48,7 +48,6 @@ Idea: te dice que en esa posición hiciste una jugada mala, sin decirte cuál, y
 Ideas de la IA, **no del dueño**. Si el dueño pregunta qué hay en el to-do, se dicen aparte y con este nombre, "Clanker Ideas", nunca como cosas que añadió él. No hacer ninguna sin que la pida. Si pide una, se quita de aquí.
 
 - **Repasar hoy**: un botón que elige las líneas que toca repasar (las falladas vuelven pronto, las dominadas cada vez menos).
-- **Huecos en tu árbol**: marcar la respuesta más popular del rival para la que aún no tienes línea.
 - **Entrenar aperturas desde Aprender**: hoy ahí casi todo son puzles.
 - **La pista del Árbol** ("Toca… Mantén…") desaparece después de usarla un par de veces.
 - **Aviso de memoria llena**: el navegador da poco espacio a la app; si se llena, las partidas y análisis nuevos dejan de guardarse sin avisar. (Explicada al dueño; falta que diga si la quiere.)

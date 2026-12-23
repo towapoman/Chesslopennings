@@ -48,6 +48,12 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 - Si al repasar errores te mueves a mano por la partida (con las flechas) y llegas a otro error, "Mejor jugada" te lleva de vuelta al error por el que ibas en orden (por ejemplo, el primero).
 - Tiene que enseñar la mejor jugada de la posición donde estás, sin moverte a otro sitio.
 
+## Por decidir: guardar premoves desde Analizar, en las partidas diarias
+
+El dueño todavía tiene que pensar si lo quiere. No hacerlo sin preguntar.
+
+- Poder añadir premoves mientras analizas una partida diaria, además de en la sección Premoves (que se queda). Hoy solo se pueden guardar desde esa sección.
+
 ## Que todos los chats respondan con mega resúmenes
 
 No es de la app: es para los agentes (los "clankers").

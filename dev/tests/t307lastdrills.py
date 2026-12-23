@@ -81,7 +81,7 @@ with sync_playwright() as p:
     pg.click("#learn .dsRow")
     pg.wait_for_timeout(300)
     t = pg.inner_text("#learnContent")
-    exp("Drill again" in t and "Show in tree" in t and "Ruy Lopez" in t, "set page", t[:120].replace("\n", " "))
+    exp("Practice again" in t and "Show in tree" in t and "Ruy Lopez" in t, "set page", t[:120].replace("\n", " "))
     exp(pg.locator("#learnContent .dhR").count() == 0 and pg.locator("#learnContent .dsHead .dsAct button").count() == 2, "no line list, buttons in the top box")
     if MODE == "pc":
         bx = pg.evaluate("()=>{const h=document.querySelector('.dsHead').getBoundingClientRect(),a=document.querySelector('.dsHead .dsAct').getBoundingClientRect(),t=document.querySelector('.dsHead b').getBoundingClientRect();return {right:a.left>t.right,h:document.querySelector('.dsAct button').offsetHeight}}")
@@ -95,7 +95,7 @@ with sync_playwright() as p:
     wside = sum(1 for l in LINES if l["id"] in (sets[0]["ids"] if sets else []) and l["side"] == "w")
     info = pg.evaluate("()=>({vis:!document.querySelector('#treeOv').hidden,over:document.querySelector('#treeOv').classList.contains('overLearn'),go:document.querySelector('#trGo').textContent,top:document.elementFromPoint(innerWidth/2,innerHeight/2).closest('#treeOv')!==null})")
     exp(info["vis"] and info["over"] and info["top"], "tree on top", json.dumps(info))
-    exp(info["go"] == f"Drill selected ({wside})", "lines picked on tree", info["go"])
+    exp(info["go"] == f"Practice selected ({wside})", "lines picked on tree", info["go"])
     pg.screenshot(path=os.path.join(OUT, f"{MODE}-tree.png"))
     pg.go_back()
     pg.wait_for_timeout(600)

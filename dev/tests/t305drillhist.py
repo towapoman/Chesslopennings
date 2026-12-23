@@ -87,7 +87,7 @@ with sync_playwright() as p:
     page.click("#learn [data-action=drills]")
     page.wait_for_timeout(300)
     t = page.inner_text("#learnContent")
-    exp("Ruy Lopez" in t and "lines drilled" in t, "page one drill")
+    exp("Ruy Lopez" in t and "lines practiced" in t, "page one drill")
 
     # 3) seeded data
     page.evaluate("(a)=>localStorage.setItem('ot.drills',JSON.stringify(a))", seed())
@@ -96,7 +96,7 @@ with sync_playwright() as p:
     page.click("#learn [data-action=drills]")
     page.wait_for_timeout(400)
     t = page.inner_text("#learnContent")
-    exp("Arch-enemy" in t and "Last drills" in t, "seeded stats")
+    exp("Arch-enemy" in t and "Last practices" in t, "seeded stats")
     over = page.evaluate("()=>document.querySelector('#learn').scrollWidth>document.querySelector('#learn').clientWidth+1")
     exp(not over, "no sideways scroll")
     page.screenshot(path=os.path.join(OUT, f"{MODE}-top.png"))

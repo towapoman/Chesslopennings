@@ -81,7 +81,7 @@ with sync_playwright() as p:
         exp(where() == "History", how + ": puzzle -> History", where())
         pg.click("#learnContent [data-action=drills]")
         pg.wait_for_timeout(300)
-        exp(where() == "Drill history" and "lines drilled" in pg.inner_text("#learnContent"), how + ": drill history opens")
+        exp(where() == "Practice history" and "lines practiced" in pg.inner_text("#learnContent"), how + ": drill history opens")
         back(how)
         exp(where() == "History", how + ": drill history -> History", where())
         back(how)

@@ -41,7 +41,7 @@ with sync_playwright() as p:
     pg.click("#learn [data-action=drills]")
     pg.wait_for_timeout(400)
     t = pg.inner_text("#learn .dhOp")
-    exp("2/10 clean · 20%" in t, "2 of 10 lines clean", t.replace("\n", " "))
+    exp("2/10 no mistakes · 20%" in t, "2 of 10 lines clean", t.replace("\n", " "))
     w = pg.evaluate("()=>[...document.querySelectorAll('#learn .dhOp u i')].map(i=>i.style.width)")
     exp(w == ["30%", "20%"], "bars: drilled 30%, clean 20%", str(w))
     el = pg.locator("#learn .dhOp").first

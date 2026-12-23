@@ -41,7 +41,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(400)
 
     def acts():
-        return pg.evaluate("()=>[...document.querySelectorAll('#learnContent .lc')].map(e=>e.dataset.action).filter(a=>a!=='run')")
+        return pg.evaluate("()=>[...document.querySelectorAll('#learnContent .lc')].map(e=>e.dataset.action).filter(a=>a!=='run'&&a!=='mine')")
 
     def where():
         return pg.evaluate("()=>{const v=q=>!document.querySelector(q).hidden;return v('#pzHist')?'list':v('#pzOv')?'puzzle':v('#learn')?document.querySelector('#learnTitle').textContent:'out'}")

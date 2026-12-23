@@ -48,6 +48,13 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 - Si al repasar errores te mueves a mano por la partida (con las flechas) y llegas a otro error, "Mejor jugada" te lleva de vuelta al error por el que ibas en orden (por ejemplo, el primero).
 - Tiene que enseñar la mejor jugada de la posición donde estás, sin moverte a otro sitio.
 
+## Que todos los chats respondan con mega resúmenes
+
+No es de la app: es para los agentes (los "clankers").
+
+- Que todos los agentes, en todos los chats, respondan por defecto con un resumen muy corto, para no tener que leer nada más.
+- Sitio probable: las instrucciones globales de cada agente (`~/.claude/CLAUDE.md` y `~/.codex/AGENTS.md`), para que valga en todos los proyectos.
+
 ## Por decidir: repasar errores sin decirte qué jugada hiciste
 
 El dueño todavía tiene que pensar si merece la pena. No hacerlo sin preguntar.

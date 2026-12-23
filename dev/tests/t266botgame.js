@@ -9,7 +9,7 @@ const mv=async(a,z)=>{for(const s of [a,z]){const r=await p.evaluate(s=>{const e
 const inG=()=>p.evaluate(()=>!document.querySelector('#onOv').hidden&&document.querySelector('#onOv').classList.contains('inGame'));
 const play=async()=>{await p.evaluate(()=>{const l=document.querySelector('#landing');if(l.open)document.querySelector('#landBoard').click();});await p.waitForTimeout(900);await p.evaluate(()=>[...document.querySelectorAll('#appNav button')].find(x=>/Jugar/.test(x.textContent)).click());await p.waitForTimeout(300);await p.click('#botB');await p.waitForTimeout(200);};
 await go();await play();await p.click('[data-lv="2"]');await shot('setup');await p.click('#botNew');await p.waitForTimeout(500);
-ok(await inG(),'game screen');ok(/Computadora 2/.test(await p.innerText('#onTop')),'the computer on top: '+(await p.innerText('#onTop')).replace(/\s+/g,' '));
+ok(await inG(),'game screen');ok(/Ordenador 2/.test(await p.innerText('#onTop')),'the computer on top: '+(await p.innerText('#onTop')).replace(/\s+/g,' '));
 ok(await p.evaluate(()=>{const v=e=>e&&e.getBoundingClientRect().width>0;return !v(document.querySelector('.onCk'))&&!v(document.querySelector('#onChat'))&&!v(document.querySelector('#onDraw'));}),'no clock, no chat, no draw button');
 ok(!(await p.evaluate(()=>document.body.innerText.includes('NOTA VIEJA'))),'no note from the start position');
 await mv('a2','a3');await wait(2);await p.waitForTimeout(400);await shot('game');let r=await rec();ok(r.san[0]==='a3'&&r.san.length===2,'it answers: '+r.san);

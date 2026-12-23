@@ -1,4 +1,4 @@
-# The "Blind" piece set: no pieces on the boards, and everything still works. python t321blind.py <port> phone|pc [folder for shots]
+# The "Blindfold" piece set: no pieces on the boards, and everything still works. python t321blind.py <port> phone|pc [folder for shots]
 import sys
 from playwright.sync_api import sync_playwright
 port,m=sys.argv[1],sys.argv[2];out=sys.argv[3] if len(sys.argv)>3 else None;F=0
@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     shot=lambda k:out and p.screenshot(path=f'{out}/{m}_{k}.png')
     home();close();ok(seen('#board .pc')==32,'board: pieces before')
     p.click('#gear');p.click('#gTabs [data-g=b]');x=p.locator('#pcs [data-p=blind]');x.scroll_into_view_if_needed();x.click()
-    ok(x.inner_text().strip()==('Blind' if m=='pc' else 'A ciegas'),'its name');ok(x.evaluate("e=>e.scrollWidth<=e.clientWidth+1"),'the name fits')
+    ok(x.inner_text().strip()==('Blindfold' if m=='pc' else 'A ciegas'),'its name');ok(x.evaluate("e=>e.scrollWidth<=e.clientWidth+1"),'the name fits')
     ok(n('#board .pc')==32 and seen('#board .pc')==0,'board: none seen');shot('settings');p.keyboard.press('Escape')
     home();ok(seen('#landBoard i')==0,'menu after a reload: none seen');close();ok(seen('#board .pc')==0,'board after a reload: none seen')
     def tap(q):

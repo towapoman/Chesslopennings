@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     for n,kw in (('phone',pw.devices['Pixel 5']),('land',{'viewport':{'width':800,'height':360},'has_touch':True,'is_mobile':True}),('pc',PC)):
         seen=[];p=page(L(IT),kw,seen=seen);T=n+' ';tree(p);p.wait_for_selector('#trGapB')
         shot=lambda k:out and p.screenshot(path=f'{out}/{n}{k}.png')
-        ok(p.inner_text('#trGapB').split()[-2:]==['Huecos','(5)'] or 'Huecos (5)' in p.inner_text('#trGapB'),T+'button '+p.inner_text('#trGapB').replace('\n',' '))
+        ok(p.inner_text('#trGapB').split()[-2:]==['faltan','(5)'] or 'Jugadas que faltan (5)' in p.inner_text('#trGapB'),T+'button '+p.inner_text('#trGapB').replace('\n',' '))
         ok(p.locator('#trG .tgap').count()==5,T+'5 marks');shot(1)
         p.click('#trGapB');r=rows(p);shot(2)
         ok(r==[['6...Bb4+','51%'],['4...Bc5','50%'],['5...Bc5','49%'],['7...Be6','32%'],['6...a5','26%']],T+'list in order '+str(r))
@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     # another order of moves: 1.d4 Nf6 2.c4 e6 has a line through 1.c4; and the other colour, in English
     p=page(L(["d4 d5 c4 e6 Nc3","c4 e6 d4 Nf6 Nc3"])+L(["e4 c5 Nf3 d6"],'b'),PC,'en');tree(p,True);p.wait_for_selector('#trGapB');p.click('#trGapB');w=[x[0] for x in rows(p)]
     ok(w==['3...Bb4','3...Nf6'],'White tree '+str(w));p.keyboard.press('Escape');p.click('#trSides [data-side=b]');p.wait_for_selector('#trGapB');p.wait_for_timeout(400);p.click('#trGapB');k=[x[0] for x in rows(p)]
-    ok('1.d4' not in k and '3.d4' in k and p.inner_text('#trGapL .gpH b')=='Gaps','Black: the rest of the line only (1.e4 is the top move) '+str(k));p.context.close()
+    ok('1.d4' not in k and '3.d4' in k and p.inner_text('#trGapL .gpH b')=='Missing moves','Black: the rest of the line only (1.e4 is the top move) '+str(k));p.context.close()
     p=page(L(["d4 d5 c4 e6 Nc3 Nf6 Bg5","d4 Nf6 c4 e6 Nc3 Bb4 e3"]),PC);tree(p,True);p.wait_for_timeout(1500);p.evaluate("()=>document.querySelector('#trGapB').click()");k=[x[0] for x in rows(p)];ok('3...d5' not in k,'a reply that reaches a position of another line is no gap '+str(k));p.context.close()
     # 600 lines (12 first moves x 50 answers, then the same moves) on a slow phone: the tree never stops for long
     A=['a3','a4','b3','b4','c3','c4','g3','g4','h3','h4','d3','e3'];B=['a6','a5','b6','b5','c6','c5','g6','g5','h6','h5']

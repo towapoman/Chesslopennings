@@ -66,7 +66,7 @@ with sync_playwright() as p:
       for(const v of [{id:'AAAAA2',name:'Ana',code:'ABCDEF',tc:'10+5'},{t:'fr',id:'DDDDD2',name:'Dora'}]){self.dispatchEvent(new PushEvent('push',{data:JSON.stringify(v)}));await new Promise(r=>setTimeout(r,700));
         for(const n of await self.registration.getNotifications()){out.push([n.title,n.body,...n.actions.map(a=>a.title)].join(' | '));n.close();}}
       await c.put(k,new Response(was));return out;}''')
-    ck('texts in Spanish',r==['Ana te invita a jugar | 10+5 · Toca para entrar | Aceptar','Dora quiere ser tu amigo | Toca para responder'],r)
+    ck('texts in Spanish',r==['Ana te desafía a jugar | 10+5 · Toca para entrar | Aceptar','Dora quiere ser tu amigo | Toca para responder'],r)
     B=b.new_page();B.on('pageerror',lambda e:errs.append(str(e)));B.goto(U+'?p='+code)
     for i in range(20):
         B.wait_for_timeout(1000)

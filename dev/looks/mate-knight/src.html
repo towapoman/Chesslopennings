@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knight mate</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,"Segoe UI",sans-serif;background:#312e2b;color:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#board{position:relative;display:grid;grid-template-columns:repeat(8,1fr);width:min(94vw,calc(100vh - 150px),680px);aspect-ratio:1;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.sq{position:relative;background:#eeeed2}.sq.d{background:#769656}.sq.last{background:#f5f682}.sq.d.last{background:#b9ca43}
+.pc{position:absolute;inset:6%;background-size:100% 100%}
+.sq.chk::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ff2a2a 0,rgba(230,0,0,.6) 35%,transparent 72%)}
+.sq.chk .pc{transform:translate(-3%,6%) rotate(-88deg);transform-origin:50% 58%}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:none;cursor:pointer;touch-action:none}
+#bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px}
+.seg{display:flex;background:#262421;border-radius:9px;padding:3px}
+button{font:700 14px system-ui,"Segoe UI",sans-serif;min-height:40px;padding:0 14px;border:0;border-radius:7px;background:none;color:#c9c5c0;cursor:pointer}
+button:focus-visible{outline:2px solid #3d8ff0;outline-offset:1px}.on{background:#4a4642;color:#fff}#go{background:#81b64c;color:#fff;border-radius:9px;min-height:46px;padding:0 26px;font-size:16px}
+#sub{position:fixed;left:0;right:0;bottom:7%;text-align:center;font:italic 800 clamp(20px,4.2vmin,40px)/1.15 system-ui,'Segoe UI',sans-serif;color:#fff;-webkit-text-stroke:.24em #000;paint-order:stroke fill;pointer-events:none;display:none}
+#err{font-size:14px;color:#f3b0a0}
+/*PIECES*/
+</style></head><body>
+<div id="board" title="Play"></div>
+<div id="bar"><button id="go">Checkmate</button><div class="seg" id="md"><button data-m="0" class="on">Normal</button><button data-m="1">Manga</button></div><div class="seg" id="ex"><button data-e="0" class="on">Nd6#</button><button data-e="1">Nxf7#</button><button data-e="2">Nd3# (Black)</button></div><div class="seg"><button id="slow" aria-pressed="false">Slow</button><button id="snd" class="on" aria-pressed="true">Sound</button></div></div>
+<div id="err" role="status"></div><canvas id="gl"></canvas><div id="sub" aria-hidden="true"></div>
+<script>
+const HORSE={hi:'/*HI*/',lo:'/*LO*/'},VOICE=[/*VOICE*/],FONT='/*FONT*/';
+/*INK*/
+/*ENGINE*/
+/*SCENE*/
+/*SOUND*/
+const $=s=>document.querySelector(s),cvs=$('#gl');
+const EX=[{fen:'r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR',from:'e4',to:'d6',k:'e8'},{fen:'r5rk/pp3ppp/2pq3N/3p4/8/2P5/PP3PPP/4R1K1',from:'h6',to:'f7',k:'h8'},{fen:'r1b1k2r/ppppqppp/2n5/4n3/1PP2B2/5N2/1P1NPPPP/R2QKB1R',from:'e5',to:'d3',k:'e1',flip:1}];
+let ex=0,E3=null,IMG={},PR=1,Qv=1,slow=1,raf=0;const LT='#eeeed2',DK='#769656',LL='#f5f682',LD='#b9ca43';
+const xy=s=>{const m=S.flip?-1:1;return[(s.charCodeAt(0)-97-3.5)*m,(8-s[1]-3.5)*m];};
+function build(){const X=EX[ex],P={};X.fen.split('/').forEach((row,r)=>{let c=0;for(const ch of row)if(+ch)c+=+ch;else P['abcdefgh'[c++]+(8-r)]=(ch===ch.toUpperCase()?'w':'b')+ch.toUpperCase();});S={flip:X.flip||0};const me=P[X.from],cap=P[X.to];
+  Object.assign(S,{me,f:xy(X.from),g:xy(X.to),k:xy(X.k),kp:P[X.k],cap:cap?[cap,xy(X.to)]:null,pos:Object.entries(P).filter(([s])=>s!==X.from&&s!==X.to).map(([s,p])=>[p,xy(s)]),P,X});plan();S.nC=S.cf=null;dom(0);pictures();}
+const order=()=>{const a=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)a.push(S.flip?'hgfedcba'[c]+(r+1):'abcdefgh'[c]+(8-r));return a;};
+function dom(end){const P={...S.P},X=S.X;if(end){P[X.to]=P[X.from];delete P[X.from];}$('#board').innerHTML=order().map((s,i)=>`<div class="sq ${(i+(i>>3))%2?'d':''} ${end&&(s===X.from||s===X.to)?'last':''} ${end&&s===X.k?'chk':''}">${P[s]?`<div class="pc ${P[s]}"></div>`:''}</div>`).join('');}
+/* the board painted three times: before, with no pieces, and after */
+function pictures(){const n=2048,c8=n/8,X=S.X;for(const k of['start','empty','end']){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),P={...S.P};if(k==='end'){P[X.to]=P[X.from];delete P[X.from];}
+    order().forEach((s,i)=>{const C=i%8*c8,R=(i>>3)*c8,d=(i+(i>>3))%2,l=k==='end'&&(s===X.from||s===X.to);x.fillStyle=l?(d?LD:LL):d?DK:LT;x.fillRect(C,R,c8,c8);if(k==='end'&&s===X.k){const g=x.createRadialGradient(C+c8/2,R+c8/2,0,C+c8/2,R+c8/2,c8*.707);g.addColorStop(0,'#ff2a2a');g.addColorStop(.35,'rgba(230,0,0,.6)');g.addColorStop(.72,'rgba(230,0,0,0)');x.fillStyle=g;x.fillRect(C,R,c8,c8);}
+      if(k!=='empty'&&P[s]){const m=c8*.88;x.save();x.translate(C+c8/2,R+c8/2);if(k==='end'&&s===X.k){x.translate(-.03*m,.06*m+.08*m);x.rotate(-88*Math.PI/180);x.translate(0,-.08*m);}x.drawImage(IMG[P[s]],-m/2,-m/2,m,m);x.restore();}});E3.picture(k,c);}}
+function size(){const r=$('#board').getBoundingClientRect();W=innerWidth;H=innerHeight;q=r.width/8;OX=r.x+r.width/2-W/2;OY=r.y+r.height/2-H/2;/* the canvas has the real pixels of the screen; the scene can be a bit smaller and is enlarged sharp */const co=matchMedia('(pointer:coarse)').matches,px=W*H;PR=Math.min(2,Math.max(1,devicePixelRatio||1),Math.sqrt(4.2e6/px));cvs.width=Math.round(W*PR/2)*2;cvs.height=Math.round(H*PR/2)*2;if(E3)E3.scale=Math.min(1,Math.sqrt((co?1.4e6:2.3e6)/(px*PR*PR)))*Qv;}
+/* how much this device can draw is tried once, before the first time, so the picture never changes half way */
+function tune(){/* what asking for an answer costs by itself does not count */let w0=99;for(let i=0;i<8;i++){const a=performance.now();E3.gl.bindFramebuffer(E3.gl.FRAMEBUFFER,null);E3.gl.clear(E3.gl.COLOR_BUFFER_BIT);E3.wait();w0=Math.min(w0,performance.now()-a);}const ms=()=>{let m=99;for(const t of[.7,TL.hit+.45]){let b=99;for(let i=0;i<4;i++){const a=performance.now();draw(E3,t+i*.004);E3.wait();b=Math.min(b,performance.now()-a-w0);}m=m===99?b:Math.max(m,b);}return m;};size();draw(E3,.7);E3.wait();stat.tune=[-w0];let m=ms();stat.tune.push(+m.toFixed(1));if(m>250){Qv=.76;E3.smp=2;size();return;}
+  /* each step down must pay for itself; if it does not, the pixels are not what is slow and the good picture stays */
+  for(const Q of[.92,.85]){if(m<24)break;const o=Qv;Qv=Q;size();draw(E3,.7);E3.wait();const k=ms();stat.tune.push(+k.toFixed(1));if(k>m*.95){Qv=o;size();break;}m=k;}}
+const sub=t=>{const d=TL.hit+INKS[1][0]+INKS[1][1],s=MODE!==1?'':t>1.50&&t<2.16?'It’s over…':t>d&&t<d+1.15?'CHECKMATE!':'',e=$('#sub');if(e.textContent!==s){e.textContent=s;e.style.display=s?'block':'none';}};
+function stop(){sub(0);cancelAnimationFrame(raf);raf=0;stopSnd();cvs.style.display='none';$('#board').style.visibility='';}
+const stat=window.__stat={};
+function go(snd=true){if(!E3)return;stop();dom(0);size();S.nC=S.cf=null;S.snap=0;draw(E3,.001);cvs.style.display='block';$('#board').style.visibility='hidden';let t0=0,last=0,wait=2,n=0,late=0,run=0,bad=0,sum=0,buzz=0;
+  raf=requestAnimationFrame(function f(now){if(wait-->0){raf=requestAnimationFrame(f);return;}if(!t0){t0=now;if(snd&&sound)playSnd(slow);}
+    const gap=last?now-last:0;last=now;if(gap){n++;sum+=gap;if(gap>25)late++;run++;if(gap>21)bad++;}
+    const t=(now-t0)/1000/slow;if(t>TL.hit&&!buzz){buzz=1;try{snd&&navigator.vibrate?.([40,60,40,80,110,520,70]);}catch(e){}}
+    if(t<LEN()){draw(E3,t);sub(t);raf=requestAnimationFrame(f);}else{Object.assign(stat,{n,late,avg:sum/n,Qv,PR,px:[cvs.width,cvs.height,+E3.scale.toFixed(2)],runs:(stat.runs||0)+1});dom(1);cvs.style.display='none';$('#board').style.visibility='';sub(0);raf=0;}});}
+window.__seek=(e,t)=>{cancelAnimationFrame(raf);if(e!==ex){ex=e;build();}size();S.nC=S.cf=null;cvs.style.display='block';$('#board').style.visibility='hidden';S.snap=0;still=true;draw(E3,t);still=false;sub(t);E3.gl.finish();};window.__mode=m=>{MODE=m;S.snap=0;};
+$('#board').onclick=()=>go();$('#go').onclick=()=>go();cvs.onclick=()=>{stop();dom(1);};addEventListener('keydown',e=>{if(raf&&(e.key==='Escape'||e.key===' ')){e.preventDefault();stop();dom(1);}});
+$('#ex').onclick=e=>{const b=e.target.closest('button');if(!b||!E3)return;ex=+b.dataset.e;$('#ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));stop();build();go();};
+$('#md').onclick=e=>{const b=e.target.closest('button');if(!b||!E3)return;MODE=+b.dataset.m;$('#md').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));stop();go();};
+const tog=(id,fn)=>$(id).onclick=e=>{const v=!e.target.classList.contains('on');e.target.classList.toggle('on',v);e.target.setAttribute('aria-pressed',v);fn(v);};tog('#slow',v=>{slow=v?4:1;});tog('#snd',v=>{sound=v;if(!v)stopSnd();});
+addEventListener('resize',()=>{if(raf){stop();dom(1);}});
+voice();window.__ready=(async()=>{try{for(const c of'wb')for(const p of'KQRBNP'){const d=document.createElement('div');d.className='pc '+c+p;document.body.append(d);const u=/url\("?(.*?)"?\)/.exec(getComputedStyle(d).backgroundImage)[1];d.remove();const i=new Image();i.src=u;await i.decode();IMG[c+p]=i;}
+  /* the board is seen first; the 3D is made ready behind it */E3={picture(){}};build();E3=null;if(document.readyState!=='complete')await new Promise(r=>addEventListener('load',r,{once:true}));await new Promise(r=>setTimeout(r,60));{const g=document.createElement('canvas').getContext('webgl2'),x=g&&g.getExtension('WEBGL_debug_renderer_info');if(!g||x&&/swiftshader|llvmpipe|basic render/i.test(g.getParameter(x.UNMASKED_RENDERER_WEBGL)))throw new Error('it needs a graphics card');g.getExtension('WEBGL_lose_context')?.loseContext();}for(const k in HORSE)HORSE[k]=await unpack(HORSE[k]);LITE=matchMedia('(pointer:coarse)').matches;E3=await Engine(cvs,HORSE,LITE);build();
+  await words(E3,2048);size();for(const t of[.3,.9,1.6,TL.hit+.02,TL.hit+.1,TL.hit+HOLD()+.02,TB+.3,TL.back+.3])draw(E3,t);E3.wait();tune();if(!/still/.test(location.hash)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>go(false),700);}catch(e){$('#err').textContent='This device cannot draw it: '+e.message.slice(0,300);console.log('ERR',e.message,e.stack);}})();
+</script></body></html>

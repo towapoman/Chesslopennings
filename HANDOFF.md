@@ -26,8 +26,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v428` is live, so the next is `ot-v429`.
-  - Test app: `ot-t210` is live, so the next is `ot-t211`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v429` is live, so the next is `ot-v430`.
+  - Test app: `ot-t211` is live, so the next is `ot-t212`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **Design philosophy (applies to everything on screen):** zero redundancy, intuitive, simple, easy to navigate. One fact, one place: if a colour, icon or position already says it, do not write it too. Example: a row of the game history has the green/red/grey badge and the opponent's name, no "me – them" and no 0-1.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
@@ -149,7 +149,8 @@ sessionStorage: `ot.root`, a flag used when jumping to the first history entry (
 - Finished fill-forwards fades are cancelled, or they leave an invisible menu.
 - `history.scrollRestoration='manual'`, `scrollTo(0,0)` under the menu, and `overscroll-behavior-y:none` (no pull-to-refresh).
 
-- **Esc = Back: one step at a time** (owner's rule), except in a live game, where it does nothing. One window listener next to `PG` handles what lies on top (photo, `#dxOv`, settings, promotion, Games) and the main board (drill, its analysis, review); the other screens handle Esc next to their own code. A new screen needs its Esc too. Yes/No questions: `dxAsk(title, text, yes, no)`. Leaving a Board vision round asks, with its clock stopped (`viAsk`).
+- **Esc = Back: one step at a time** (owner's rule), except in a live game, where it does nothing. `topBack()`, next to `PG`, closes what lies on top (photo, `#dxOv`, settings, promotion, Games, Drill menu, analysis of a drill) for both Esc and the phone's Back; the listener after it handles the main board (drill, review); the other screens handle Esc next to their own code. A new screen needs its Esc too. Yes/No questions: `dxAsk(title, text, yes, no)`. Leaving a Board vision round asks, with its clock stopped (`viAsk`).
+- **Promotion as on chess.com** (owner's choice): a column on the promotion square, queen, knight, rook, bishop and X (`promoPut`), for `#promo` (main board) and `askPromo` (the others).
 - **The menu is a modal `<dialog>` and must keep `closedby="none"`.** On Android, Back first sends a close request to an open modal dialog and only goes back in history if nothing takes it. Without `closedby="none"`, Back on the menu closed it and showed the board, and only the next Back left the app. Playwright's `goBack` skips that step; `dev/tests/t253back.js` reproduces it (Esc sends the same close request). The same applies to any new `showModal()`.
 
 ### History model
@@ -203,6 +204,8 @@ How to run:
 | `t311gameset.py <port> ui-phone\|ui-pc\|ui-phoneH\|promo\|low\|back` | In-game settings (Lichess game mocked): items shown/hidden, flip, zen, confirm resign/draw, legal dots, auto-queen, 2 beeps under 10 s / 3 under 5 s (fake AudioContext), gear goes back after the game. Expect `FAILS 0`. |
 | `t326revset.py <port> phone\|pc\|phoneH [es]` | Settings inside the puzzles (Puzzle mistake review, free practice, one from History): items shown/hidden, each one changes the board, gear / Esc / phone Back / tap outside keep the place, all as before outside it. Expect `FAILS 0`. |
 | `t333esc.py <port> [en\|es]` | Esc on every screen (daily game, Play, review, drill, Board vision, photo, settings): one step back. Expect `FAILS 0`. |
+| `t334topback.py <port> pc\|phone` | What lies on top (settings, promotion, Drill menu, Games, analysis of a drill) closes alone, with Esc and with Back. Expect `FAILS 0`. |
+| `t335promo.py <port> [shots]` | The piece to promote to, on the board and in the tree. Expect `FAILS 0`. |
 | `prevL.js <set>` | Preview image of a piece set on brown squares. |
 | `nav.js`, `probe.js` | Helpers. |
 

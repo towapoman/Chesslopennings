@@ -28,7 +28,7 @@ def compare(T,st):
                 if norm(t) not in norm(N.get(k,'')):E.append(('start note',c['name'],norm(t)[:80]))
         C=dict(G='g',R='r',B='b')
         for k,a,s in c['marks']:
-            v=M.get(k,{'a':[],'s':[]})
+            v=M.get(k if k!='-' or not c['leaves'] else min(('^'+c['side']+':'+l for l in c['leaves']),key=lambda q:len(str(M.get(q,'')))),{'a':[],'s':[]})  # at the start they belong to each line
             for x in a:
                 if [x[1:3],x[3:]] not in [y[:2] for y in v['a']]:E.append(('arrow',c['name'],x))
             for x in s:

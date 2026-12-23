@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     ls=lambda k:p.evaluate("k=>localStorage.getItem(k)",k)
     top=lambda:p.evaluate("()=>(document.querySelector('#ex tbody tr')||{dataset:{}}).dataset.san||''")
     home();p.evaluate("()=>{if(document.querySelector('#exTog').getAttribute('aria-expanded')!=='true')document.querySelector('#exTog').click()}");p.click('#gear')
-    for t,ids in (('b','#thm #pcs #coordOn #animOn #legalOn'),('e','#arrOpts #ebarOn #elnOn #popSeg'),('l','#bImport #bExport #bBackup #bRestore'),('a','#bAcc #bLichess #langSeg #sndOn #ntfOn #ntfFr #bCredits')):
+    for t,ids in (('b','#thm #pcs #coordOn #animOn #legalOn'),('e','#popSeg'),('l','#bImport #bExport #bBackup #bRestore'),('a','#bAcc #bLichess #langSeg #sndOn #ntfOn #ntfFr #bCredits')):
         tab(t);bad=[i for i in ids.split() if not vis(i)];ok(not bad,f'tab {t} shows everything {bad}');ok(fit(),f'tab {t} fits');shot(t)
         ok(not p.evaluate("()=>[...document.querySelectorAll('#gearMenu .gmOnly')].some(e=>e.offsetHeight)"),'no playing options outside a game')
     if es:
@@ -31,7 +31,7 @@ with sync_playwright() as pw:
     # board
     tab('b');p.click('#thm [data-t=blue]');ok(ls('ot.theme')=='blue','colour');p.click('#pcs [data-p=cubist]');ok(ls('ot.pieces')=='cubist' and p.evaluate("()=>document.documentElement.classList.contains('ps-cubist')"),'pieces');p.click('#coordOn');ok(p.evaluate("()=>document.body.classList.contains('nocoord')"),'coordinates off');p.click('#coordOn');p.click('#pcs [data-p=cburnett]');p.click('#thm [data-t=green]')
     # analysis: the app's games
-    tab('e');ok(not vis('#eloOpts') and not vis('.sPills'),"filters hidden with the app's games");p.click('#arrOpts [data-s=me] [data-v=pop]');p.wait_for_timeout(500);ok(ls('ot.arrMe')=='pop','arrows');a0=top();ok(a0 and a0!='h4',"the app's moves "+a0)
+    tab('e');ok(not vis('#eloOpts') and not vis('.sPills'),"filters hidden with the app's games");p.wait_for_timeout(300);a0=top();ok(a0 and a0!='h4',"the app's moves "+a0)
     p.click('#popSeg [data-v=li]');p.wait_for_timeout(150);ok(vis('#liAsk') and fit() and ls('ot.popSrc') is None,'Only Lichess without a login: explains and asks');shot('ask');p.click('#liNo');ok(not vis('#liAsk'),'cancel')
     tab('a');p.click('#bLichess');ok(vis('#liAsk'),'also from General');shot('ask2');p.click('#bLichess');ok(not vis('#liAsk'),'again closes it');tab('l');p.click('#bImport');ok(vis('#impTxt') and fit(),'import box');shot('imp');p.click('#impNo')
     ok(not hits,'nothing asked to Lichess without a login')

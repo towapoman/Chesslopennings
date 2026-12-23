@@ -71,12 +71,6 @@ El dueño todavía tiene que pensar si merece la pena. No hacerlo sin preguntar.
 
 Idea: te dice que en esa posición hiciste una jugada mala, sin decirte cuál, y tienes que encontrar una buena.
 
-## Por decidir: puzles con tus errores
-
-El dueño todavía tiene que pensar si lo quiere. No hacerlo sin preguntar.
-
-Idea: las jugadas malas de tus partidas se convierten en puzles.
-
 ## Clanker Ideas
 
 Ideas de la IA, **no del dueño**. Si el dueño pregunta qué hay en el to-do, se dicen aparte y con este nombre, "Clanker Ideas", nunca como cosas que añadió él. No hacer ninguna sin que la pida. Si pide una, se quita de aquí.

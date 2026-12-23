@@ -26,8 +26,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v416` is live, so the next is `ot-v417`.
-  - Test app: `ot-t198` is live, so the next is `ot-t199`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v417` is live, so the next is `ot-v418`.
+  - Test app: `ot-t199` is live, so the next is `ot-t200`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **Design philosophy (applies to everything on screen):** zero redundancy, intuitive, simple, easy to navigate. One fact, one place: if a colour, icon or position already says it, do not write it too. Example: a row of the game history has the green/red/grey badge and the opponent's name, no "me – them" and no 0-1.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
@@ -122,6 +122,7 @@ Never wipe these. The main data:
 - `ot.friends`, `ot.fid`
 - `ot.elo`, `ot.rating`
 - `ot.pz*`: puzzle rating, runs, history, seen.
+- `ot.myPz`: solved puzzles from my games, one short hash of the position each (1000 at most).
 - `ot.vision`
 - `mateQ` (no prefix, not synced): drawing quality of the checkmate animation on this device.
 - Settings: `ot.theme`, `ot.pieces`, `ot.lang`, `ot.sound`, `ot.mate`, `ot.arrows`, …
@@ -235,6 +236,7 @@ How to run:
 - **Learn.**
   - Drill history: stats and a cheeky verdict on your drills (`drillHist()`, test `t305drillhist.py <port> phone|pc|land`).
   - Puzzles: rating, "Progress" training runs (adaptive), free practice, mistake review, history, analysis.
+  - Puzzles from my games (`MY`, `my*`): your own mistakes and blunders in games with a finished report (`rec.rep`, also chess.com ones), worked out each time from the saved games; nothing is analysed again and only solved ones are stored. The report does not say if other moves were as good, so a move that is not its best is checked by the engine when played and counts if it loses under 5 points of winning chance. Unrated, not in the history. Test `t326mypuzzles.js <port> pc|phone|land [es|en]`.
   - Vision training.
 - **Profile.** Name, photo with crop, own Elo, games (played and imported; import pasted PGN/moves, e.g. chess.com "Export PGN").
 - **Start menu.** Big Board button plus Tree / Play / Learn / Profile.

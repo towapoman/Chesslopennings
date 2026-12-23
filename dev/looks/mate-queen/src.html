@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Queen mate</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,"Segoe UI",sans-serif;background:#312e2b;color:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#board{position:relative;display:grid;grid-template-columns:repeat(8,1fr);width:min(94vw,calc(100vh - 150px),680px);aspect-ratio:1;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.sq{position:relative;background:#eeeed2}.sq.d{background:#769656}.sq.last{background:#f5f682}.sq.d.last{background:#b9ca43}
+.pc{position:absolute;inset:6%;background-size:100% 100%}
+.sq.chk::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ff2a2a 0,rgba(230,0,0,.6) 35%,transparent 72%)}
+.sq.chk .pc{transform:translate(-3%,6%) rotate(-88deg);transform-origin:50% 58%}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:none;cursor:pointer;touch-action:none}
+#bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px}
+.seg{display:flex;background:#262421;border-radius:9px;padding:3px}
+button{font:700 14px system-ui,"Segoe UI",sans-serif;min-height:40px;padding:0 14px;border:0;border-radius:7px;background:none;color:#c9c5c0;cursor:pointer}
+button:focus-visible{outline:2px solid #3d8ff0;outline-offset:1px}.on{background:#4a4642;color:#fff}#go{background:#81b64c;color:#fff;border-radius:9px;min-height:46px;padding:0 26px;font-size:16px}
+#err{font-size:14px;color:#f3b0a0}
+/*PIECES*/
+</style></head><body>
+<div id="board" title="Play"></div>
+<div id="bar"><button id="go">Checkmate</button><div class="seg" id="ex"><button data-e="0" class="on">Qxf7#</button><button data-e="1">Qh4# (Black)</button><button data-e="2">Qe8#</button></div><div class="seg"><button id="slow" aria-pressed="false">Slow</button><button id="snd" class="on" aria-pressed="true">Sound</button></div></div>
+<div id="err" role="status"></div><canvas id="gl"></canvas>
+<script>
+const HORSE='/*LO*/';
+/*SHAPES*/
+/*INK*/
+/*ENGINE*/
+/*SCENE*/
+/*TAPES*/
+/*SOUND*/
+const $=s=>document.querySelector(s),cvs=$('#gl');
+const EX=[{fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR',from:'h5',to:'f7',k:'e8'},{fen:'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR',from:'d8',to:'h4',k:'e1',flip:1},{fen:'6k1/pb3ppp/1p6/2p5/8/1P3N2/PBP2PPP/4Q1K1',from:'e1',to:'e8',k:'g8'},{fen:'7k/3b2pp/3p4/4n3/4P3/2N5/5PPP/Q5K1',from:'a1',to:'a8',k:'h8'}];
+let ex=0,E3=null,IMG={},slow=1,raf=0;const LT='#eeeed2',DK='#769656',LL='#f5f682',LD='#b9ca43';
+const xy=s=>{const m=S.flip?-1:1;return[(s.charCodeAt(0)-97-3.5)*m,(8-s[1]-3.5)*m];};
+function build(){const X=EX[ex],P={};X.fen.split('/').forEach((row,r)=>{let c=0;for(const ch of row)if(+ch)c+=+ch;else P['abcdefgh'[c++]+(8-r)]=(ch===ch.toUpperCase()?'w':'b')+ch.toUpperCase();});S={flip:X.flip||0,wUp:!X.flip};const me=P[X.from],cap=P[X.to];
+  Object.assign(S,{me,f:xy(X.from),g:xy(X.to),k:xy(X.k),kp:P[X.k],cap:cap?[cap,xy(X.to)]:null,pos:Object.entries(P).filter(([s])=>s!==X.from&&s!==X.to).map(([s,p])=>[p,xy(s)]),P,X});plan();dom(0);pictures();S.fresh=1;}
+const order=()=>{const a=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)a.push(S.flip?'hgfedcba'[c]+(r+1):'abcdefgh'[c]+(8-r));return a;};
+function dom(end){const P={...S.P},X=S.X;if(end){P[X.to]=P[X.from];delete P[X.from];}$('#board').innerHTML=order().map((s,i)=>`<div class="sq ${(i+(i>>3))%2?'d':''} ${end&&(s===X.from||s===X.to)?'last':''} ${end&&s===X.k?'chk':''}">${P[s]?`<div class="pc ${P[s]}"></div>`:''}</div>`).join('');}
+/* the board painted three times: before, with no pieces, and after */
+function pictures(){const n=2048,c8=n/8,X=S.X;for(const k of['start','empty','end']){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),P={...S.P};if(k==='end'){P[X.to]=P[X.from];delete P[X.from];}
+    order().forEach((s,i)=>{const C=i%8*c8,R=(i>>3)*c8,d=(i+(i>>3))%2,l=k==='end'&&(s===X.from||s===X.to);x.fillStyle=l?(d?LD:LL):d?DK:LT;x.fillRect(C,R,c8,c8);if(k==='end'&&s===X.k){const g=x.createRadialGradient(C+c8/2,R+c8/2,0,C+c8/2,R+c8/2,c8*.707);g.addColorStop(0,'#ff2a2a');g.addColorStop(.35,'rgba(230,0,0,.6)');g.addColorStop(.72,'rgba(230,0,0,0)');x.fillStyle=g;x.fillRect(C,R,c8,c8);}
+      if(k!=='empty'&&P[s]){const m=c8*.88;x.save();x.translate(C+c8/2,R+c8/2);if(k==='end'&&s===X.k){x.translate(-.03*m,.06*m+.08*m);x.rotate(-88*Math.PI/180);x.translate(0,-.08*m);}x.drawImage(IMG[P[s]],-m/2,-m/2,m,m);x.restore();}});E3.picture(k,c);}}
+/* the canvas has the pixels of the screen; the 3D is drawn a little smaller if it must, and enlarged sharply */
+const TOUCH=matchMedia('(pointer:coarse) and (hover:none)').matches,LIM=TOUCH?{out:2.2e6,max:1.5e6,min:.62e6}:{out:2.4e6,max:3.0e6,min:1.05e6};let PX=TOUCH?1e6:1.6e6;/* pixels of the 3D in the slow shots; the fast ones use two thirds */
+function size(){const r=$('#board').getBoundingClientRect();W=innerWidth;H=innerHeight;q=r.width/8;OX=r.x+r.width/2-W/2;OY=r.y+r.height/2-H/2;const d=Math.min(2.5,Math.max(1,devicePixelRatio||1)),a=Math.min(d,Math.sqrt(LIM.out/(W*H))),b=Math.min(a,Math.sqrt(PX/(W*H))),v=k=>[Math.round(W*b*k/2)*2,Math.round(H*b*k/2)*2];const w=Math.round(W*a),h=Math.round(H*a);if(cvs.width!==w)cvs.width=w;if(cvs.height!==h)cvs.height=h;E3.size(v(1),v(.82));E3.PR=b;stat.px=[w,h,...E3.big,...E3.small];}
+function stop(){cancelAnimationFrame(raf);raf=0;stopSnd();cvs.style.display='none';$('#board').style.visibility='';}
+const stat=window.__stat={};
+/* how much this device can draw is measured once, before the first time, so the picture never changes half way */
+function tune(){let w0=99;for(let i=0;i<6;i++){const a=performance.now();E3.wait();w0=Math.min(w0,performance.now()-a);}const ms=()=>{let m=0;for(const t of[1.5,TL.hit+.3,TL.ink+.40]){let b=99;for(let i=0;i<5;i++){const a=performance.now();draw(E3,t+i*.004);E3.wait();b=Math.min(b,performance.now()-a-w0);}m=Math.max(m,b);}return m;};
+  stat.tune=[];for(let i=0;i<2;i++){draw(E3,1.6);E3.wait();const m=ms();stat.tune.push(+m.toFixed(1));const p=clamp(PX*clamp(12.5/m,.45,2),LIM.min,LIM.max);if(Math.abs(p/PX-1)<.12)break;PX=p;size();}if(PX<=LIM.min&&stat.tune.at(-1)>26)E3.smp=2;}
+function go(snd=true){if(!E3)return;stop();dom(0);size();S.cf=null;/* after a change of board its pictures are sent first: no pause at the start */if(S.fresh){S.fresh=0;draw(E3,TL.end-.3);E3.wait();}draw(E3,.001);if(!S.warm){S.warm=1;E3.wait();}cvs.style.display='block';$('#board').style.visibility='hidden';let t0=0,last=0,wait=2,n=0,late=0,sum=0,buzz=0,js=0,worst=0;
+  raf=requestAnimationFrame(function f(now){if(wait-->0){raf=requestAnimationFrame(f);return;}if(!t0){if(snd&&sound){t0=-1;if(!AC)AC=new(window.AudioContext||webkitAudioContext)();AC.resume();const d=playRec(AC,true,!!S.cap,slow);t0=performance.now()+d;}else t0=now;}
+    const gap=last?now-last:0;last=now;if(gap){n++;sum+=gap;if(gap>25)late++;if(gap>worst){worst=gap;stat.at=+((now-t0)/1000/slow).toFixed(2);}}
+    const t=Math.max(.001,(now-t0)/1000/slow);if(t>TL.hit&&!buzz){buzz=1;try{snd&&navigator.vibrate?.([80,200,90,90,140,520,70]);}catch(e){}}
+    if(t<TL.end){const a=performance.now();draw(E3,t);js+=performance.now()-a;raf=requestAnimationFrame(f);}else{Object.assign(stat,{n,late,avg:+(sum/n).toFixed(1),worst:Math.round(worst),js:+(js/n).toFixed(1),smp:E3.smp,runs:(stat.runs||0)+1});dom(1);cvs.style.display='none';$('#board').style.visibility='';raf=0;}});}
+window.__seek=(e,t)=>{cancelAnimationFrame(raf);if(e!==ex){ex=e;build();}size();S.cf=null;cvs.style.display='block';$('#board').style.visibility='hidden';draw(E3,t);E3.gl.finish();};
+$('#board').onclick=()=>go();$('#go').onclick=()=>go();cvs.onclick=()=>{stop();dom(1);};addEventListener('keydown',e=>{if(raf&&(e.key==='Escape'||e.key===' ')){e.preventDefault();stop();dom(1);}});
+$('#ex').onclick=e=>{const b=e.target.closest('button');if(!b||!E3)return;ex=+b.dataset.e;$('#ex').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));stop();build();go();};
+const tog=(id,fn)=>$(id).onclick=e=>{const v=!e.target.classList.contains('on');e.target.classList.toggle('on',v);e.target.setAttribute('aria-pressed',v);fn(v);};tog('#slow',v=>{slow=v?4:1;});tog('#snd',v=>{sound=v;if(!v)stopSnd();});
+/* if the graphics card gives up half way, the finished board is shown */cvs.addEventListener('webglcontextlost',()=>{if(raf){stop();dom(1);}E3=null;$('#err').textContent='The graphics card stopped: reload the page';});
+addEventListener('resize',()=>{if(raf){stop();dom(1);}});
+window.__ready=(async()=>{try{for(const c of'wb')for(const p of'KQRBNP'){const d=document.createElement('div');d.className='pc '+c+p;document.body.append(d);const u=/url\("?(.*?)"?\)/.exec(getComputedStyle(d).backgroundImage)[1];d.remove();const i=new Image();i.src=u;await i.decode();IMG[c+p]=i;}
+  /* the board is seen first; the 3D is made ready behind it */E3={picture(){}};build();E3=null;if(document.readyState!=='complete')await new Promise(r=>addEventListener('load',r,{once:true}));await new Promise(r=>setTimeout(r,60));{const g=document.createElement('canvas').getContext('webgl2'),x=g&&g.getExtension('WEBGL_debug_renderer_info');if(!g||x&&/swiftshader|llvmpipe|basic render/i.test(g.getParameter(x.UNMASKED_RENDERER_WEBGL)))throw new Error('it needs a graphics card');g.getExtension('WEBGL_lose_context')?.loseContext();}E3=await Engine(cvs,HORSE);E3.sq=[LT,DK].flatMap(c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255));build();size();for(const t of[.3,.6,1,1.15,1.42,1.8,2.1,TL.hit+.02,TL.hit+.3,TL.top+.05,TL.ink+.05,TL.ink+.4,TL.land+.1,TL.back+.7])draw(E3,t);E3.wait();if(!/still/.test(location.hash)){await loadTapes();tune();}if(!/still/.test(location.hash)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>go(false),700);}catch(e){$('#err').textContent='This device cannot draw it: '+e.message.slice(0,300);console.log('ERR',e.message,e.stack);}})();
+</script></body></html>

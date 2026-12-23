@@ -1,0 +1,8 @@
+/* The sound: three recordings (score.js, make_sound.py): the film, the piece it takes, the last chord. Making it on the spot was too much for some devices.
+   Each starts with a tick nobody hears; what comes .045 s after it is its first instant, whatever silence each browser adds in front. */
+let AC=null,bus=null,sound=true,REC=null;
+async function loadTapes(){if(REC)return;const R={};for(const k in TAPES){const s=atob(TAPES[k]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,b=await new Promise((r,x)=>{const p=new O(2,1,48000).decodeAudioData(u.buffer,r,x);p?.catch?.(x);}),x=b.getChannelData(0);let m=0,at=0;for(let i=0;i<b.sampleRate*.16;i++)if(Math.abs(x[i])>m){m=Math.abs(x[i]);at=i;}R[k]={b,at:at/b.sampleRate+.045};}REC=R;}
+function stopSnd(){if(bus){const b=bus;bus=null;b.gain.setTargetAtTime(0,b.context.currentTime,.03);setTimeout(()=>b.disconnect(),250);}}
+/* starts it, and says in how many ms the film must start so both go together. ram = it takes a piece. Slow: like a tape that turns slowly */
+function playRec(c,chord,ram,slow=1){stopSnd();if(!REC)return 0;bus=c.createGain();bus.gain.value=.9;const lim=c.createDynamicsCompressor();lim.threshold.value=-2;lim.knee.value=2;lim.ratio.value=16;lim.attack.value=.001;lim.release.value=.09;bus.connect(lim).connect(c.destination);
+  const T=c.currentTime+.045,put=(r,t)=>{const s=c.createBufferSource();s.buffer=r.b;s.playbackRate.value=1/slow;s.connect(bus);s.start(T+t*slow,r.at);};put(REC.main,0);if(ram)put(REC.ram,TL.ram-.02);if(chord)put(REC.chord,TL.back-.02);return 45+Math.min(90,1000*(c.outputLatency||c.baseLatency||0));}

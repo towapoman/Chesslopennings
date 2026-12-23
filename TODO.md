@@ -11,7 +11,6 @@ Que los estudios y archivos PGN de Lichess se importen bien.
 
 - Estudio entero cuando el autor apagó la descarga: hoy solo entra capítulo a capítulo.
 - Probar con estudios reales, también con posiciones hechas a mano.
-- Probar que un PGN exportado desde la app se abre bien en Lichess.
 
 ## Aperturas ya hechas
 
@@ -48,6 +47,12 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida. Los puzles ya existen (Ap
 El dueño todavía tiene que pensar si merece la pena. No hacerlo sin preguntar.
 
 Idea: te dice que en esa posición hiciste una jugada mala, sin decirte cuál, y tienes que encontrar una buena.
+
+## Por decidir: comprobar los PGN exportados en Lichess
+
+Al dueño ahora no le importa exportar. No hacerlo sin preguntar.
+
+- Probar que un PGN exportado desde la app se abre bien en Lichess.
 
 ## Clanker Ideas
 

@@ -33,12 +33,6 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 - Encontrar una manera de repasar todas las palabras de la aplicación (los menús y el juego en sí) en los dos idiomas.
 - Que sean cortas, concisas y tengan sentido: nada de frases raras que no se entienden.
 
-## Por decidir: guardar premoves desde Analizar, en las partidas diarias
-
-El dueño todavía tiene que pensar si lo quiere. No hacerlo sin preguntar.
-
-- Poder añadir premoves mientras analizas una partida diaria, además de en la sección Premoves (que se queda). Hoy solo se pueden guardar desde esa sección.
-
 ## Desafiar a alguien por la app sin puntuación
 
 - Al desafiar a alguien a través de la app, poder elegir que la partida sea sin puntuación (que no cambie el Elo de ninguno). Hoy esa opción ("Puntuada") solo está al jugar por Lichess.

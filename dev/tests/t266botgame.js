@@ -21,12 +21,12 @@ await mv('g2','g3');await go();await wait(4);ok(await inG(),'reopened: same game
 await p.evaluate(()=>history.back());await p.waitForTimeout(400);ok(await inG(),'Back does not leave the game');await p.click('#onClose');ok(await inG(),'nor does the X');
 await p.click('#onRes2');await p.click('#onRes2');await p.waitForTimeout(800);await shot('epic');await p.click('.epic');await p.waitForTimeout(500);await shot('over');
 ok(/Has perdido/.test(await p.innerText('#onRes'))&&!(await rec()),'resigned');const gs=await p.evaluate(()=>JSON.parse(localStorage.getItem('ot.games')));ok(gs.length===1&&gs[0].src==='bot'&&gs[0].res==='0-1'&&gs[0].san.length===4,'saved once: '+JSON.stringify([gs[0].w,gs[0].b,gs[0].res,gs[0].why,gs[0].tc]));
-await p.click('#onAgain');await p.waitForTimeout(400);ok(await inG()&&!!(await p.$('#onAbort')),'play again');await p.click('#onAbort');await p.waitForTimeout(300);ok(!!(await p.$('#botNew'))&&!(await inG()),'abort: back to the level screen');
+if(m==='land')await p.evaluate(()=>history.back()); /* there the report covers the buttons */await p.waitForTimeout(300);await p.click('#onAgain');await p.waitForTimeout(400);ok(await inG()&&!!(await p.$('#onAbort')),'play again');await p.click('#onAbort');await p.waitForTimeout(300);ok(!!(await p.$('#botNew'))&&!(await inG()),'abort: back to the level screen');
 /* black: the computer starts, the board is turned */
 await p.click('[data-col="black"]');await p.click('#botNew');await wait(1);ok(await p.evaluate(()=>document.querySelector('#onBoard .sq').dataset.s==='h1')&&!(await p.$('#onTkB')),'as black: it starts');
 /* mate, then analyse */
 await p.evaluate(()=>localStorage.setItem('ot.botG',JSON.stringify({k:'bot',id:'b1',lv:2,side:'w',san:['e4','e5','Bc4','Nc6','Qh5','Nf6'],t:Date.now()})));await go();await mv('h5','f7');await p.waitForTimeout(900);await p.click('.epic');await p.waitForTimeout(400);ok(/Has ganado.*mate/i.test(await p.innerText('#onRes')),'mate: '+await p.innerText('#onRes'));
-await p.waitForFunction(()=>/\d+%/.test(document.querySelector('#onRep').textContent)&&!/Analizando/.test(document.querySelector('#onRep').textContent),null,{timeout:60000});ok(true,'report');
-await p.click('#onAna');await p.waitForTimeout(600);ok(await p.evaluate(()=>document.querySelector('#onOv').hidden&&/Qxf7#/.test(document.querySelector('#moves').innerText)),'Analyse: the game on the board');await shot('ana');
+await p.waitForFunction(()=>/\d+%/.test(document.querySelector('#onRpB').textContent)&&!/Analizando/.test(document.querySelector('#onRpB').textContent),null,{timeout:60000});ok(true,'report');
+await p.click('#onRp .repAn');await p.waitForTimeout(600);ok(await p.evaluate(()=>document.querySelector('#onOv').hidden&&/Qxf7#/.test(document.querySelector('#moves').innerText)),'Analyse: the game on the board');await shot('ana');
 await go();ok(await p.evaluate(()=>document.querySelector('#landing').open),'finished: the menu as always');
 ok(!er.length,'no errors '+er);console.log('FAILS',F);await b.close();})().catch(e=>{console.log('CRASH',e.message.slice(0,500));process.exit(1);});

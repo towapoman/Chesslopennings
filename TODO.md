@@ -43,13 +43,6 @@ El dueño todavía tiene que pensar si lo quiere. No hacerlo sin preguntar.
 
 - Al desafiar a alguien a través de la app, poder elegir que la partida sea sin puntuación (que no cambie el Elo de ninguno). Hoy esa opción ("Puntuada") solo está al jugar por Lichess.
 
-## Que todos los chats respondan con mega resúmenes
-
-No es de la app: es para los agentes (los "clankers").
-
-- Que todos los agentes, en todos los chats, respondan por defecto con un resumen muy corto, para no tener que leer nada más.
-- Sitio probable: las instrucciones globales de cada agente (`~/.claude/CLAUDE.md` y `~/.codex/AGENTS.md`), para que valga en todos los proyectos.
-
 ## Por decidir: repasar errores sin decirte qué jugada hiciste
 
 El dueño todavía tiene que pensar si merece la pena. No hacerlo sin preguntar.

@@ -26,8 +26,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v417` is live, so the next is `ot-v418`.
-  - Test app: `ot-t199` is live, so the next is `ot-t200`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v418` is live, so the next is `ot-v419`.
+  - Test app: `ot-t200` is live, so the next is `ot-t201`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **Design philosophy (applies to everything on screen):** zero redundancy, intuitive, simple, easy to navigate. One fact, one place: if a colour, icon or position already says it, do not write it too. Example: a row of the game history has the green/red/grey badge and the opponent's name, no "me – them" and no 0-1.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
@@ -115,8 +115,8 @@ Never wipe these. The main data:
 - `ot.pos.v1`
 - `ot.notes`, `ot.flags`
 - `ot.miss`: drill mistakes.
-- `ot.drills`: drill history, one entry per line finished/skipped/quit (max 600), shown in Learn > Drill history (`r` = its drill set, `lid` = line id).
-- `ot.drillSets`: the sets of lines of the last 30 drills (Learn > Drill history > Last drills: Drill again, Show on tree via `window.treeForLines`, tree opens above Learn with class `overLearn`). Test `t307lastdrills.py <port> phone|pc`.
+- `ot.drills`: drill history, one entry per line finished/skipped/quit (max 600), shown in Learn > History > Drill history (`r` = its drill set, `lid` = line id).
+- `ot.drillSets`: the sets of lines of the last 30 drills (Learn > History > Drill history > Last drills: Drill again, Show on tree via `window.treeForLines`, tree opens above Learn with class `overLearn`). Test `t307lastdrills.py <port> phone|pc`.
 - `ot.games`
 - `ot.prof`: profile.
 - `ot.friends`, `ot.fid`
@@ -233,6 +233,7 @@ How to run:
   - **In-game settings** (Lichess and direct games): the main `#gearW` moves into `#onOv .tbar` while `#onOv.inGame` (`gwPlace`, MutationObserver) and back after; class `inGm` hides the study items and shows `.gmOnly`. Order (owner's choice, `gwPlace` moves the rows): coordinates, move dots, sound (it lives in General outside a game), animation, colour, pieces, and last *While playing*: auto-queen (`ot.autoQ`), confirm moves, zen mode (`ot.zen`, `#onOv.zen` hides chat, captured pieces, ratings). Flip board is not in the settings: it is the 5th button of the arrows row (`#onFlip`; `G.flip`, `vo()`, `flipBars()`). Always on, not settings (owner's choice): resign and draw offer need a second tap, and low-time beeps (`sfx('low2')` under 10 s, `sfx('low3')` under 5 s; silent only when Sound is off). Games against the computer use the same ones.
   - **Settings in a Mistake review** (Learn): the same `gwPlace` moves the gear into `#pzOv .tbar` while `#pzOv.mrev` (set by `startReview(items,true)`; not when replaying one puzzle from a history), with class `inRv` on top of `inGm`. Shown: coordinates, sound, animation, checkmate animation, colour, pieces; evaluation bar and engine lines only while analysing. *Legal moves* is left out because puzzles always show them. Other puzzles have no settings button (ask the owner first).
 - **Learn.**
+  - History (page `hist` of the Learn hub): one row on Learn, with Puzzle history and Drill history inside; Back goes history → History → Learn, also after replaying a puzzle. Mistake review only shows when there is something to review. Test `t330learnrows.py <port> phone|pc|land [shots]`.
   - Drill history: stats and a cheeky verdict on your drills (`drillHist()`, test `t305drillhist.py <port> phone|pc|land`).
   - Puzzles: rating, "Progress" training runs (adaptive), free practice, mistake review, history, analysis.
   - Vision training.

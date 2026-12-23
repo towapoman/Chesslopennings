@@ -62,6 +62,5 @@ Ideas de la IA, **no del dueño**. Si el dueño pregunta qué hay en el to-do, s
 - **Repasar hoy**: un botón que elige las líneas que toca repasar (las falladas vuelven pronto, las dominadas cada vez menos).
 - **Huecos en tu árbol**: marcar la respuesta más popular del rival para la que aún no tienes línea.
 - **Entrenar aperturas desde Aprender**: hoy ahí casi todo son puzles.
-- **Menos filas en Aprender**: juntar "Historial" e "Historial de entrenos", y esconder "Repasar errores" cuando hay 0.
 - **La pista del Árbol** ("Toca… Mantén…") desaparece después de usarla un par de veces.
 - **Aviso de memoria llena**: el navegador da poco espacio a la app; si se llena, las partidas y análisis nuevos dejan de guardarse sin avisar. (Explicada al dueño; falta que diga si la quiere.)

@@ -81,6 +81,7 @@ with sync_playwright() as p:
     page.click("#dStop")
     page.wait_for_timeout(300)
     page.evaluate("()=>document.querySelector('#appNav [data-tab=learn]').click()")
+    page.click("#learn [data-action=hist]")
     page.wait_for_selector("#learn:not([hidden]) [data-action=drills]")
     exp("1 line" in page.inner_text("#learn [data-action=drills]"), "hub card", page.inner_text("#learn [data-action=drills]"))
     page.click("#learn [data-action=drills]")
@@ -102,10 +103,10 @@ with sync_playwright() as p:
     page.evaluate("()=>document.querySelector('#learn').scrollTo(0,99999)")
     page.wait_for_timeout(200)
     page.screenshot(path=os.path.join(OUT, f"{MODE}-bottom.png"))
-    # back goes to Learn hub
+    # back goes to History
     page.go_back()
     page.wait_for_timeout(500)
-    exp(page.evaluate("()=>!document.querySelector('#learn').hidden && !!document.querySelector('#learn [data-action=drills]')"), "Back -> Learn hub")
+    exp(page.evaluate("()=>!document.querySelector('#learn').hidden && !!document.querySelector('#learn [data-action=drills]')"), "Back -> History")
 
     # 4) empty + Spanish
     page.evaluate("()=>{localStorage.removeItem('ot.drills');}")

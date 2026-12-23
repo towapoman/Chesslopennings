@@ -24,7 +24,7 @@ ok(!await vis('#moves'),'moves folded');await p.click('#movesTog');await w(300);
 await p.click('#bBack');await p.evaluate(()=>{});const h0=await p.evaluate(()=>document.querySelector('#board').getBoundingClientRect().top);await p.click('#board [data-s="a2"]');await p.click('#board [data-s="a3"]').catch(()=>{});await w(300);ok(await vis('#gmClk svg.gv')&&await p.evaluate(()=>document.querySelector('#board').getBoundingClientRect().top)===h0,'a move of your own: the graph stays, nothing jumps');
 {const r=await p.evaluate(()=>{document.querySelector('#gmClk svg.gv').scrollIntoView({block:'center'});const r=document.querySelector('#gmClk svg.gv').getBoundingClientRect();return [r.x+r.width*.98,r.y+r.height/2];});await p.mouse.click(...r);await w(300);ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('ot.pos.v1')).ply)===14,'tap on the graph: back in the game');}
 /* errors */
-await p.click('#grvE');await w(1500);ok(await vis('#repNav')&&!await vis('#elines')&&!await vis('#gmClk')&&await arrows()===0&&!await vis('#grvE'),'errors: no engine moves, graph or arrows');await shot('errors');
+await p.click('#grvE');await w(1500);ok(await vis('#repNav')&&!await vis('#elines')&&!await vis('#gmClk')&&await arrows()===1&&!await vis('#grvE'),'errors: no engine moves or graph, one arrow: the bad move');await shot('errors');
 await p.click('#repNav [data-r=s]');await w(2500);ok(await arrows()>0,'the bulb still shows the best move');
 await back();ok(await grv()&&!await vis('#repNav'),'Back: from the errors to the review');
 /* on the board */

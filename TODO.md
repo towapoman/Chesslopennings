@@ -62,6 +62,11 @@ El dueño todavía tiene que pensar si lo quiere. No hacerlo sin preguntar.
 
 - En el menú, el icono de la pestaña Aprender es un birrete con una pieza de puzle pequeña a cuadros, y la pieza no se entiende bien. Hacer una que se reconozca a la primera, también en el tamaño del móvil.
 
+## Repasar errores en Aprender: ajustes solo con lo que sirve ahí
+
+- Durante una sesión de "Repasar errores" en Aprender, poder abrir los ajustes y que solo salgan las opciones que tienen que ver con eso.
+- Durante una partida ya se hace algo así (`inGm` y `gwPlace` en `index.html`): se puede usar la misma manera.
+
 ## Que todos los chats respondan con mega resúmenes
 
 No es de la app: es para los agentes (los "clankers").

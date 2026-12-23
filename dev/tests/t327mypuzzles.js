@@ -56,6 +56,13 @@ await learn();ok(/· 2 /.test(await card()),'two left: '+(await card()).replace(
 /* closing while the engine is checking */
 await p.click('[data-action=mine]');await w(1100);await mv('d2d3');await p.click('#pzClose');await w(400);await p.click('[data-action=mine]');await w(1100);ok(await p.evaluate(()=>!document.querySelector('#pzOv').hidden&&!!document.querySelector('#pzBoard [data-s=d2] .wP')),'closed while checking: it opens again');
 await mv('f3d4');await w(400);ok(await done()===3,'and works');
+/* Skip while unsolved, Next once solved; Hint turns into Solution; skipping leaves that game for later */
+await p.evaluate(()=>localStorage.setItem('ot.myPz','[]'));await home();await learn();await w(500);await p.click('[data-action=mine]');await w(1100);
+const nx=()=>p.innerText('#pzNext'),SK=E?'Skip':'Saltar';
+ok(await nx()===SK,'unsolved: '+await nx());ok(await p.innerText('#pzHint')===(E?'Hint':'Pista'),'Hint');await shot('skip');await p.click('#pzHint');ok(await p.innerText('#pzHint')===(E?'Solution':'Solución'),'then Solution');
+ok(/4/.test(await info()),'g1, move 4');await p.click('#pzNext');await w(1000);ok(/3/.test(await info())&&await nx()===SK,'skipped: another game, not move 5 of the same one: '+await info());
+await p.click('#pzNext');await w(1000);await mv('e7e6');await w(400);ok(await nx()===(E?'Next':'Siguiente'),'solved: '+await nx());await p.click('#pzNext');await w(1000);
+ok(/5/.test(await info())&&await nx()===SK,'the rest of that game comes last, still Skip: '+await info());await mv('c4f7');await w(400);ok(await nx()===(E?'Done':'Listo'),'the last one solved: '+await nx());await p.click('#pzNext');await w(400);ok(await p.evaluate(()=>document.querySelector('#pzOv').hidden),'and it closes');
 /* damaged data */
 await p.evaluate(()=>{localStorage.setItem('ot.myPz','{"a":1}');});await home();await learn();ok(/· 4 /.test(await card()),'damaged list: starts again');
 await p.evaluate(()=>{localStorage.setItem('ot.games','[]');});await home();await learn();ok(/No puzzles from your games yet|Aún no hay puzles de tus partidas/.test(await card()),'without games');
@@ -63,5 +70,5 @@ await p.evaluate(()=>{localStorage.setItem('ot.games','[]');});await home();awai
 await p.evaluate(()=>{const S='e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 Nf1 Bf8 Ng3 g6 a4 c5 d5 c4 Bg5 h6 Be3 Nc5 Qd2 h5 Bg5 Be7 Bh6 Nh7 Rf1 Bf8 Bxf8 Rxf8'.split(' '),n=S.length;
   localStorage.setItem('ot.games',JSON.stringify(Array.from({length:300},(_,i)=>({id:'m'+i,t:9e5-i,src:'direct',san:S,w:'Yo',b:'R',col:'w',res:'*',acc:[1,1],rep:{v:2,j:'.'.repeat(n-2-i%9*2)+'b'+'.'.repeat(1+i%9*2),b:'67'.repeat(n+1),s:'i0'.repeat(n+1),k:'g'.repeat(n)}}))));});
 await home();const T0=Date.now();await learn();await p.waitForFunction(()=>/\d|No puz|Aún/.test(document.querySelector('[data-action=mine] small').textContent),null,{timeout:60000});console.log('     300 games: '+(Date.now()-T0)+' ms');
-await home();await learn();const T1=Date.now();await p.click('[data-action=mine]');await p.waitForFunction(()=>!document.querySelector('#pzOv').hidden);const T2=Date.now()-T1;ok(T2<2500,'the first one opens without waiting for them all: '+T2+' ms');await w(5000);ok(await p.evaluate(()=>/Siguiente|Next/.test(document.querySelector('#pzNext').textContent)),'and the rest join it');
+await home();await learn();const T1=Date.now();await p.click('[data-action=mine]');await p.waitForFunction(()=>!document.querySelector('#pzOv').hidden);const T2=Date.now()-T1;ok(T2<2500,'the first one opens without waiting for them all: '+T2+' ms');await w(5000);await p.click('#pzNext');await w(1000);ok(await p.evaluate(()=>!document.querySelector('#pzOv').hidden),'and the rest join it');
 ok(!er.length,'no errors '+er);console.log('FAILS',F);await b.close();process.exit(F?1:0);})().catch(e=>{console.log('CRASH',e.message.slice(0,500));process.exit(1);});

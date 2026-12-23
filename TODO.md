@@ -11,7 +11,6 @@ Que los estudios y archivos PGN de Lichess se importen bien.
 
 - Estudio entero cuando el autor apagó la descarga: hoy solo entra capítulo a capítulo.
 - Probar con estudios reales, también con posiciones hechas a mano.
-- Probar que un PGN exportado desde la app se abre bien en Lichess.
 
 ## Aperturas ya hechas
 
@@ -24,12 +23,11 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 - En la revisión de una partida (y al acabarla), ver dónde fallaste en la apertura.
 - Un botón para practicarla: el rival te hace las mismas jugadas que en esa partida y tú tienes que responder bien esta vez.
 
-## Puzles de mis partidas: elegir bien las jugadas y poder volver al puzle
+## Puzles de mis partidas: elegir bien las jugadas
 
 Solo apuntado: no hacerlo hasta que el dueño lo pida. Los puzles ya existen (Aprender, "Puzles de mis partidas"); falta que sean mejores.
 
 - Filtrar de forma inteligente: fuera las jugadas tontas, dentro solo las posiciones interesantes, de las que se aprende. Hoy entran todos los errores y errores graves; solo se quitan los de partidas que ya estaban perdidas (`myGame`).
-- "Ver partida" te echa del puzle: lo cierra, abre la partida en el tablero y no hay manera de volver (`#pzMyGo`). Tiene que haber un botón para volver al mismo puzle, tal como estaba, y seguir con los demás.
 
 ## Volver a la partida después de probar una variante
 
@@ -49,6 +47,12 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida. Los puzles ya existen (Ap
 El dueño todavía tiene que pensar si merece la pena. No hacerlo sin preguntar.
 
 Idea: te dice que en esa posición hiciste una jugada mala, sin decirte cuál, y tienes que encontrar una buena.
+
+## Por decidir: comprobar los PGN exportados en Lichess
+
+Al dueño ahora no le importa exportar. No hacerlo sin preguntar.
+
+- Probar que un PGN exportado desde la app se abre bien en Lichess.
 
 ## Clanker Ideas
 

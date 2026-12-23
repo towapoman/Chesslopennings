@@ -41,6 +41,13 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 - Probablemente: enseñar en el tablero la jugada mala que hiciste, con una flecha desde donde venía la pieza.
 - Un botón "Reintentar" que quita esa jugada y te deja probar otra vez.
 
+## Repasar errores: "Mejor jugada" en el error donde estás
+
+Solo apuntado: no hacerlo hasta que el dueño lo pida.
+
+- Si al repasar errores te mueves a mano por la partida (con las flechas) y llegas a otro error, "Mejor jugada" te lleva de vuelta al error por el que ibas en orden (por ejemplo, el primero).
+- Tiene que enseñar la mejor jugada de la posición donde estás, sin moverte a otro sitio.
+
 ## Por decidir: repasar errores sin decirte qué jugada hiciste
 
 El dueño todavía tiene que pensar si merece la pena. No hacerlo sin preguntar.

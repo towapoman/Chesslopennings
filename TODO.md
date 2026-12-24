@@ -7,7 +7,7 @@
 
 ## Aperturas ya hechas
 
-Hecho solo en la app de prueba (`ot-t230`), junto con «Aperturas en mis partidas». Falta que el dueño lo vea y diga si pasa a la app principal. Cómo se hacen los archivos: `dev/openings/build.md` del repo de prueba.
+Hecho solo en la app de prueba (desde `ot-t230`; con 30 líneas recomendadas y las demás punteadas en el árbol desde `ot-t232`), junto con «Aperturas en mis partidas». Falta que el dueño lo vea y diga si pasa a la app principal. Cómo se hacen los archivos: `dev/openings/build.md` del repo de prueba.
 
 ## Practicar la apertura donde fallaste, desde la revisión de la partida
 

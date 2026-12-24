@@ -7,7 +7,7 @@
 
 ## Aperturas ya hechas
 
-Mirar cómo añadir a la aplicación aperturas ya hechas.
+Hecho solo en la app de prueba (`ot-t230`), junto con «Aperturas en mis partidas». Falta que el dueño lo vea y diga si pasa a la app principal. Cómo se hacen los archivos: `dev/openings/build.md` del repo de prueba.
 
 ## Practicar la apertura donde fallaste, desde la revisión de la partida
 

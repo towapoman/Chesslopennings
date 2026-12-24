@@ -4247,7 +4247,8 @@ function games(){
 /* ---------- end of game: every rule that ends a game on the board ----------
    Checkmate. Draws: stalemate; not enough material to mate; the same position 3 times (same pieces, side to move,
    castling and en passant rights; 5 times is an automatic draw too, so 3 covers it); 50 moves by each side with no
-   capture and no pawn move (75 is the automatic version, 50 covers it). Online sites end the game at once on all of these. */
+   capture and no pawn move (75 is the automatic version, 50 covers it). Online sites end the game at once on all of these.
+   The analysis board says so but only mate and stalemate stop it (canMove). */
 const posKey=g=>g.fen().split(' ').slice(0,4).join(' ');
 function repList(gs){const c=new Map();return gs.map(g=>{const k=posKey(g),n=(c.get(k)||0)+1;c.set(k,n);return n;});}
 function repOf(moves){const g=new Chess(),gs=[new Chess()];for(const m of moves){g.move(m);gs.push(new Chess(g.fen()));}const r=repList(gs);return [gs[gs.length-1],r[r.length-1]];}
@@ -4261,7 +4262,7 @@ function sqName(br,bc){return 'abcdefgh'[bc]+(8-br);}
 const boardEl=$('#board');
 function canMove(g){
   if(drill) return !drill.done&&!drill.busy&&g.turn()===drill.side&&drill.status!=='wrong';
-  return !endAt(ply);
+  return !g.isCheckmate()&&!g.isStalemate();/* a draw by repetition, 50 moves or material is only said, not enforced: analysis goes on, as on Lichess */
 }
 let premoves=[]; // queued premoves, no limit
 function vBoard(g){ // board with the queued premoves applied (geometry only)

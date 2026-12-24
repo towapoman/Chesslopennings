@@ -26,8 +26,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v448` is live, so the next is `ot-v449`.
-  - Test app: `ot-t234` is live, so the next is `ot-t235`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v449` is live, so the next is `ot-v450`.
+  - Test app: `ot-t235` is live, so the next is `ot-t236`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **Design philosophy (applies to everything on screen):** zero redundancy, intuitive, simple, easy to navigate. One fact, one place: if a colour, icon or position already says it, do not write it too. Example: a row of the game history has the green/red/grey badge and the opponent's name, no "me – them" and no 0-1.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
@@ -203,6 +203,7 @@ How to run:
 | `t185b.js 8767` | 160 random tap/Back sequences. Timing-sensitive: a rare failure under heavy CPU load is a test artefact; re-run it alone. |
 | `t187.js` | Invisible-menu regression. |
 | `t201.js` | Old installed-app copies (injected standalone `matchMedia`). |
+| `t346anstuck.js <port> pc\|phone` | Analysis never gets stuck: Analyze in a daily Lichess game (reconnects, their move arriving, leaving and coming back) and a finished game past a draw by repetition. Expect `FAILS 0`. |
 | `t345reopen.py <repo folder>` | The installed app closed by Android and reopened, and stacked on older copies: one load, two at most. About 7 minutes. Expect `FAILS 0`. |
 | `t202.js` | "On tree" → Back → board; drill → Back → Yes/No dialog, mistakes saved. |
 | `t204.js phoneV\|phoneH\|pcH\|pcV` | Opening the app shows the menu without animation; Back from the board zooms. |

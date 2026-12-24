@@ -26,8 +26,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v447` is live, so the next is `ot-v448`.
-  - Test app: `ot-t232` is live, so the next is `ot-t233`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v448` is live, so the next is `ot-v449`.
+  - Test app: `ot-t233` is live, so the next is `ot-t234`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **Design philosophy (applies to everything on screen):** zero redundancy, intuitive, simple, easy to navigate. One fact, one place: if a colour, icon or position already says it, do not write it too. Example: a row of the game history has the green/red/grey badge and the opponent's name, no "me – them" and no 0-1.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
@@ -184,8 +184,9 @@ sessionStorage: `ot.root`, a flag used when jumping to the first history entry (
   8. Board → menu.
 - **Older copies of the installed app.** Android can stack an older copy of the installed app in the same window. Handled with the Navigation API:
   - `APP` is the display-mode check.
-  - Old copies hide themselves and keep going back (`exitStart`/`exitStep`).
-  - A fresh launch moves to the first entry (`rootGo` / `rootArrive`, sessionStorage `ot.root`).
+  - `APPNAV` (script in `<head>`): a new copy on top of older ones, or an older copy reached with Back, goes to the first entry in one jump, before the page is read.
+  - Reopened by Android after closing it (`back_forward` with no `navigation.activation.from`): it stays on its entry, which becomes the menu's. **Never step back entry by entry**: after a reopening every entry is a whole page load, so the app loaded up to 20 times in a row with the loading bar jumping.
+  - sessionStorage `ot.root` marks the load that is that jump arriving (`rootArrive` when the page was kept in memory).
   - If odd Back behaviour appears after an update, tell the owner to swipe the app away from Recents once.
 
 ## 7. Testing (`dev/tests/`)
@@ -202,6 +203,7 @@ How to run:
 | `t185b.js 8767` | 160 random tap/Back sequences. Timing-sensitive: a rare failure under heavy CPU load is a test artefact; re-run it alone. |
 | `t187.js` | Invisible-menu regression. |
 | `t201.js` | Old installed-app copies (injected standalone `matchMedia`). |
+| `t345reopen.py <repo folder>` | The installed app closed by Android and reopened, and stacked on older copies: one load, two at most. About 7 minutes. Expect `FAILS 0`. |
 | `t202.js` | "On tree" → Back → board; drill → Back → Yes/No dialog, mistakes saved. |
 | `t204.js phoneV\|phoneH\|pcH\|pcV` | Opening the app shows the menu without animation; Back from the board zooms. |
 | `t240boot.py <port> pc\|phone\|land` | The app always opens with a working menu (Python, all cases). Expect `FAILS 0`. |

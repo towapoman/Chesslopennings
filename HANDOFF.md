@@ -28,8 +28,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v454` is live, so the next is `ot-v455`.
-  - Test app: `ot-t238` is live, so the next is `ot-t239`. The test app has nothing that the main app lacks, except "Openings in my games" (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v455` is live, so the next is `ot-v456`.
+  - Test app: `ot-t242` is live, so the next is `ot-t243`. The test app has nothing that the main app lacks, except "Openings in my games" (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **Design philosophy (applies to everything on screen):** zero redundancy, intuitive, simple, easy to navigate. One fact, one place: if a colour, icon or position already says it, do not write it too. Example: a row of the game history has the green/red/grey badge and the opponent's name, no "me – them" and no 0-1.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
@@ -220,6 +220,7 @@ How to run:
 | `t313fanfare.py <port> win\|loss\|draw\|off\|bot\|wav\|lossoff` | End-of-game sounds, grand but short (owner's choice: win = trumpets climbing into a huge chord, loss = "womp womp" on a muted cornet, whole and unedited: cutting it or adding effects was rejected, `snd/womp.wav`) (`endSound(k)`, `winFanfare`, `lossWomp`, called by `epic`); `wav` renders the fanfare to a file to listen to. In the play-online block `SND` is a different thing (move counts), so never use it there for sound: call `sfx` or `endSound` |
 | `t319quota.py <port> [count]` | What the account sync costs in Firestore writes and reads, and that it still syncs (two devices, offline, quota gone). Same emulator setup as `t314friendly.py`. Expect `FAILS 0`. |
 | `t347sameapp.py <port> [pc\|phone] [shots, or -] [Firebase files]` | The test app shows the main app's data: same device, another device with only Google, and changes both ways. Same emulator setup as `t314friendly.py`; serve a folder with both apps. Expect `FAILS 0`. |
+| `t348hintspam.js <port> pc\|phone [path]` | Hint and Show move pressed as fast as possible through a whole round: no mistakes, and it always goes on. Expect `FAILS 0`. |
 | `t331twodev.py <port>` | Two devices of one account changing notes at once, one offline, deleted premoves, a refused write. Same emulator setup as `t314friendly.py`. Expect `FAILS 0`. |
 | `t332stale.py <port>` | Daily board when another device moved first, drills and ratings after restoring a backup, engine memory near the 50-move draw. Expect `FAILS 0`. |
 | `t314friendly.py <port> [shots]` | Daily games with a friend, two players, on the Firebase emulators with the real rules: `firebase emulators:exec --project demo-daily "python …/t314friendly.py <port>"` in a folder with a copy of `firestore.rules` and a `firebase.json` with auth on 9399 and firestore on 8399 (Java 25). Empty the emulators between runs. Expect `FAILS 0`. |

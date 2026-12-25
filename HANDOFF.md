@@ -14,6 +14,7 @@ Everything needed to keep working on this app in a new chat. Read this before ch
 
 **Every change goes into both apps** (main and test), unless the owner says otherwise. The two `index.html` files are
 almost the same. Known differences:
+- Only the test app has "Openings in my games".
 - Main has a "photo always fills the frame" profile-photo crop `clamp()`; the test app has the older loose crop.
 - `sw.js` cache names differ.
 - The icons differ.
@@ -26,8 +27,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v451` is live, so the next is `ot-v452`.
-  - Test app: `ot-t236` is live, so the next is `ot-t237`. The test app has nothing that the main app lacks (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v452` is live, so the next is `ot-v453`.
+  - Test app: `ot-t236` is live, so the next is `ot-t237`. The test app has nothing that the main app lacks, except "Openings in my games" (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **Design philosophy (applies to everything on screen):** zero redundancy, intuitive, simple, easy to navigate. One fact, one place: if a colour, icon or position already says it, do not write it too. Example: a row of the game history has the green/red/grey badge and the opponent's name, no "me – them" and no 0-1.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
@@ -275,7 +276,7 @@ How to run:
   - **Dates** are always day/month/year, in English too (owner's choice): `dayTx(t)`. No `toLocaleDateString()` without a locale.
 - **Damaged data never stops the app**: `loadCache` mends a line without a name or an id of its own; lists read from storage drop entries that are not objects. Test: `t264broken.js <port> [key|all] [part/parts]` puts broken values in every `ot.*` key (all = 6 parts of about 20 s).
 - **Ready-made openings** (Trees > "Ready-made openings" / "Aperturas ya hechas", `lb*` in `index.html`, main app since `ot-v450`): 111 openings, 15,781 lines, in `openings/index.json` and `openings/<id>.json`, loaded on demand. An added line is a normal saved line with `lb` = the opening's id; its notes are not copied, they are read from the file. In the tree, the lines not added yet are dotted boxes ("More lines" / "Más líneas"). How the files are made: `dev/openings/build.md`.
-- **Openings in my games** ("Aperturas en mis partidas", `og*`): compares your games with your saved lines; Lichess games are kept in `ot.liGm` (this device only). Test for both: `t342openings.py <port> pc|phone|land es|en`, expect `FAILS 0`.
+- **Openings in my games** ("Aperturas en mis partidas", `og*`): **only in the test app** (owner's choice, taken out of the main app in `ot-v452`: do not bring it back unasked). Compares your games with your saved lines; Lichess games are kept in `ot.liGm` (this device only; the main app still leaves that key out of sync and backups). Test for both: `t342openings.py <port> pc|phone|land es|en`, expect `FAILS 0`.
 - **PWA.** Installable, works offline after the first load.
 
 ## 9. Last state (2026-12-19)

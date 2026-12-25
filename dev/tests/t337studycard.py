@@ -31,7 +31,7 @@ with sync_playwright() as pw:
     def imp(p,t):p.evaluate('async t=>{await importText(t)}',t);p.wait_for_timeout(400)
     def cards(p):p.evaluate('tpOpen()');p.wait_for_timeout(300);p.evaluate("document.querySelector('#tpStu')?.click()");p.wait_for_timeout(300);return p.evaluate(CARDS)
     vis=lambda p,q:p.evaluate("q=>{const e=document.querySelector(q);return !!e&&e.offsetParent!==null}",q);wide=lambda p,q:p.evaluate("q=>{const e=document.querySelector(q);return e.scrollWidth-e.clientWidth}",q)
-    p=page(OWN);cards(p);ok(p.locator('#tpStu').count()==0 and p.locator('.tpMore button').count()==2 and not vis(p,'#stBody'),'no studies: no button');shot(p,'none')
+    p=page(OWN);cards(p);ok(p.locator('#tpStu').count()==0 and p.locator('.tpMore button').count()==1+p.locator('#tpGames').count() and not vis(p,'#stBody'),'no studies: no button');shot(p,'none')
     p.evaluate("document.querySelector('#tpOv .pgX').click()");imp(p,'https://lichess.org/study/8c8bmUfy');L=p.evaluate(LN);new=[l for l in L if l['id'] not in('o1','o2')]
     ok(len(new)>5 and all(l.get('st',{}).get('i')=='8c8bmUfy' for l in new),f'every line knows its study ({len(new)})')
     ok(not any(l.get('st') for l in L if l['id'] in('o1','o2')),'your lines are not touched')

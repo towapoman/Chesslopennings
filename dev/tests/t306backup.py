@@ -45,8 +45,8 @@ with sync_playwright() as p:
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(URL)
         pg.evaluate("(d)=>{localStorage.clear();for(const [k,v] of Object.entries(d))localStorage.setItem(k,v);}", data)
-        if other_app_junk:  # the other app's keys on the same site must not leak in
-            pg.evaluate("()=>{localStorage[location.pathname.includes('-test')?'ot.games':'tst.ot.games']='[{\"id\":\"OTHER\",\"t\":1}]';}")
+        if other_app_junk:  # the test app's old separate data must not leak in
+            pg.evaluate("()=>{localStorage['tst.ot.games']='[{\"id\":\"OTHER\",\"t\":1}]';}")
         pg.goto(URL)
         pg.wait_for_selector("#landLinks button")
         pg.wait_for_timeout(1200)
@@ -123,7 +123,7 @@ with sync_playwright() as p:
     n = page_with({})
     n.set_input_files("#restoreF", path)
     n.wait_for_timeout(5500)
-    q = n.evaluate("()=>{const o={};for(const k of Object.keys(localStorage)){const p=location.pathname.includes('-test')?'tst.':'';if(k.startsWith(p+'ot.'))o[k.slice(p.length)]=localStorage.getItem(k.slice(p.length));}return o;}")
+    q = n.evaluate("()=>{const o={};for(const k of Object.keys(localStorage)){if(k.startsWith('ot.'))o[k]=localStorage.getItem(k);}return o;}")
     for k, v in full.items():
         if k in ("ot.liTok", "ot.bsnap", "ot.lines.v1", "ot.merges"):
             continue

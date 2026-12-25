@@ -40,7 +40,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch()
     def page(serve=None,ls={}):
         c=b.new_context(**({'viewport':{'width':393,'height':851},'is_mobile':True,'has_touch':True} if ph else {'viewport':{'width':1366,'height':768}}))
-        c.add_init_script('window.__LIWAIT=5;for(const [k,v] of Object.entries(%s))if(localStorage.getItem(k)===null)localStorage.setItem(k,v);'%json.dumps({('tst.' if app.endswith('-test') else '')+k:v for k,v in ls.items()}))
+        c.add_init_script('window.__LIWAIT=5;for(const [k,v] of Object.entries(%s))if(localStorage.getItem(k)===null)localStorage.setItem(k,v);'%json.dumps(ls))
         p=c.new_page();p.hits=[];p.busy=0;p.most=0;p.errs=[];p.on('pageerror',lambda e:p.errs.append(str(e)))
         def rt(r):
             u=r.request.url

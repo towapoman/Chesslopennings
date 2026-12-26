@@ -52,8 +52,7 @@ with sync_playwright() as pw:
     p.locator('#landing button',has_text='Perfil' if lang=='es' else 'Profile').click();p.wait_for_timeout(700)
     # photo
     p.set_input_files('#prFile',{'name':'a.png','mimeType':'image/png','buffer':open(__file__.rsplit('dev',1)[0]+'icon-192-k.png','rb').read()});p.wait_for_selector('#cropOv:not([hidden])');esc(p);ok(not vis(p,'#cropOv') and vis(p,'#prOv'),'photo: Esc closes only it')
-    p.locator('#prOv [data-gi]').first.click();p.wait_for_timeout(500);ok(grv(),'review');p.wait_for_selector('#grvE:not([disabled])',timeout=90000)
-    p.click('#grvE');p.wait_for_timeout(500);ok(p.evaluate("document.body.classList.contains('repOn')"),'going through the mistakes');esc(p);ok(grv() and not p.evaluate("document.body.classList.contains('repOn')"),'mistakes: Esc goes to the review')
+    p.locator('#prOv [data-gi]').first.click();p.wait_for_timeout(500);ok(grv(),'review');p.wait_for_function("()=>{const e=document.querySelector('#repNav .rS');return !!e&&!e.querySelector('.repPc');}",timeout=90000)
     p.click('#grvO');p.wait_for_timeout(400);ok(not grv(),'open on board');esc(p);ok(grv(),'board: Esc goes to the review')
     p.click('#gear');p.wait_for_timeout(200);esc(p);ok(grv() and not vis(p,'#gearMenu'),'settings in the review: only they close')
     esc(p,600);ok(not grv() and vis(p,'#prOv'),'review: Esc goes to the profile');esc(p,500);ok(not vis(p,'#prOv'),'profile: closed')

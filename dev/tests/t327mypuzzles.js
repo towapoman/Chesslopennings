@@ -57,7 +57,7 @@ await p.click('#grvZ');await w(700);const p1=await pz();ok(/^false/.test(p1)&&/e
 await p.click('#pzMyGo');await w(700);await p.click('#grvX');await w(700);ok(await pz()===p1,'arrow: the same');
 await p.click('#pzMyGo');await w(700);await p.evaluate(()=>history.back());await w(900);ok(await pz()===p1,"the phone's Back: the same");
 await p.click('#pzMyGo');await w(700);await p.click('#grvO');await w(400);await p.evaluate(()=>grvBack());await w(400);ok(await inGame()&&await p.isVisible('#grvZ'),'from the board, back in the review: still there');
-await p.click('#grvE');await w(500);ok(!await p.isVisible('#grvZ'),'hidden while going through the mistakes');await p.click('#grvX');await w(500);ok(await inGame(),'arrow: first to the review');await p.click('#grvX');await w(700);ok(await pz()===p1,'then to the puzzle');
+await p.click('#repNav .rS button:not([disabled])');await w(500);ok(await p.isVisible('#grvZ'),'there too on a mistake');await p.click('#grvX');await w(700);ok(await pz()===p1,'arrow: straight to the puzzle');
 await p.click('#pzMyGo');await w(700);await learn();await p.evaluate(()=>document.querySelector('#appNav [data-tab=home]').click());await w(500);await p.click('.grvGo:visible');await w(600);ok(await inGame()&&!await p.isVisible('#grvZ'),'left through the menu and opened from the board: no button');
 await learn();await p.click('[data-action=mine]');await w(1100);ok(await p.evaluate(()=>!document.querySelector('#pzOv').hidden),'puzzles open as always');await p.click('#pzClose');await w(400);
 await learn();ok(/· 2 /.test(await card()),'two left: '+(await card()).replace(/\n/g,' | '));

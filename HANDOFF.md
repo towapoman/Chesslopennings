@@ -28,8 +28,8 @@ Patch both with the same script (Python `str.replace` with an `assert s.count(ol
 - **Autonomy.** Work on your own; don't ask questions you can answer yourself.
 - **Auto-publish.** Every finished, tested change is committed and pushed without being asked, in every new chat. Pushing to `main` is what makes GitHub Pages live. Also publish the same app change to the test app. Skip only if tests failed, the owner said not to publish, or the work is unfinished.
 - **Every push to `main` bumps the service-worker cache** (`const C=` in `sw.js`), or phones keep the old version:
-  - Main app: `ot-v461` is live, so the next is `ot-v462`.
-  - Test app: `ot-t246` is live, so the next is `ot-t247`. The test app has nothing that the main app lacks, except "Openings in my games" (the tree look, picking and merging openings came to the main app in v247).
+  - Main app: `ot-v462` is live, so the next is `ot-v463`.
+  - Test app: `ot-t247` is live, so the next is `ot-t248`. The test app has nothing that the main app lacks, except "Openings in my games" (the tree look, picking and merging openings came to the main app in v247).
 - **Never break or reset localStorage data.** Adding new keys is fine. Renaming or removing keys is not, unless you migrate them.
 - **Design philosophy (applies to everything on screen):** zero redundancy, intuitive, simple, easy to navigate. One fact, one place: if a colour, icon or position already says it, do not write it too. Example: a row of the game history has the green/red/grey badge and the opponent's name, no "me – them" and no 0-1.
 - **UI:** compact and minimal. It must work on a phone (portrait and landscape) and on PC (wide and tall/vertical monitor).
@@ -120,7 +120,9 @@ Restore points (main repo): tag `before-game-review` (both repos) = before the g
 
 ## 5. localStorage keys (all prefixed `ot.`)
 
-Never wipe these. The main data:
+Never wipe these. **The big lists are in IndexedDB** (database `ot-big`), not in localStorage: `ot.games ot.ccGames ot.liGm ot.anOp ot.anPart ot.engM ot.pzHist ot.drills`. `BIG` (first script of index.html) reads them before the app starts and makes `localStorage.getItem/setItem/removeItem` work on them as always, so use those. But they do not appear in `localStorage.length`/`key()`: add `BIG.keys()`. Both app scripts begin with `await BIG.ready`. Keep `BIG` the same in the main and test apps. A version from before `ot-v462` / `ot-t247` does not see these lists: never go back to one. `bigj.*` = writes not confirmed yet, `bigOn` = already moved; do not touch. Tests: `t353bigstore.py <port> [pc|phone] [path]` (also with `BR=webkit` or `BR=firefox`) and `t354bigcloud.py <port> [path]` (emulators), expect `FAILS 0`.
+
+The main data:
 - Never save notes, flags, marks, mistakes, lines or merges with a plain `setItem`: use `objSave`, `saveCache` or `mgSave`. The copy in memory may be older than what another device just stored, and they put only what changed here on top (`SAVED`).
 - `ot.lines.v1`: saved lines.
 - `ot.pos.v1`

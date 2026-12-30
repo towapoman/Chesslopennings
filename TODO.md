@@ -1,10 +1,5 @@
 # Pendiente
 
-## Cambiar la calavera de los errores graves (derechos de autor)
-
-- La imagen `img/blunder.png` parece el emoji de Apple, que tiene derechos de autor, y la app es pública. Cambiarla por una de licencia libre (por ejemplo, la de Google Noto).
-- Basta con sustituir ese archivo, con el mismo nombre, y quitar el aviso de `CREDITS.md`, `HANDOFF.md` y el comentario de `JM` en `index.html`.
-
 ## Practicar la apertura donde fallaste, desde la revisión de la partida
 
 Solo apuntado: no hacerlo hasta que el dueño lo pida.

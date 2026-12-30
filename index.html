@@ -133,7 +133,7 @@ h2{font-size:13px;font-weight:800;margin:0 0 8px;color:var(--mut)}
 #repMv{position:absolute;z-index:8;transform:translate(-50%,-30%);pointer-events:none;padding:0 5px;border-radius:5px;font-weight:800;font-size:clamp(11px,3.3cqw,17px);line-height:1.45;color:#fff;background:#d5473d;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.5)}#repMv.own{display:grid;place-items:center;box-sizing:border-box;width:max(20px,5.6cqw);height:max(20px,5.6cqw);padding:0;border-radius:50%;font-size:max(11px,2.9cqw);line-height:1}#repMv.own[hidden]{display:none}#repMv.own{background:var(--jm,#6b6864)}#repMv.jm-b{width:max(23px,6.200cqw);height:max(23px,6.200cqw)}
 /* the marks of the moves (JM): colour --jm, and --rk for the squares */.jm{--jm:#6b6864;display:inline-grid;place-items:center;flex:none;box-sizing:border-box;width:18px;height:18px;border-radius:50%;background:var(--jm);color:#fff;font-style:normal;font-weight:800;font-size:11px;line-height:1;letter-spacing:-.3px}.jm svg{width:74%;height:74%;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.jm svg .f{fill:#fff;stroke:none}
 .jm-o,.rk-o{--jm:#7c5ce0;--rk:124,92,224}.jm-s,.rk-s{--jm:#3f8a2b;--rk:63,138,43}.jm-g,.rk-g{--jm:#5f9e34;--rk:97,176,62}.jm-i,.rk-i{--jm:#2f86c9;--rk:47,134,201}.jm-m,.rk-m{--jm:#cf7a14;--rk:225,135,30}.jm-b,.rk-b{--jm:#d5342a;--rk:224,50,40}
-/* provisional image, see JM */.jm-b{background:var(--jm) url(img/blunder.png) center/auto 77% no-repeat!important}
+.jm-b{background:var(--jm) url(img/blunder.png) center/auto 77% no-repeat!important}
 .sq.rk{--ra:.72;background:linear-gradient(rgba(var(--rk),var(--ra)),rgba(var(--rk),var(--ra))),var(--lt)}.sq.d.rk{background:linear-gradient(rgba(var(--rk),var(--ra)),rgba(var(--rk),var(--ra))),var(--dk)}.sq.rk.rkf{--ra:.45}
 .repT hr{grid-column:1/-1;width:100%;height:1px;margin:5px 0;border:0;background:var(--line)}.repT .jl{justify-self:start;display:flex;align-items:center;gap:8px;line-height:22px;color:var(--ink)}
 #gmClk{margin:0 0 8px}#gmClk[hidden]{display:none!important}#movesSec #gmClk{margin:8px 0 0}
@@ -7018,8 +7018,7 @@ const repN=v=>Math.round((Math.max(-1000,Math.min(1000,v))+1000)*1295/2000).toSt
 const repA=(j,jb)=>[...j].map((x,k)=>/[mb]/.test(x)?jb.u[k]&&jb.u[k][0]===jb.m[k]?repN(jb.u[k][1]):'  ':'').join('');
 const repKinds=(j,jb)=>[...j].map((x,k)=>{if(x!=='.')return x;const s=jb.s,m=jb.m[k],u=jb.u[k];if(jb.san[k].endsWith('#'))return 's';if(!m||m!==jb.mv[k])return 'g';
   if(!u||u[0]!==m)return 's';const w=v=>k%2?100-accW(v):accW(v);return Math.min(w(s[k]),w(s[k+1]))-w(u[1])>=10?'o':'s';}).join('');
-/* ---- the marks of the moves: colour, name (one, many) and drawing. b: PROVISIONAL IMAGE. img/blunder.png is taken from an emoji that looks like Apple's (copyright).
-   To change it, replace that file with a free one (see CREDITS.md and TODO.md); nothing else has to change ---- */
+/* ---- the marks of the moves: colour, name (one, many) and drawing. b: img/blunder.png, Google's Noto skull (see CREDITS.md) ---- */
 const JM={o:['Only move','Only moves','Jugada única','Jugadas únicas','<path d="M12 21V4.500M5.500 10.500L12 4l6.500 6.500"/>'],
   s:['Best move','Best moves','Mejor jugada','Mejores jugadas','<path class="f" d="M12 1.800l3.100 6.600 7.200.9-5.300 5 1.400 7.100L12 17.900l-6.400 3.500L7 14.300l-5.300-5 7.200-.9z"/>'],
   g:['Good move','Good moves','Buena jugada','Buenas jugadas','<path d="M5 13l4.500 4.500L19 7.500"/>'],

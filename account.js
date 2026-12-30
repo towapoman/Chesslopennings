@@ -17,11 +17,11 @@ const L=(en,es)=>{try{return localStorage.getItem('ot.lang')==='es'?es:en;}catch
 const $=s=>document.querySelector(s);
 
 let auth=null,db=null,user=null,fb=null,applying=false,pushT=0,unsub=null,ready=false;
-let checking=true,signing=false,accountError='',syncError='',linking=false,keepLocalFriends=false;
+let checking=true,signing=false,deleting=false,accountError='',syncError='',linking=false,keepLocalFriends=false;
 let profileTimer=0,profileDue=0,profileWrite=null,publishedProfile='';
 /* What the cloud has, so only what differs is written (Firestore's free plan: 20,000 writes and 50,000 reads a day).
    vals = key -> value, from the account's listener and from our own finished writes; known = the server has answered. */
-let cloud={vals:new Map(),was:new Map(),bad:new Map(),tries:0,known:false,busy:false,again:false},pushFirst=0,retryT=0;
+let cloud={vals:new Map(),was:new Map(),bad:new Map(),tries:0,known:false,busy:false,again:false},pushFirst=0,pushSlow=false,retryT=0;
 
 function norm(k){return String(k||'');}
 function syncable(k){k=norm(k);return k.startsWith('ot.')&&!SKIP.has(k)&&k.length<80&&!k.includes('/');}
@@ -114,15 +114,25 @@ function ui(){
   inB.textContent=signing?L('Signing in…','Iniciando sesión…'):L('Sign in with Google','Entrar con Google');
   outB.hidden=!real;
   outB.textContent=L('Sign out','Cerrar sesión');
+  const delB=$('#prAccDel');
+  if(delB){
+    delB.hidden=!user||!db;
+    delB.disabled=outB.disabled=deleting;
+    delB.textContent=deleting?L('Deleting…','Eliminando…'):on?L('Delete account','Eliminar cuenta'):L('Delete my online data','Borrar mis datos de internet');
+  }
 }
 
+/* Keys that change every few seconds while you practise. They wait for a pause of a minute (3 minutes at most) instead of 4 s, and still go
+   at once when the app is hidden, so another device has them as soon as you leave this one. A change in any other key takes them along. */
+const SLOW=/^ot\.(pz|drill|miss$|vision|myPz)/;
 function note(k,v){
   if(!ready||applying||!user||!syncable(k))return;
   stamp(k,Date.now());
   /* changes that come together go together: 4 s after the last one, 30 s after the first at most, or when the app is hidden */
-  const now=Date.now();if(!pushT)pushFirst=now;
-  clearTimeout(pushT);pushT=setTimeout(pushDirty,Math.max(0,Math.min(4000,pushFirst+30000-now)));
-  k=norm(k);if(PROFILE_KEYS.has(k))scheduleProfile(k==='ot.prof'||k==='ot.fid'||k==='ot.handle'?2000:60000);
+  k=norm(k);const now=Date.now(),slow=SLOW.test(k);if(!pushT){pushFirst=now;pushSlow=slow;}
+  else if(pushSlow&&!slow){pushFirst=now;pushSlow=false;}
+  clearTimeout(pushT);pushT=setTimeout(pushDirty,Math.max(0,pushSlow?Math.min(60000,pushFirst+180000-now):Math.min(4000,pushFirst+30000-now)));
+  if(PROFILE_KEYS.has(k))scheduleProfile(k==='ot.prof'||k==='ot.fid'||k==='ot.handle'?2000:60000);
 }
 function hook(){
   const S=Storage.prototype,s=S.setItem,r=S.removeItem;
@@ -174,7 +184,7 @@ async function publishProfile(){
       /* only the parts that changed */
       const had=await Promise.all(chunks.map(async(c,i)=>i<prev?(await tx.get(fb.doc(parts,String(i)))).data():null));
       if(user?.uid!==uid)return;
-      if(!owner)tx.set(code,{uid});
+      if(!owner){tx.set(code,{uid});tx.set(fb.doc(col(uid),codePrefix+fid),{v:'1',t:Date.now()});}/* noted, so deleting the account finds the codes of all its devices */
       for(let i=0;i<count;i++){
         if(had[i]?.data!==chunks[i]||had[i].count!==count)tx.set(fb.doc(parts,String(i)),{data:chunks[i],count});
       }
@@ -215,7 +225,7 @@ function openCloud(uid){
     let t=0;
     unsub=fb.onSnapshot(col(uid),{includeMetadataChanges:true},snap=>{
       if(cloud!==c)return;
-      const known=!snap.metadata?.fromCache,news=known&&!c.known,ch=snap.docChanges();
+      const known=!snap.metadata?.fromCache,news=known&&!c.known,ch=snap.docChanges(),had=c.vals.size;
       last=snap;c.was=new Map();
       if(known){
         const from=news?snap.docs.map(doc=>({type:'added',doc})):ch;
@@ -224,6 +234,7 @@ function openCloud(uid){
           else if(!x.doc.metadata?.hasPendingWrites){const k=x.doc.id;if(c.known)c.was.set(k,c.vals.get(k)??(BYID.has(k)?'[]':'{}'));c.vals.set(k,x.doc.data()?.v);}
         }
         c.known=true;clearTimeout(t);ok(snap);
+        if(had&&snap.empty&&ready)void accountGone(uid,10);
       }else if(!t)t=setTimeout(()=>ok(last),3000);
       if(onCloud&&(news||ch.length))onCloud(snap,news);
     },e=>{clearTimeout(t);no(e);if(cloud===c&&user?.uid===uid)cloudError(e);});
@@ -289,6 +300,8 @@ async function pushDirty(){
 function cloudError(e){
   syncError=e?.code==='permission-denied'
     ?L('Cloud sync blocked by Firestore rules.','Las reglas de Firestore bloquean la sincronización.')
+    :e?.code==='resource-exhausted'
+    ?L('Online saving is full for today. Everything is safe on this device and will be sent later.','El guardado en internet está lleno por hoy. Todo está a salvo en este dispositivo y se enviará más tarde.')
     :L('Cloud sync failed.','Falló la sincronización.');
   ui();
 }
@@ -320,6 +333,8 @@ async function applyRemote(remote,first){
 async function syncNow(uid){
   try{
     const remote=await pull(uid);
+    if(user?.uid!==uid)return;
+    if(cloud.known&&!Object.keys(remote).length&&localStorage.getItem('ot.accUid')===uid&&await accountGone(uid,1))return;
     if(user?.uid!==uid)return;
     let keep=linking||keepLocalFriends||localStorage.getItem('ot.accUid')!==uid;
     try{if(sessionStorage.getItem('ot.accKeepFr')==='1')keep=true;}catch(e){}
@@ -499,6 +514,74 @@ async function signOut(){
   }
 }
 
+/* Everything online disappeared at once: was the account deleted on another device? Google is asked, and meanwhile nothing is sent, or this
+   device would put it all back. True = yes, and this device is out of it. */
+async function accountGone(uid,tries){
+  const was=ready;ready=false;
+  for(let i=0;i<tries&&user?.uid===uid;i++){
+    if(i)await new Promise(r=>setTimeout(r,3000));
+    try{await user.reload();}catch(e){
+      if(['auth/user-not-found','auth/user-token-expired','auth/invalid-user-token','auth/user-disabled'].includes(e?.code)){await leaveDeleted();return true;}
+    }
+  }
+  if(user?.uid===uid&&was){ready=true;void pushDirty();}
+  return false;
+}
+/* the account no longer exists: out of it here. Lines, notes, games and settings stay on the device; what only made sense with the account goes */
+async function leaveDeleted(){
+  ready=false;linking=false;keepLocalFriends=false;
+  try{
+    for(const k of ['ot.accUid','ot.accT','ot.handle','ot.friends','ot.frPend','ot.frIn','ot.frOut','ot.liFr'])localStorage.removeItem(k);
+    sessionStorage.removeItem('ot.accKeepFr');
+  }catch(e){}
+  try{await fb.signOut(auth);}catch(e){}
+  updateUser(null);
+  for(const ev of ['ot-liout','ot-live','ot-handle'])window.dispatchEvent(new Event(ev));
+}
+/* Delete the account and all it has online. Google asks who you are first (it wants a recent login to delete an account); closing that window
+   changes nothing. If something could not be deleted the account stays, so it can be tried again. */
+async function deleteAccount(){
+  if(!user||!db||deleting||signing)return;
+  const who=user,uid=who.uid;
+  deleting=true;accountError='';ui();
+  let started=false;
+  try{
+    if(!who.isAnonymous){
+      const prov=new fb.GoogleAuthProvider();
+      if(who.email)prov.setCustomParameters({login_hint:who.email});
+      await fb.reauthenticateWithPopup(who,prov);
+    }
+    started=true;ready=false;
+    clearTimeout(pushT);pushT=0;clearTimeout(profileTimer);profileTimer=0;clearTimeout(retryT);retryT=0;
+    unsub?.();unsub=null;reqUnsub?.();reqUnsub=null;dlUnsub?.();dlUnsub=null;
+    if(profileWrite)await Promise.race([profileWrite,new Promise(r=>setTimeout(r,5000))]);
+    /* the servers of premoves and of "From Lichess" (index.html); done = what is left for when it is all deleted */
+    const done=await Promise.race([Promise.resolve(window.accLeave?.()).catch(()=>null),new Promise(r=>setTimeout(r,8000))]);
+    /* without internet, or with the day's quota gone, Firestore waits for ever */
+    const wipe=()=>Promise.race([wipeUid(uid),new Promise(r=>setTimeout(()=>r(1),60000))]);
+    /* twice: something another device was sending at that moment can arrive just after the first time */
+    let bad=await wipe();
+    if(!bad){await new Promise(r=>setTimeout(r,2500));bad=await wipe();}
+    if(bad)throw new Error('left');
+    await fb.deleteUser(who);
+    await leaveDeleted();
+    done?.();
+    accountError=L('Your account has been deleted.','Tu cuenta se ha eliminado.');
+  }catch(e){
+    if(!['auth/popup-closed-by-user','auth/cancelled-popup-request','auth/user-cancelled'].includes(e?.code))
+      accountError=e?.code==='auth/popup-blocked'?L('Allow pop-ups to delete your account.','Permite las ventanas emergentes para eliminar tu cuenta.')
+        :e?.code==='auth/user-mismatch'?L('That is another Google account. Nothing was deleted.','Esa es otra cuenta de Google. No se ha eliminado nada.')
+        :L('The account could not be deleted completely. Try again.','No se pudo eliminar la cuenta del todo. Inténtalo otra vez.');
+    if(started&&user?.uid===uid)void syncNow(uid);
+  }finally{deleting=false;ui();}
+}
+function askDelete(){
+  const g=googleOn();
+  window.dxAsk(g?L('Delete your account?','¿Eliminar tu cuenta?'):L('Delete your online data?','¿Borrar tus datos de internet?'),
+    L('Your username, friends, public profile and everything saved online are deleted forever. Games with friends end. What is on this device stays.','Tu nombre de usuario, tus amigos, tu perfil público y todo lo guardado en internet se borran para siempre. Las partidas con amigos se terminan. Lo que hay en este dispositivo se queda.')
+      +(g?L(' Google will ask you to sign in once more.',' Google te pedirá entrar una vez más.'):''),()=>void deleteAccount());
+}
+
 async function ensureGuest(){
   if(!auth||auth.currentUser)return auth?.currentUser||null;
   try{
@@ -509,24 +592,34 @@ async function ensureGuest(){
   }
 }
 async function wipeUid(uid){
-  if(!db||!uid)return;
-  const drop=async ref=>{try{await fb.deleteDoc(ref);}catch(e){}};
+  if(!db||!uid)return 0;
+  let bad=0;/* what could not be deleted */
+  const drop=async ref=>{try{await fb.deleteDoc(ref);return true;}catch(e){bad++;return false;}};
+  /* games with friends: an invitation goes, one being played is resigned (aborted before both have moved), and all leave this player's list */
+  try{
+    for(const row of (await fb.getDocs(fb.query(fb.collection(db,'daily'),fb.where('a','array-contains',uid)))).docs){
+      const x=row.data(),a=x.a.filter(u=>u!==uid);
+      if(x.st==='inv'){await drop(row.ref);continue;}
+      if(x.st==='on')await fb.updateDoc(row.ref,x.m.length<2?{st:'aborted',win:''}:{st:'resign',win:x.w===uid?'b':'w'});
+      if(a.length)await fb.updateDoc(row.ref,{a});else await drop(row.ref);
+    }
+  }catch(e){bad++;}
   for(const app of ['main','test']){
-    try{for(const row of (await fb.getDocs(pushCol(app,uid))).docs)await drop(row.ref);}catch(e){}
+    try{for(const row of (await fb.getDocs(pushCol(app,uid))).docs)await drop(row.ref);}catch(e){bad++;}
     try{
       const kv=await fb.getDocs(fb.collection(db,'users',uid,'apps',app,'kv'));
-      for(const row of kv.docs){
-        if(row.id.startsWith(outPrefix)){
-          const toUid=row.id.slice(outPrefix.length);
-          if(toUid)await drop(fb.doc(db,'freq',toUid,'in',uid));
-        }
-        await drop(row.ref);
-      }
-    }catch(e){}
+      const refs=(await Promise.all(kv.docs.map(async row=>{
+        const toUid=row.id.startsWith(outPrefix)?row.id.slice(outPrefix.length):'',old=row.id.startsWith(codePrefix)?row.id.slice(codePrefix.length):'';
+        if(old){const code=await fb.getDoc(profileCode(app,old));return code.data()?.uid!==uid||await drop(code.ref)?row.ref:null;}
+        return !toUid||await drop(fb.doc(db,'freq',toUid,'in',uid))?row.ref:null;
+      }))).filter(Boolean);
+      /* all together, so the other devices see that it is all gone, not one thing after another */
+      for(let i=0;i<refs.length;i+=400){const w=fb.writeBatch(db);for(const r of refs.slice(i,i+400))w.delete(r);await w.commit();}
+    }catch(e){bad++;}
     try{
       const parts=await fb.getDocs(fb.collection(db,'publicProfiles',app,'players',uid,'parts'));
       for(const row of parts.docs)await drop(row.ref);
-    }catch(e){}
+    }catch(e){bad++;}
     try{
       const mine=await fb.getDoc(fb.doc(db,'handles',app,'byUid',uid));
       const name=mine.exists()?mine.data()?.user:'';
@@ -541,12 +634,13 @@ async function wipeUid(uid){
         const code=await fb.getDoc(fb.doc(db,'publicProfiles',app,'codes',codeFid));
         if(code.exists()&&code.data()?.uid===uid)await drop(code.ref);
       }
-    }catch(e){}
+    }catch(e){bad++;}
   }
   try{
     const inbox=await fb.getDocs(fb.collection(db,'freq',uid,'in'));
     for(const row of inbox.docs)await drop(row.ref);
-  }catch(e){}
+  }catch(e){bad++;}
+  return bad;
 }
 async function retireGuest(){
   const guest=auth?.currentUser;
@@ -662,7 +756,7 @@ function reqData(d){
   if(!['pending','accepted','declined'].includes(d.status))return null;
   return {fromUid:d.fromUid,fromFid:d.fromFid,fromUser:d.fromUser,toUid:d.toUid,toFid:d.toFid,toUser:d.toUser,status:d.status,t:+d.t||0};
 }
-const outPrefix='friend.out.';
+const outPrefix='friend.out.',codePrefix='code.';
 function outRef(uid,toUid){return fb.doc(col(uid),outPrefix+toUid);}
 function outEntry(row){return {v:JSON.stringify(row),t:Date.now()};}
 async function friendCodeUid(fid){
@@ -897,6 +991,7 @@ function bind(){
   };
   if($('#prAccB'))$('#prAccB').onclick=()=>signIn();
   if($('#prAccOut'))$('#prAccOut').onclick=()=>signOut();
+  if($('#prAccDel'))$('#prAccDel').onclick=askDelete;
   document.querySelector('#appNav [data-tab=profile]')?.addEventListener('click',()=>setTimeout(ui,0));
   $('#gear')?.addEventListener('click',()=>setTimeout(ui,0));
 }

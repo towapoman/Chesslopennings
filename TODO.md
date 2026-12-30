@@ -7,14 +7,6 @@ Solo apuntado: no hacerlo hasta que el dueño lo pida.
 - En la revisión de una partida (y al acabarla), ver dónde fallaste en la apertura.
 - Un botón para practicarla: el rival te hace las mismas jugadas que en esa partida y tú tienes que responder bien esta vez.
 
-## Volver a la partida después de probar una variante
-
-- Si estás revisando una partida (o algo parecido) y haces una variante, una manera fácil de volver de un toque al punto donde la empezaste y seguir con la partida, sin tener que ir para atrás y luego para adelante.
-
-## Desafiar a alguien por la app sin puntuación
-
-- Al desafiar a alguien a través de la app, poder elegir que la partida sea sin puntuación (que no cambie el Elo de ninguno). Hoy esa opción ("Puntuada") solo está al jugar por Lichess.
-
 ## Por decidir: repasar errores sin decirte qué jugada hiciste
 
 El dueño todavía tiene que pensar si merece la pena. No hacerlo sin preguntar.
